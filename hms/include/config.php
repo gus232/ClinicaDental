@@ -56,21 +56,14 @@ $offset = $datetime->format('P'); // Formato: +04:00 o -04:00
 mysqli_query($con, "SET time_zone = '$offset'");
 
 // ===================================
-// CONFIGURACIÓN DE SESIONES
+// NOTA: Configuración de Sesiones
 // ===================================
-
-// Configurar timeouts de sesión desde .env
-if (!defined('SESSION_TIMEOUT')) {
-    define('SESSION_TIMEOUT', (int)env('SESSION_TIMEOUT', 30));
-}
-
-if (!defined('SESSION_MAX_DURATION')) {
-    define('SESSION_MAX_DURATION', (int)env('SESSION_MAX_DURATION', 480));
-}
-
-if (!defined('SESSION_WARNING_MINUTES')) {
-    define('SESSION_WARNING_MINUTES', (int)env('SESSION_WARNING_MINUTES', 2));
-}
+// Las configuraciones de sesiones (timeouts, duración, advertencias) se gestionan
+// desde la base de datos (tabla system_settings) y se pueden modificar desde
+// la página web en: admin/security-settings.php
+//
+// SessionManager.php las lee automáticamente de la BD.
+// NO es necesario definirlas aquí.
 
 // ===================================
 // INFORMACIÓN DE DEBUG (Solo Desarrollo)
