@@ -1,0 +1,19 @@
+{
+    "name": "clinica-dental/hms",
+    "description": "Sistema de Gestión de Clínica Dental - Hospital Management System",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "vlucas/phpdotenv": "^5.5",
+        "google/apiclient": "^2.16"
+    },
+    "autoload": {
+        "files": [
+            "hms/include/env-loader.php"
+        ]
+    },
+    "config": {
+        "vendor-dir": "vendor",
+        "optimize-autoloader": true
+    }
+}

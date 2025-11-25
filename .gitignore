@@ -1,1 +1,175 @@
-nul
+# ===================================
+# CONFIGURACIÓN Y CREDENCIALES
+# ===================================
+# Variables de entorno con credenciales reales
+.env
+.env.local
+.env.*.local
+
+# Archivos de ejemplo SÍ se versionan
+!.env.example
+!*.example
+
+# Credenciales de Google OAuth
+hms/credentials.json
+credentials.json
+
+# Backups de configuración (creados durante migración)
+*.backup
+
+# Claves de encriptación
+*.key
+*.pem
+
+# ===================================
+# DEPENDENCIAS
+# ===================================
+# Composer - Librerías PHP
+vendor/
+# IMPORTANTE: Mantener composer.lock para tener mismas versiones
+# NO ignorar: composer.lock
+
+# NPM - Librerías Node.js
+node_modules/
+# IMPORTANTE: Mantener package-lock.json para tener mismas versiones
+# NO ignorar: package-lock.json
+
+# ===================================
+# BACKUPS Y DUMPS
+# ===================================
+# Backups de la aplicación
+backups/
+*.backup
+*.bak
+*.sql.gz
+*.dump
+
+# EXCEPCIONES: Permitir archivos SQL de esquema y migraciones
+!database/schema.sql
+!database/hms_v2.sql
+!database/migrations/*.sql
+!database/stored-procedures/*.sql
+!database/seeds/*.sql
+
+# ===================================
+# LOGS
+# ===================================
+# Archivos de registro
+*.log
+logs/
+error_log
+access_log
+debug.log
+php_errors.log
+
+# ===================================
+# ARCHIVOS TEMPORALES
+# ===================================
+# Archivos temporales del sistema
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Cache
+.cache/
+tmp/
+temp/
+
+# ===================================
+# UPLOADS Y ARCHIVOS DE USUARIO
+# ===================================
+# Archivos subidos por usuarios (datos de producción)
+uploads/*
+!uploads/.gitkeep
+!uploads/README.md
+
+# Fotos de perfil de usuarios
+hms/assets/images/users/*
+!hms/assets/images/users/.gitkeep
+
+# ===================================
+# ARCHIVOS DE SISTEMA E IDE
+# ===================================
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs (PhpStorm, IntelliJ, etc.)
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# NetBeans
+nbproject/
+
+# ===================================
+# ARCHIVOS DE SESIÓN PHP
+# ===================================
+# Sesiones almacenadas localmente
+sessions/
+*.sess
+
+# ===================================
+# ARCHIVOS DE TESTING
+# ===================================
+# Resultados de pruebas
+.phpunit.result.cache
+coverage/
+playwright-report/
+test-results/
+.playwright/
+
+# ===================================
+# COMPILADOS Y OPTIMIZADOS
+# ===================================
+# Source maps
+*.min.js.map
+*.min.css.map
+
+# Archivos compilados
+dist/
+build/
+
+# ===================================
+# ESPECÍFICO DEL PROYECTO
+# ===================================
+# Archivos de diagnóstico temporales
+DIAGNOSTICO_*.php
+!tests/DIAGNOSTICO_*.php
+
+# Documentos de trabajo temporal
+*_DRAFT.md
+*_WIP.md
+*_TEMP.md
+
+# Archivos PHP temporales de pruebas en raíz
+/test_*.php
+/prueba_*.php
+
+# ===================================
+# GIT Y GITHUB
+# ===================================
+# Archivo de GitHub Codespaces
+.devcontainer/
+
+# ===================================
+# OTROS
+# ===================================
+# Archivos de sistema XAMPP/WAMP
+php_errorlog
+.htaccess.backup
