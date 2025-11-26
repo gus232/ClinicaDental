@@ -64,7 +64,7 @@
 										</a>
 									</li>
 									<li>
-										<a href="change-password.php">
+										<a href="../change-password.php">
 											<i class="fa fa-lock"></i> Cambiar Contraseña
 										</a>
 									</li>

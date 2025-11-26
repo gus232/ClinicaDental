@@ -2,7 +2,7 @@
 session_start();
 error_reporting(0);
 include('include/config.php');
-include('../include/rbac-functions.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 
 if (isset($_POST['submit'])) {
     $docid = $_SESSION['id'];

@@ -32,7 +32,7 @@ error_reporting(0);
 include('../../include/config.php');
 include('../../include/csrf-protection.php');
 include('../../include/UserManagement.php');
-include('../../include/rbac-functions.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 
 // Headers para JSON
 header('Content-Type: application/json');

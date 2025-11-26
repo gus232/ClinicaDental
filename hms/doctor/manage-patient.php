@@ -8,16 +8,16 @@ echo "<!-- DEBUG: Iniciando script -->";
 try {
     include('include/config.php');
     echo "<!-- DEBUG: Config OK -->";
-    
+
     include('include/checklogin.php');
     echo "<!-- DEBUG: Checklogin OK -->";
-    
-    include('../include/rbac-functions.php');
-    echo "<!-- DEBUG: RBAC OK -->";
-    
+
+    // Nota: rbac-functions.php ya se incluye automáticamente en config.php
+    echo "<!-- DEBUG: RBAC OK (incluido desde config.php) -->";
+
     check_login();
     echo "<!-- DEBUG: Login verificado -->";
-    
+
 } catch (Exception $e) {
     die("ERROR CRÍTICO: " . $e->getMessage());
 }

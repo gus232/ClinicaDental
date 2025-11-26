@@ -58,10 +58,13 @@
         }
 
         var modalHTML = `
-            <div class="modal fade" id="sessionTimeoutModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+            <div class="modal fade" id="sessionTimeoutModal" tabindex="-1" role="dialog" data-backdrop="false" data-keyboard="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header" style="background: #ff9800; color: white;">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
                             <h4 class="modal-title">
                                 <i class="fa fa-clock-o"></i> Sesión por Expirar
                             </h4>
@@ -73,15 +76,7 @@
                             <p class="lead">Tu sesión está por expirar por inactividad</p>
                             <p>Tiempo restante:</p>
                             <h1 id="timeoutCountdown" style="color: #f44336; font-size: 48px; margin: 20px 0;">2:00</h1>
-                            <p class="text-muted">¿Deseas continuar tu sesión?</p>
-                        </div>
-                        <div class="modal-footer" style="text-align: center; border-top: none;">
-                            <button class="btn btn-success btn-lg" onclick="extendSession()" style="min-width: 200px; margin: 5px;">
-                                <i class="fa fa-refresh"></i> Continuar Sesión
-                            </button>
-                            <button class="btn btn-default" onclick="logoutNow()" style="margin: 5px;">
-                                <i class="fa fa-sign-out"></i> Cerrar Sesión
-                            </button>
+                            <p class="text-muted">Mueve el ratón o presiona una tecla para mantener tu sesión activa</p>
                         </div>
                     </div>
                 </div>
@@ -102,7 +97,12 @@
 
         events.forEach(function(event) {
             document.addEventListener(event, function() {
-                if (!modalShown) {
+                // Si el modal está visible, ocultarlo y extender sesión automáticamente
+                if (modalShown) {
+                    console.log('[SessionTimeout] Actividad detectada - extendiendo sesión automáticamente');
+                    extendSession();
+                } else {
+                    // Si no hay modal, solo resetear el timer
                     resetInactivityTimer();
                 }
             }, true);

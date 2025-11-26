@@ -27,6 +27,13 @@ function check_login()
 		require_once(dirname(__FILE__) . '/../../include/SessionManager.php');
 
 		$sessionManager = new SessionManager($con);
+
+		// Si hay un POST activo, actualizar actividad PRIMERO
+		// Esto evita que un formulario expire la sesión justo antes de procesarse
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			$sessionManager->updateLastActivity();
+		}
+
 		$result = $sessionManager->checkSessionTimeout();
 
 		if ($result['expired']) {
@@ -42,8 +49,10 @@ function check_login()
 			exit();
 		}
 
-		// Sesión válida, actualizar última actividad
-		$sessionManager->updateLastActivity();
+		// Sesión válida, actualizar última actividad para GET requests
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+			$sessionManager->updateLastActivity();
+		}
 	}
 }
 
@@ -57,28 +66,28 @@ function check_login()
  *
  * @return bool true si tiene rol admin, false si no
  */
-function isAdminRole()
-{
-	// Verificar que exista sesión
-	if (!isset($_SESSION['id'])) {
+if (!function_exists('isAdminRole')) {
+	function isAdminRole()
+	{
+		// Verificar que exista sesión
+		if (!isset($_SESSION['id'])) {
+			return false;
+		}
+
+		// Nota: rbac-functions.php ya se incluye automáticamente en config.php
+		// por lo tanto, hasRole() y hasPermission() ya están disponibles
+
+		// Verificar si tiene alguno de los 3 roles administrativos
+		$admin_roles = ['admin_tecnico', 'admin_operativo', 'oficial_seguridad_informacion'];
+
+		foreach ($admin_roles as $role) {
+			if (hasRole($role)) {
+				return true;
+			}
+		}
+
 		return false;
 	}
-
-	// Cargar función hasRole si no está cargada
-	if (!function_exists('hasRole')) {
-		require_once(dirname(__FILE__) . '/../../include/rbac-functions.php');
-	}
-
-	// Verificar si tiene alguno de los 3 roles administrativos
-	$admin_roles = ['admin_tecnico', 'admin_operativo', 'oficial_seguridad_informacion'];
-
-	foreach ($admin_roles as $role) {
-		if (hasRole($role)) {
-			return true;
-		}
-	}
-
-	return false;
 }
 
 /**

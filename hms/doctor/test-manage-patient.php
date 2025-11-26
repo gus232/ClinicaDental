@@ -11,8 +11,8 @@ echo "2. Config incluido...<br>";
 include('include/checklogin.php');
 echo "3. Checklogin incluido...<br>";
 
-include('../include/rbac-functions.php');
-echo "4. RBAC incluido...<br>";
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
+echo "4. RBAC incluido automáticamente desde config.php...<br>";
 
 check_login();
 echo "5. Login verificado...<br>";

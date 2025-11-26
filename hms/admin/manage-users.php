@@ -6,7 +6,7 @@ include_once('include/config.php');
 include_once('include/checklogin.php');
 include_once('../include/permission-check.php');
 include_once('../include/UserManagement.php');
-include_once('../include/rbac-functions.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 
 check_login();
 
@@ -1435,9 +1435,31 @@ $all_roles = $rbac->getAllRoles();
                                 <label>
                                     Contraseña <span class="required">*</span>
                                 </label>
-                                <input type="password" name="password" id="create_password" class="form-control" required>
+                                <div class="input-group">
+                                    <input type="password" name="password" id="create_password" class="form-control" required>
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button" id="toggleCreatePassword" style="height: 34px;">
+                                            <i class="fa fa-eye"></i>
+                                        </button>
+                                    </span>
+                                </div>
                                 <small class="text-muted" id="password_requirements">Cargando requisitos...</small>
                                 <div id="password_strength" style="margin-top: 5px;"></div>
+                            </div>
+
+                            <div class="form-group-improved" id="confirm_password_group" style="display: none;">
+                                <label>
+                                    Repetir Contraseña <span class="required">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" name="confirm_password" id="create_confirm_password" class="form-control">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button" id="toggleConfirmPassword" style="height: 34px;">
+                                            <i class="fa fa-eye"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                                <small class="text-muted" id="confirm_password_hint"></small>
                             </div>
                         </div>
 
@@ -2300,15 +2322,80 @@ $all_roles = $rbac->getAllRoles();
 
             // Validación de contraseña en tiempo real
             $('#create_password').on('keyup', function() {
-                validatePassword($(this).val());
+                var password = $(this).val();
+                validatePassword(password);
+
+                // Mostrar campo de confirmar contraseña cuando hay texto
+                if (password.length > 0) {
+                    $('#confirm_password_group').slideDown();
+                    $('#create_confirm_password').attr('required', true);
+                } else {
+                    $('#confirm_password_group').slideUp();
+                    $('#create_confirm_password').attr('required', false);
+                }
+            });
+
+            // Validar que las contraseñas coincidan
+            $('#create_confirm_password').on('keyup', function() {
+                var password = $('#create_password').val();
+                var confirmPassword = $(this).val();
+
+                if (confirmPassword.length === 0) {
+                    $('#confirm_password_hint').html('');
+                    $(this).removeClass('is-valid is-invalid');
+                } else if (password === confirmPassword) {
+                    $('#confirm_password_hint').html('<i class="fa fa-check text-success"></i> Las contraseñas coinciden');
+                    $(this).removeClass('is-invalid').addClass('is-valid');
+                } else {
+                    $('#confirm_password_hint').html('<i class="fa fa-times text-danger"></i> Las contraseñas no coinciden');
+                    $(this).removeClass('is-valid').addClass('is-invalid');
+                }
+            });
+
+            // Toggle mostrar/ocultar contraseña
+            $('#toggleCreatePassword').on('click', function() {
+                var passwordField = $('#create_password');
+                var icon = $(this).find('i');
+
+                if (passwordField.attr('type') === 'password') {
+                    passwordField.attr('type', 'text');
+                    icon.removeClass('fa-eye').addClass('fa-eye-slash');
+                } else {
+                    passwordField.attr('type', 'password');
+                    icon.removeClass('fa-eye-slash').addClass('fa-eye');
+                }
+            });
+
+            $('#toggleConfirmPassword').on('click', function() {
+                var passwordField = $('#create_confirm_password');
+                var icon = $(this).find('i');
+
+                if (passwordField.attr('type') === 'password') {
+                    passwordField.attr('type', 'text');
+                    icon.removeClass('fa-eye').addClass('fa-eye-slash');
+                } else {
+                    passwordField.attr('type', 'password');
+                    icon.removeClass('fa-eye-slash').addClass('fa-eye');
+                }
             });
 
             // Validar antes de enviar formulario
             $('#createUserForm').on('submit', function(e) {
                 var password = $('#create_password').val();
+                var confirmPassword = $('#create_confirm_password').val();
+
+                // Validar política de contraseña
                 if (!isPasswordValid(password)) {
                     e.preventDefault();
                     Swal.fire('Error', 'La contraseña no cumple con las políticas de seguridad', 'error');
+                    return false;
+                }
+
+                // Validar que las contraseñas coincidan
+                if (password !== confirmPassword) {
+                    e.preventDefault();
+                    Swal.fire('Error', 'Las contraseñas no coinciden', 'error');
+                    $('#create_confirm_password').focus();
                     return false;
                 }
 

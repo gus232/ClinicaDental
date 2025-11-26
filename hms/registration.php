@@ -3,7 +3,8 @@ session_start();
 include_once('include/config.php');
 require_once('include/csrf-protection.php');
 require_once('include/password-policy.php');
-require_once('include/rbac-functions.php');
+require_once('include/recaptcha-config.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 
 $form_error = '';
 $form_success = '';
@@ -26,7 +27,41 @@ $form_data = [
 if (isset($_POST['submit'])) {
     if (!csrf_validate()) {
         $form_error = 'Solicitud inválida. Actualiza la página e inténtalo de nuevo.';
-    } else {
+    }
+    // Validar reCAPTCHA si está habilitado
+    elseif (defined('RECAPTCHA_ENABLED') && RECAPTCHA_ENABLED && defined('RECAPTCHA_SECRET_KEY')) {
+        $recaptcha_response = $_POST['g-recaptcha-response'] ?? '';
+
+        if (empty($recaptcha_response)) {
+            $form_error = 'Por favor, complete la verificación de reCAPTCHA.';
+        } else {
+            // Verificar reCAPTCHA con Google
+            $verify_url = 'https://www.google.com/recaptcha/api/siteverify';
+            $data = [
+                'secret' => RECAPTCHA_SECRET_KEY,
+                'response' => $recaptcha_response,
+                'remoteip' => $_SERVER['REMOTE_ADDR']
+            ];
+
+            $options = [
+                'http' => [
+                    'header' => "Content-type: application/x-www-form-urlencoded\r\n",
+                    'method' => 'POST',
+                    'content' => http_build_query($data)
+                ]
+            ];
+
+            $context = stream_context_create($options);
+            $verify_response = file_get_contents($verify_url, false, $context);
+            $response_data = json_decode($verify_response);
+
+            if (!$response_data->success) {
+                $form_error = 'Verificación de reCAPTCHA fallida. Por favor, inténtalo de nuevo.';
+            }
+        }
+    }
+
+    if (!$form_error) {
         $firstname = mysqli_real_escape_string($con, trim($_POST['firstname'] ?? ''));
         $lastname = mysqli_real_escape_string($con, trim($_POST['lastname'] ?? ''));
         $fname = $firstname . ' ' . $lastname; // Combinar nombre y apellido
@@ -145,7 +180,12 @@ if (isset($_POST['submit'])) {
     <head>
         <title>Registro de Usuario | HMS</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        
+
+        <!-- reCAPTCHA v2 -->
+        <?php if (defined('RECAPTCHA_SITE_KEY') && RECAPTCHA_ENABLED): ?>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+        <?php endif; ?>
+
         <link href="http://fonts.googleapis.com/css?family=Lato:300,400,400italic,600,700|Raleway:300,400,500,600,700|Crete+Round:400italic" rel="stylesheet" type="text/css" />
         <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
         <link rel="stylesheet" href="vendor/fontawesome/css/font-awesome.min.css">
@@ -215,18 +255,25 @@ if (isset($_POST['submit'])) {
                 color: #999;
             }
             .btn-primary {
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                border: none;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+                border: none !important;
                 border-radius: 10px;
                 padding: 12px 32px;
                 font-weight: 600;
                 transition: all 0.3s ease;
                 color: white !important;
+                opacity: 1 !important;
+                box-shadow: 0 4px 12px rgba(102,126,234,0.3);
             }
             .btn-primary:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 8px 20px rgba(102,126,234,0.4);
-                background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+                box-shadow: 0 8px 20px rgba(102,126,234,0.5) !important;
+                background: linear-gradient(135deg, #764ba2 0%, #667eea 100%) !important;
+                opacity: 1 !important;
+            }
+            .btn-primary:focus {
+                opacity: 1 !important;
+                box-shadow: 0 0 0 3px rgba(102,126,234,0.3) !important;
             }
             .btn-block {
                 width: 100%;
@@ -356,29 +403,37 @@ return true;
                             </p>
                             <div class="form-group">
                                 <label>Email Corporativo</label>
-                                <div style="display: flex; gap: 10px;">
-                                    <span class="input-icon" style="flex: 1;">
-                                        <input type="email" class="form-control <?php echo isset($field_errors['email']) ? 'error' : ''; ?>" name="email" id="email" onBlur="userAvailability()" placeholder="Correo corporativo" value="<?php echo htmlspecialchars($form_data['email']); ?>" required>
-                                        <i class="fa fa-envelope"></i>
-                                    </span>
-                                    <button type="button" id="generateEmailBtn" class="btn btn-primary" style="height: 50px; padding: 0 20px;" title="Generar email automáticamente">
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="email" class="form-control <?php echo isset($field_errors['email']) ? 'error' : ''; ?>" name="email" id="email" onBlur="userAvailability()" placeholder="Correo corporativo" value="<?php echo htmlspecialchars($form_data['email']); ?>" required style="flex: 1;">
+                                    <button type="button" id="generateEmailBtn" class="btn btn-primary" style="height: 38px; padding: 0 20px;" title="Generar email automáticamente">
                                         <i class="fa fa-magic"></i>
                                     </button>
                                 </div>
                                 <span id="user-availability-status1" style="font-size:12px; display: block; margin-top: 5px;"></span>
                             </div>
                             <div class="form-group">
-                                <span class="input-icon">
-                                    <input type="password" class="form-control <?php echo isset($field_errors['password']) ? 'error' : ''; ?>" id="password" name="password" placeholder="Contraseña" required>
-                                    <i class="fa fa-lock"></i>
-                                </span>
+                                <label>Contraseña</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control <?php echo isset($field_errors['password']) ? 'error' : ''; ?>" id="password" name="password" placeholder="Contraseña" required style="border-radius: 10px 0 0 10px;">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button" id="togglePassword" style="height: 38px; border: 2px solid #e0e0e0; border-left: none; border-radius: 0 10px 10px 0;">
+                                            <i class="fa fa-eye"></i>
+                                        </button>
+                                    </span>
+                                </div>
                                 <div class="password-strength" id="strengthBar"></div>
                                 <div class="password-feedback" id="strengthText"></div>
                             </div>
-                            <div class="form-group">
-                                <span class="input-icon">
-                                    <input type="password" class="form-control <?php echo isset($field_errors['password_again']) ? 'error' : ''; ?>" id="password_again" name="password_again" placeholder="Confirmar contraseña" required>
-                                    <i class="fa fa-lock"></i> </span>
+                            <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+                                <label>Confirmar Contraseña</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control <?php echo isset($field_errors['password_again']) ? 'error' : ''; ?>" id="password_again" name="password_again" placeholder="Confirmar contraseña" style="border-radius: 10px 0 0 10px;">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button" id="togglePasswordAgain" style="height: 38px; border: 2px solid #e0e0e0; border-left: none; border-radius: 0 10px 10px 0;">
+                                            <i class="fa fa-eye"></i>
+                                        </button>
+                                    </span>
+                                </div>
                             </div>
                             <div class="form-group">
                                 <div class="requirements-list">
@@ -399,12 +454,20 @@ return true;
                             </div>
                             <div class="form-group">
                                 <div class="checkbox clip-check check-primary">
-                                    <input type="checkbox" id="agree" value="agree" checked="true" readonly=" true">
+                                    <input type="checkbox" id="agree" name="agree" value="agree" required>
                                     <label for="agree">
                                         Acepto los términos y condiciones
                                     </label>
                                 </div>
                             </div>
+
+                            <!-- reCAPTCHA v2 Visual Checkbox (se mostrará cuando las contraseñas coincidan) -->
+                            <?php if (defined('RECAPTCHA_SITE_KEY') && RECAPTCHA_ENABLED): ?>
+                            <div class="form-group" id="recaptchaGroup" style="display: none;">
+                                <div class="g-recaptcha" data-sitekey="<?php echo RECAPTCHA_SITE_KEY; ?>"></div>
+                            </div>
+                            <?php endif; ?>
+
                             <div class="form-actions" style="margin-top: 20px;">
                                 <?php echo csrf_token_field(); ?>
                                 <button type="submit" class="btn btn-primary btn-block" id="submit" name="submit" value="1" style="padding: 14px; font-size: 16px; font-weight: 600; margin-bottom: 15px;">
@@ -544,6 +607,16 @@ jQuery(document).ready(function() {
         var strengthBar = $('#strengthBar');
         var strengthText = $('#strengthText');
 
+        // Mostrar campo "Confirmar Contraseña" cuando se ingrese algo
+        if (password.length > 0) {
+            $('#confirmPasswordGroup').slideDown(300);
+            $('#password_again').prop('required', true);
+        } else {
+            $('#confirmPasswordGroup').slideUp(300);
+            $('#password_again').prop('required', false);
+            $('#recaptchaGroup').slideUp(300);
+        }
+
         // Validar usando la función de email-validation.js
         var validation = validatePassword(password);
 
@@ -587,20 +660,61 @@ jQuery(document).ready(function() {
             strengthText.addClass('strong').text('Fuerte');
             $('#password').removeClass('error').addClass('success');
         }
+
+        // Verificar coincidencia de contraseñas
+        checkPasswordMatch();
     });
+
+    // Toggle password visibility
+    $('#togglePassword').on('click', function() {
+        var passwordField = $('#password');
+        var icon = $(this).find('i');
+
+        if (passwordField.attr('type') === 'password') {
+            passwordField.attr('type', 'text');
+            icon.removeClass('fa-eye').addClass('fa-eye-slash');
+        } else {
+            passwordField.attr('type', 'password');
+            icon.removeClass('fa-eye-slash').addClass('fa-eye');
+        }
+    });
+
+    $('#togglePasswordAgain').on('click', function() {
+        var passwordField = $('#password_again');
+        var icon = $(this).find('i');
+
+        if (passwordField.attr('type') === 'password') {
+            passwordField.attr('type', 'text');
+            icon.removeClass('fa-eye').addClass('fa-eye-slash');
+        } else {
+            passwordField.attr('type', 'password');
+            icon.removeClass('fa-eye-slash').addClass('fa-eye');
+        }
+    });
+
+    // Función para verificar coincidencia de contraseñas y mostrar reCAPTCHA
+    function checkPasswordMatch() {
+        var password = $('#password').val();
+        var confirm = $('#password_again').val();
+
+        if (password.length > 0 && confirm.length > 0) {
+            if (password === confirm) {
+                $('#password_again').removeClass('error').addClass('success');
+                // Mostrar reCAPTCHA cuando las contraseñas coincidan
+                $('#recaptchaGroup').slideDown(300);
+            } else {
+                $('#password_again').removeClass('success').addClass('error');
+                $('#recaptchaGroup').slideUp(300);
+            }
+        } else if (confirm.length === 0) {
+            $('#password_again').removeClass('error success');
+            $('#recaptchaGroup').slideUp(300);
+        }
+    }
 
     // Validar confirmación de contraseña
     $('#password_again').on('input', function() {
-        var password = $('#password').val();
-        var confirm = $(this).val();
-
-        if (confirm.length > 0) {
-            if (password === confirm) {
-                $(this).removeClass('error').addClass('success');
-            } else {
-                $(this).removeClass('success').addClass('error');
-            }
-        }
+        checkPasswordMatch();
     });
 
     // Validar formulario antes de enviar
@@ -624,6 +738,20 @@ jQuery(document).ready(function() {
             $('#password').focus();
             return false;
         }
+
+        <?php if (defined('RECAPTCHA_SITE_KEY') && RECAPTCHA_ENABLED): ?>
+        // Validar que el usuario haya completado el reCAPTCHA
+        var recaptchaResponse = grecaptcha.getResponse();
+
+        if (recaptchaResponse.length === 0) {
+            e.preventDefault();
+            alert('Por favor, complete la verificación de reCAPTCHA (marque la casilla "No soy un robot").');
+            return false;
+        }
+        <?php endif; ?>
+
+        // Si todas las validaciones pasaron, permitir el envío del formulario
+        return true;
     });
 });
 </script>	

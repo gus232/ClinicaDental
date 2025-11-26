@@ -10,10 +10,8 @@
  * ============================================================================
  */
 
-// Incluir funciones RBAC si no están ya incluidas
-if (!function_exists('hasPermission')) {
-    include_once(__DIR__ . '/../../include/rbac-functions.php');
-}
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
+// por lo tanto, hasPermission() y hasRole() ya están disponibles
 
 // Verificar permisos para cada opción del menú
 $canViewAppointments = function_exists('hasPermission') ? hasPermission('view_appointments') : true;

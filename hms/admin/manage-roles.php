@@ -21,7 +21,7 @@ ini_set('display_errors', 1);
 require_once('include/config.php');
 require_once('include/checklogin.php');
 require_once('../include/permission-check.php');
-require_once('../include/rbac-functions.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 
 check_login();
 

@@ -8,7 +8,7 @@ function check_login()
 	if(strlen($_SESSION['login'])==0) {
 		$host = $_SERVER['HTTP_HOST'];
 		$uri  = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
-		$extra="./user-login.php";
+		$extra="./login.php";
 		header("Location: http://$host$uri/$extra");
 		exit();
 	}
@@ -19,6 +19,13 @@ function check_login()
 		require_once(dirname(__FILE__) . '/SessionManager.php');
 
 		$sessionManager = new SessionManager($con);
+
+		// Si hay un POST activo, actualizar actividad PRIMERO
+		// Esto evita que un formulario expire la sesión justo antes de procesarse
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			$sessionManager->updateLastActivity();
+		}
+
 		$result = $sessionManager->checkSessionTimeout();
 
 		if ($result['expired']) {
@@ -29,13 +36,15 @@ function check_login()
 			// Redirigir a login con mensaje de timeout
 			$host = $_SERVER['HTTP_HOST'];
 			$uri  = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
-			$extra = "./user-login.php?timeout=1&reason=" . $reason;
+			$extra = "./login.php?timeout=1&reason=" . $reason;
 			header("Location: http://$host$uri/$extra");
 			exit();
 		}
 
-		// Sesión válida, actualizar última actividad
-		$sessionManager->updateLastActivity();
+		// Sesión válida, actualizar última actividad para GET requests
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+			$sessionManager->updateLastActivity();
+		}
 	}
 }
 ?>

@@ -673,6 +673,18 @@ function isAdmin($user_id = null, $connection = null) {
 }
 
 /**
+ * Verificar si el usuario tiene un rol administrativo
+ * Roles administrativos: admin_tecnico, admin_operativo, oficial_seguridad_informacion
+ */
+if (!function_exists('isAdminRole')) {
+    function isAdminRole($user_id = null, $connection = null) {
+        return hasRole('admin_tecnico', $user_id, $connection) ||
+               hasRole('admin_operativo', $user_id, $connection) ||
+               hasRole('oficial_seguridad_informacion', $user_id, $connection);
+    }
+}
+
+/**
  * ============================================================================
  * FUNCIONES DE GESTIÓN DE CONFIGURACIONES DEL SISTEMA
  * ============================================================================

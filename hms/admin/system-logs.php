@@ -3,7 +3,7 @@ session_start();
 error_reporting(0);
 include('include/config.php');
 include('include/checklogin.php');
-include('../include/rbac-functions.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 
 // Verificar acceso administrativo
 check_admin_access();

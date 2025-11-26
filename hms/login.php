@@ -2,9 +2,9 @@
 // Iniciar sesión y cargar configuraciones necesarias
 session_start();
 error_reporting(0);
-include("include/config.php");
-include("include/rbac-functions.php");
-include("include/recaptcha-config.php");
+include_once("include/config.php");
+include_once("include/rbac-functions.php");
+include_once("include/recaptcha-config.php");
 require_once("include/UserActivityLogger.php");
 
 // Variables para mensajes
@@ -286,7 +286,7 @@ if (isset($_POST['submit'])) {
                 $failed_attempts = $user['failed_login_attempts'] + 1;
 
                 // Obtener configuración de bloqueo
-                $config_sql = "SELECT setting_value FROM password_policy_config
+                $config_sql = "SELECT setting_name, setting_value FROM password_policy_config
                                WHERE setting_name IN ('max_failed_attempts', 'lockout_duration_minutes')";
                 $config_result = mysqli_query($con, $config_sql);
                 $config = [];
@@ -513,7 +513,14 @@ if (isset($_POST['submit'])) {
 
                         <div class="form-group">
                             <label><i class="fas fa-lock"></i> Contraseña</label>
-                            <input type="password" class="form-control" name="password" placeholder="Ingrese su contraseña" required>
+                            <div class="input-group">
+                                <input type="password" class="form-control" name="password" id="loginPassword" placeholder="Ingrese su contraseña" required>
+                                <span class="input-group-btn">
+                                    <button class="btn btn-default" type="button" id="toggleLoginPassword" style="height: 38px; border: 1px solid #ccc;">
+                                        <i class="fa fa-eye"></i>
+                                    </button>
+                                </span>
+                            </div>
                         </div>
 
                         <!-- reCAPTCHA v2 Visual Checkbox -->
@@ -550,6 +557,20 @@ if (isset($_POST['submit'])) {
     <script src="assets/js/email-validation.js"></script>
     <script>
         $(document).ready(function() {
+            // Toggle password visibility
+            $('#toggleLoginPassword').on('click', function() {
+                var passwordField = $('#loginPassword');
+                var icon = $(this).find('i');
+
+                if (passwordField.attr('type') === 'password') {
+                    passwordField.attr('type', 'text');
+                    icon.removeClass('fa-eye').addClass('fa-eye-slash');
+                } else {
+                    passwordField.attr('type', 'password');
+                    icon.removeClass('fa-eye-slash').addClass('fa-eye');
+                }
+            });
+
             // Validar email en tiempo real
             $('#login_email').on('blur change', function() {
                 var email = $(this).val().trim();

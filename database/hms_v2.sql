@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 30, 2025 at 12:49 PM
+-- Generation Time: Nov 26, 2025 at 03:15 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -68,6 +68,23 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `assign_role_to_user` (IN `p_user_id
     END IF;
 
     COMMIT;
+END$$
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `cleanup_inactive_sessions` (IN `timeout_minutes` INT)   BEGIN
+    -- Marcar sesiones inactivas como cerradas por timeout
+    UPDATE user_logs
+    SET
+        is_active = 0,
+        logout_time = NOW(),
+        logout_reason = 'timeout',
+        session_duration = TIMESTAMPDIFF(SECOND, login_time, NOW())
+    WHERE
+        is_active = 1
+        AND TIMESTAMPDIFF(MINUTE, login_time, NOW()) > timeout_minutes
+        AND logout_time IS NULL;
+
+    -- Retornar cantidad de sesiones cerradas
+    SELECT ROW_COUNT() as sessions_closed;
 END$$
 
 CREATE DEFINER=`root`@`localhost` PROCEDURE `create_user_with_audit` (IN `p_full_name` VARCHAR(255), IN `p_email` VARCHAR(255), IN `p_password` VARCHAR(255), IN `p_user_type` VARCHAR(20), IN `p_created_by` INT, IN `p_ip_address` VARCHAR(45), IN `p_reason` VARCHAR(255), OUT `p_new_user_id` INT)   BEGIN
@@ -303,6 +320,26 @@ CREATE TABLE `access_attempts_by_ip` (
 -- --------------------------------------------------------
 
 --
+-- Stand-in structure for view `active_sessions`
+-- (See below for the actual view)
+--
+CREATE TABLE `active_sessions` (
+`id` int(11)
+,`user_id` int(11)
+,`full_name` varchar(255)
+,`email` varchar(255)
+,`user_type` enum('patient','doctor','admin')
+,`login_time` timestamp
+,`ip_address` varchar(45)
+,`device_type` enum('desktop','mobile','tablet','other')
+,`browser` varchar(50)
+,`os` varchar(50)
+,`minutes_active` bigint(21)
+);
+
+-- --------------------------------------------------------
+
+--
 -- Stand-in structure for view `active_sessions_view`
 -- (See below for the actual view)
 --
@@ -391,7 +428,9 @@ CREATE TABLE `admins` (
 INSERT INTO `admins` (`id`, `user_id`, `employee_id`, `department`, `job_title`, `hire_date`, `technical_area`, `certifications`, `specialization`, `years_of_experience`, `education_level`, `office_phone`, `extension`, `office_location`, `reports_to`, `admin_level`, `clearance_level`, `can_access_production`, `can_modify_security`, `office_hours`, `on_call_schedule`, `timezone`, `main_responsibilities`, `assigned_systems`, `current_projects`, `last_security_training`, `security_training_expiry`, `background_check_date`, `background_check_status`, `total_incidents_resolved`, `average_resolution_time`, `performance_rating`, `last_performance_review`, `status`, `termination_date`, `termination_reason`, `notes`, `created_at`, `updated_at`) VALUES
 (2, 42, 'EMP00042', 'operations', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 'operational', 'basic', 0, 0, NULL, NULL, 'America/La_Paz', NULL, NULL, NULL, NULL, NULL, NULL, 'pending', 0, 0.00, 0.00, NULL, 'active', NULL, NULL, NULL, '2025-10-29 17:26:11', '2025-10-29 17:26:11'),
 (3, 44, 'EMP00044', 'operations', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 'operational', 'basic', 0, 0, NULL, NULL, 'America/La_Paz', NULL, NULL, NULL, NULL, NULL, NULL, 'pending', 0, 0.00, 0.00, NULL, 'active', NULL, NULL, NULL, '2025-10-29 17:34:17', '2025-10-29 17:34:17'),
-(4, 47, 'EMP00047', 'it', NULL, NULL, 'Sistemas', NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 'operational', 'basic', 0, 1, NULL, NULL, 'America/La_Paz', NULL, NULL, NULL, NULL, NULL, NULL, 'pending', 0, 0.00, 0.00, NULL, 'active', NULL, NULL, NULL, '2025-10-29 18:56:24', '2025-10-29 19:00:56');
+(4, 47, 'EMP00047', 'it', NULL, NULL, 'Sistemas', 'AWS', NULL, 0, NULL, NULL, NULL, NULL, NULL, 'operational', 'basic', 0, 1, NULL, NULL, 'America/La_Paz', NULL, NULL, NULL, NULL, NULL, NULL, 'pending', 0, 0.00, 0.00, NULL, 'active', NULL, NULL, NULL, '2025-10-29 18:56:24', '2025-11-26 00:48:54'),
+(5, 54, 'EMP00054', 'security', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, '', 'basic', 0, 0, NULL, NULL, 'America/La_Paz', NULL, NULL, NULL, NULL, NULL, NULL, 'pending', 0, 0.00, 0.00, NULL, 'active', NULL, NULL, NULL, '2025-10-30 12:38:40', '2025-10-30 12:38:40'),
+(6, 56, 'EMP00056', 'security', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 'operational', 'basic', 0, 0, NULL, NULL, 'America/La_Paz', NULL, NULL, NULL, NULL, NULL, NULL, 'pending', 0, 0.00, 0.00, NULL, 'active', NULL, NULL, NULL, '2025-11-26 00:47:34', '2025-11-26 00:47:34');
 
 -- --------------------------------------------------------
 
@@ -494,7 +533,27 @@ INSERT INTO `audit_role_changes` (`id`, `user_id`, `role_id`, `action`, `perform
 (79, 50, 3, 'assigned', 8, '2025-10-29 19:34:19', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', NULL),
 (80, 51, 4, 'assigned', 8, '2025-10-29 19:38:52', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', NULL),
 (81, 52, 4, 'assigned', 52, '2025-10-30 00:11:23', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', NULL),
-(82, 53, 4, 'assigned', 53, '2025-10-30 03:01:59', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', NULL);
+(82, 53, 4, 'assigned', 53, '2025-10-30 03:01:59', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', NULL),
+(83, 44, 1, 'revoked', 31, '2025-10-30 12:35:31', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', NULL),
+(84, 54, 2, 'assigned', 31, '2025-10-30 12:38:40', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', NULL),
+(85, 55, 4, 'assigned', 8, '2025-10-30 13:45:30', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', NULL),
+(86, 31, 2, 'assigned', 31, '2025-10-30 14:02:41', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', NULL),
+(87, NULL, 11, '', 8, '2025-11-05 02:04:49', NULL, NULL, NULL),
+(88, NULL, 2, '', 54, '2025-11-25 11:53:01', NULL, NULL, NULL),
+(89, NULL, 2, '', 54, '2025-11-25 11:53:03', NULL, NULL, NULL),
+(90, NULL, 2, '', 8, '2025-11-25 13:48:18', NULL, NULL, NULL),
+(91, NULL, 2, '', 8, '2025-11-25 13:54:48', NULL, NULL, NULL),
+(92, NULL, 2, '', 8, '2025-11-25 13:56:59', NULL, NULL, NULL),
+(93, NULL, 2, '', 8, '2025-11-25 14:01:01', NULL, NULL, NULL),
+(94, NULL, 11, '', 8, '2025-11-26 00:00:41', NULL, NULL, NULL),
+(95, NULL, 11, '', 8, '2025-11-26 00:01:07', NULL, NULL, NULL),
+(96, NULL, 12, '', 8, '2025-11-26 00:19:24', NULL, NULL, NULL),
+(97, 56, 2, 'assigned', 8, '2025-11-26 00:47:34', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', NULL),
+(98, 47, 4, 'revoked', 8, '2025-11-26 00:48:54', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', NULL),
+(99, 57, 4, 'assigned', 57, '2025-11-26 01:19:28', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', NULL),
+(100, 58, 4, 'assigned', 58, '2025-11-26 01:34:53', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', NULL),
+(101, 59, 4, 'assigned', 59, '2025-11-26 01:42:03', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', NULL),
+(102, 60, 4, 'assigned', 8, '2025-11-26 01:44:21', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', NULL);
 
 -- --------------------------------------------------------
 
@@ -772,7 +831,99 @@ INSERT INTO `login_attempts` (`id`, `email`, `user_id`, `ip_address`, `user_agen
 (130, 'antonio.c@clinica.muelitas.com', 53, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'failed_password', '2025-10-30 04:17:20'),
 (131, 'antonio.c@clinica.muelitas.com', 53, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '', '2025-10-30 04:17:40'),
 (132, 'juan.t@clinica.muelitas.com', 25, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'account_inactive', '2025-10-30 06:05:45'),
-(133, 'antonio.c@clinica.muelitas.com', 53, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '', '2025-10-30 06:07:05');
+(133, 'antonio.c@clinica.muelitas.com', 53, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '', '2025-10-30 06:07:05'),
+(134, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 11:54:31'),
+(135, 'juan.t@clinica.muelitas.com', 25, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'account_inactive', '2025-10-30 12:02:06'),
+(136, 'maria.p@clinica.muelitas.com', 42, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'failed_password', '2025-10-30 12:32:39'),
+(137, 'fredy.y@clinica.muelitas.com', 31, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'failed_password', '2025-10-30 12:33:36'),
+(138, 'fredy.y@clinica.muelitas.com', 31, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 12:34:03'),
+(139, 'juan.p@clinica.muelitas.com', 44, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'failed_password', '2025-10-30 12:37:16'),
+(140, 'juan.p@clinica.muelitas.com', 44, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'failed_password', '2025-10-30 12:37:45'),
+(141, 'walter.q@clinica.muelitas.com', 54, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 12:39:52'),
+(142, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 12:40:49'),
+(143, 'fernando.d@clinica.muelitas.com', 52, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'failed_password', '2025-10-30 12:41:57'),
+(144, 'fernando.d@clinica.muelitas.com', 52, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 12:42:19'),
+(145, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 12:44:00'),
+(146, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 12:45:46'),
+(147, 'fredy.y@clinica.muelitas.com', 31, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'failed_password', '2025-10-30 13:58:58'),
+(148, 'fredy.y@clinica.muelitas.com', 31, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'failed_password', '2025-10-30 13:59:17'),
+(149, 'fredy.y@clinica.muelitas.com', 31, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 14:01:20'),
+(150, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 14:12:48'),
+(151, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'success', '2025-10-30 14:21:09'),
+(152, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-05 01:16:16'),
+(153, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 01:10:39'),
+(154, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 01:22:51'),
+(155, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 02:22:59'),
+(156, 'fernando.d@clinica.muelitas.com', 52, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 02:25:28'),
+(157, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 02:26:48'),
+(158, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 02:45:08'),
+(159, 'willy.z@clinica.muelitas.com', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', '', '2025-11-25 06:21:01'),
+(160, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 06:21:53'),
+(161, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 06:22:24'),
+(162, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', '', '2025-11-25 06:23:13'),
+(163, 'fredy.y@clinica.muelitas.com', 31, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 06:24:47'),
+(164, 'fredy.y@clinica.muelitas.com', 31, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 06:27:14'),
+(165, 'fernando.d@clinica.muelitas.com', 52, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 06:31:46'),
+(166, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 06:32:29'),
+(167, 'gustavo.c@clinica.muelitas.com', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', '', '2025-11-25 11:40:14'),
+(168, 'fredy.y@clinica.muelitas.com', 31, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 11:42:01'),
+(169, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 11:43:21'),
+(170, 'walter.q@clinica.muelitas.com', 54, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 11:46:23'),
+(171, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 12:00:18'),
+(172, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 12:05:08'),
+(173, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 12:12:35'),
+(174, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 12:25:21'),
+(175, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 12:29:35'),
+(176, 'walter.q@clinica.muelitas.com', 54, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 12:31:40'),
+(177, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 12:36:02'),
+(178, 'fernando.d@clinica.muelitas.com', 52, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 12:38:12'),
+(179, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 12:58:48'),
+(180, 'walter.q@clinica.muelitas.com', 54, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 13:04:57'),
+(181, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 13:11:59'),
+(182, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 13:17:42'),
+(183, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 13:18:02'),
+(184, 'juan.p@clinica.muelitas.com', 44, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', '', '2025-11-25 13:18:58'),
+(185, 'maria.p@clinica.muelitas.com', 42, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 13:19:43'),
+(186, 'maria.p@clinica.muelitas.com', 42, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', '', '2025-11-25 13:21:05'),
+(187, 'juan.p@clinica.muelitas.com', 44, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 13:24:08'),
+(188, 'juan.p@clinica.muelitas.com', 44, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 13:24:31'),
+(189, 'juan.p@clinica.muelitas.com', 44, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', '', '2025-11-25 13:25:04'),
+(190, 'maria.p@clinica.muelitas.com', 42, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 13:26:57'),
+(191, 'walter.q@clinica.muelitas.com', 54, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 13:27:34'),
+(192, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 13:40:33'),
+(193, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 13:47:23'),
+(194, 'walter.q@clinica.muelitas.com', 54, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 13:49:59'),
+(195, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 13:55:55'),
+(196, 'walter.q@clinica.muelitas.com', 54, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 13:57:31'),
+(197, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 14:02:34'),
+(198, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 17:21:59'),
+(199, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 17:22:40'),
+(200, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 17:28:19'),
+(201, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 17:39:09'),
+(202, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 17:40:14'),
+(203, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-25 17:48:45'),
+(204, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 17:49:59'),
+(205, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 18:01:33'),
+(206, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 19:29:37'),
+(207, 'gustavo.c@clinica.muelitas.com', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', '', '2025-11-25 19:29:43'),
+(208, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 19:30:06'),
+(209, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-25 23:59:29'),
+(210, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 00:15:12'),
+(211, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 00:25:35'),
+(212, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 00:32:14'),
+(213, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 00:35:34'),
+(214, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 00:46:06'),
+(215, 'andy.c@clinica.muelitas.com', 57, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 01:19:58'),
+(216, 'andres.r@clinica.muelitas.com', 59, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 01:42:35'),
+(217, 'willy.z@clinica.muelitas.com', 8, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 01:43:13'),
+(218, 'fernando.d@clinica.muelitas.com', 52, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 01:46:50'),
+(219, 'fernando.d@clinica.muelitas.com', 52, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 01:50:21'),
+(220, 'fernando.d@clinica.muelitas.com', 52, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 01:51:10'),
+(221, 'gustavo.c@clinica.muelitas.com', 50, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 01:53:45'),
+(222, 'andres.m@clinica.muelitas.com', 60, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-26 01:59:58'),
+(223, 'andres.r@clinica.muelitas.com', 59, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'failed_password', '2025-11-26 02:00:21'),
+(224, 'andres.r@clinica.muelitas.com', 59, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 02:00:50'),
+(225, 'fernando.d@clinica.muelitas.com', 52, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'success', '2025-11-26 02:03:49');
 
 -- --------------------------------------------------------
 
@@ -794,7 +945,10 @@ CREATE TABLE `password_history` (
 --
 
 INSERT INTO `password_history` (`id`, `user_id`, `password_hash`, `changed_at`, `changed_by`, `ip_address`) VALUES
-(14, 53, '$2y$10$AgefRVMOJ8pLSN7p5KvD/.8U4EjLA.2b.asIedXXYquDSN6XhKDm.', '2025-10-30 03:58:15', 53, '::1');
+(14, 53, '$2y$10$AgefRVMOJ8pLSN7p5KvD/.8U4EjLA.2b.asIedXXYquDSN6XhKDm.', '2025-10-30 03:58:15', 53, '::1'),
+(15, 54, '$2y$10$1L3mqTdRTY8dji4Qkfx2GeE9w9yQ3eO/1TbAzQml5hzyTHraJUnVC', '2025-11-25 13:08:22', 54, '::1'),
+(16, 50, '$2y$10$Pc1ibcfpiBx5i0OFJ2MsUO93kNY7jrDpT4rgsgU7PlmY4U8qCwNJq', '2025-11-25 18:02:32', 50, '::1'),
+(17, 52, '$2y$10$tWCwEo0wVeJM9w3GXi8rc.6DEASvYQH5MQxcwAF5qfLDDPB.nElOG', '2025-11-26 01:48:50', 52, '::1');
 
 -- --------------------------------------------------------
 
@@ -816,7 +970,7 @@ CREATE TABLE `password_policy_config` (
 --
 
 INSERT INTO `password_policy_config` (`id`, `setting_name`, `setting_value`, `description`, `updated_at`, `updated_by`) VALUES
-(1, 'min_length', '12', 'Longitud mínima de contraseña', '2025-10-30 03:52:24', 8),
+(1, 'min_length', '10', 'Longitud mínima de contraseña', '2025-11-25 13:06:46', 54),
 (2, 'max_length', '64', 'Longitud máxima de contraseña', '2025-10-21 00:20:33', NULL),
 (3, 'require_uppercase', '1', 'Requiere al menos 1 mayúscula (1=sí, 0=no)', '2025-10-21 00:20:33', NULL),
 (4, 'require_lowercase', '1', 'Requiere al menos 1 minúscula (1=sí, 0=no)', '2025-10-21 00:20:33', NULL),
@@ -921,7 +1075,12 @@ INSERT INTO `patients` (`id`, `user_id`, `address`, `city`, `state`, `postal_cod
 (5, 48, 'La Paz - Bolivia', 'CIUDAD LA PAZ', NULL, NULL, '76587463', NULL, NULL, 'female', NULL, 'O+', NULL, NULL, 'ninguna', 'ninguna', NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-10-29', 'active', NULL, '2025-10-29 19:02:04', '2025-10-29 19:06:47'),
 (6, 51, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'male', '2014-03-29', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-10-29', 'active', NULL, '2025-10-29 19:38:52', '2025-10-29 19:38:52'),
 (7, 52, 'La Paz - Bolivia', 'La Paz', NULL, NULL, NULL, NULL, NULL, 'male', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-10-29', 'active', NULL, '2025-10-30 00:11:22', '2025-10-30 00:11:22'),
-(8, 53, 'La Paz - Bolivia', 'La Paz', NULL, NULL, NULL, NULL, NULL, 'male', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-10-29', 'active', NULL, '2025-10-30 03:01:59', '2025-10-30 03:01:59');
+(8, 53, 'La Paz - Bolivia', 'La Paz', NULL, NULL, NULL, NULL, NULL, 'male', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-10-29', 'active', NULL, '2025-10-30 03:01:59', '2025-10-30 03:01:59'),
+(9, 55, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'female', '1990-02-01', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-10-30', 'active', NULL, '2025-10-30 13:45:30', '2025-10-30 13:45:30'),
+(10, 57, 'La Paz - Bolivia', 'La Paz', NULL, NULL, NULL, NULL, NULL, 'male', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-11-25', 'active', NULL, '2025-11-26 01:19:28', '2025-11-26 01:19:28'),
+(11, 58, 'La Paz - Bolivia', 'La Paz', NULL, NULL, NULL, NULL, NULL, 'male', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-11-25', 'active', NULL, '2025-11-26 01:34:53', '2025-11-26 01:34:53'),
+(12, 59, 'La Paz - Bolivia', 'Bolivia', NULL, NULL, NULL, NULL, NULL, 'male', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-11-25', 'active', NULL, '2025-11-26 01:42:03', '2025-11-26 01:42:03'),
+(13, 60, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, 0, 0, NULL, '2025-11-25', 'active', NULL, '2025-11-26 01:44:21', '2025-11-26 01:44:21');
 
 -- --------------------------------------------------------
 
@@ -1079,7 +1238,7 @@ CREATE TABLE `roles` (
 --
 
 INSERT INTO `roles` (`id`, `role_name`, `display_name`, `description`, `is_system_role`, `priority`, `status`, `created_at`, `updated_at`, `created_by`) VALUES
-(1, 'admin_tecnico', 'Administrador Técnico', 'Supervisa configuración y seguridad del sistema', 1, 1, 'active', '2025-10-21 11:40:15', '2025-10-24 23:57:53', NULL),
+(1, 'admin_tecnico', 'Administrador Técnico', 'Supervisa configuración y seguridad del sistema', 1, 1, 'active', '2025-10-21 11:40:15', '2025-10-30 14:21:34', NULL),
 (2, 'oficial_seguridad_informacion', 'OSI', 'Protección de los activos de información de la organización', 1, 10, 'active', '2025-10-21 11:40:15', '2025-10-23 22:22:17', NULL),
 (3, 'doctor', 'Doctor', 'Gestión de pacientes, citas y registros médicos', 1, 20, 'active', '2025-10-21 11:40:15', '2025-10-21 11:40:15', NULL),
 (4, 'patient', 'Paciente', 'Acceso limitado a sus propios datos y citas', 1, 40, 'active', '2025-10-21 11:40:15', '2025-10-21 11:40:15', NULL),
@@ -1087,28 +1246,16 @@ INSERT INTO `roles` (`id`, `role_name`, `display_name`, `description`, `is_syste
 (6, 'nurse', 'Enfermera', 'Asistencia en registros médicos y gestión de pacientes', 1, 25, 'active', '2025-10-21 11:40:15', '2025-10-21 11:40:15', NULL),
 (7, 'lab_technician', 'Técnico de Laboratorio', 'Gestión de resultados de laboratorio', 1, 35, 'active', '2025-10-21 11:40:15', '2025-10-21 11:40:15', NULL),
 (10, 'admin_operativo', 'Administrador Operativo', 'Gestiona usuarios, pacientes y doctores', 0, 5, 'active', '2025-10-23 00:59:21', '2025-10-25 00:00:32', NULL),
-(11, 'auditor_uno', 'Auditor 1', 'Supervisa y verifica las acciones del sistema para garantizar el cumplimiento y la seguridad', 0, 45, 'inactive', '2025-10-25 00:10:23', '2025-10-25 00:28:05', NULL);
+(11, 'auditor_uno', 'Auditor 1', 'Supervisa y verifica las acciones del sistema para garantizar el cumplimiento y la seguridad', 0, 44, 'active', '2025-10-25 00:10:23', '2025-11-26 00:00:57', NULL),
+(12, 'auditor_u', 'Auditor 2', 'Audita a la gestion de usuarios', 0, 50, 'inactive', '2025-11-26 00:19:06', '2025-11-26 00:19:41', NULL);
 
 -- --------------------------------------------------------
 
 --
 -- Table structure for table `role_hierarchy`
 --
-
-CREATE TABLE `role_hierarchy` (
-  `id` int(11) NOT NULL,
-  `parent_role_id` int(11) NOT NULL COMMENT 'Rol padre (hereda a)',
-  `child_role_id` int(11) NOT NULL COMMENT 'Rol hijo (hereda de)'
-) ;
-
---
--- Dumping data for table `role_hierarchy`
---
-
-INSERT INTO `role_hierarchy` (`id`, `parent_role_id`, `child_role_id`) VALUES
-(1, 2, 3),
-(2, 2, 5),
-(3, 3, 6);
+-- Error reading structure for table hms_v2.role_hierarchy: #1932 - Table &#039;hms_v2.role_hierarchy&#039; doesn&#039;t exist in engine
+-- Error reading data for table hms_v2.role_hierarchy: #1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#039;FROM `hms_v2`.`role_hierarchy`&#039; at line 1
 
 -- --------------------------------------------------------
 
@@ -1150,14 +1297,6 @@ INSERT INTO `role_permissions` (`id`, `role_id`, `permission_id`, `granted_at`, 
 (517, 10, 6, '2025-10-26 23:35:40', 8),
 (518, 10, 8, '2025-10-26 23:35:40', 8),
 (519, 10, 1, '2025-10-26 23:35:40', 8),
-(520, 2, 56, '2025-10-26 23:36:48', 8),
-(521, 2, 58, '2025-10-26 23:36:48', 8),
-(522, 2, 57, '2025-10-26 23:36:48', 8),
-(523, 2, 55, '2025-10-26 23:36:48', 8),
-(524, 2, 53, '2025-10-26 23:36:48', 8),
-(525, 2, 51, '2025-10-26 23:36:48', 8),
-(526, 2, 49, '2025-10-26 23:36:48', 8),
-(527, 2, 48, '2025-10-26 23:36:48', 8),
 (528, 3, 27, '2025-10-26 23:38:13', 8),
 (529, 3, 26, '2025-10-26 23:38:13', 8),
 (530, 3, 24, '2025-10-26 23:38:13', 8),
@@ -1241,7 +1380,52 @@ INSERT INTO `role_permissions` (`id`, `role_id`, `permission_id`, `granted_at`, 
 (608, 1, 7, '2025-10-27 19:12:41', 8),
 (609, 1, 6, '2025-10-27 19:12:41', 8),
 (610, 1, 8, '2025-10-27 19:12:41', 8),
-(611, 1, 1, '2025-10-27 19:12:41', 8);
+(611, 1, 1, '2025-10-27 19:12:41', 8),
+(655, 2, 56, '2025-11-25 14:01:01', 8),
+(656, 2, 58, '2025-11-25 14:01:01', 8),
+(657, 2, 57, '2025-11-25 14:01:01', 8),
+(658, 2, 55, '2025-11-25 14:01:01', 8),
+(659, 2, 53, '2025-11-25 14:01:01', 8),
+(660, 2, 51, '2025-11-25 14:01:01', 8),
+(661, 2, 49, '2025-11-25 14:01:01', 8),
+(662, 2, 48, '2025-11-25 14:01:01', 8),
+(681, 11, 56, '2025-11-26 00:01:07', 8),
+(682, 11, 58, '2025-11-26 00:01:07', 8),
+(683, 11, 57, '2025-11-26 00:01:07', 8),
+(684, 11, 55, '2025-11-26 00:01:07', 8),
+(685, 11, 53, '2025-11-26 00:01:07', 8),
+(686, 11, 51, '2025-11-26 00:01:07', 8),
+(687, 11, 49, '2025-11-26 00:01:07', 8),
+(688, 11, 48, '2025-11-26 00:01:07', 8),
+(689, 11, 50, '2025-11-26 00:01:07', 8),
+(690, 11, 54, '2025-11-26 00:01:07', 8),
+(691, 11, 52, '2025-11-26 00:01:07', 8),
+(692, 2, 1, '2025-11-26 00:13:29', NULL),
+(693, 2, 2, '2025-11-26 00:13:29', NULL),
+(694, 2, 3, '2025-11-26 00:13:29', NULL),
+(695, 2, 4, '2025-11-26 00:13:29', NULL),
+(696, 2, 5, '2025-11-26 00:13:29', NULL),
+(697, 2, 8, '2025-11-26 00:13:29', NULL),
+(698, 12, 27, '2025-11-26 00:19:24', 8),
+(699, 12, 26, '2025-11-26 00:19:24', 8),
+(700, 12, 24, '2025-11-26 00:19:24', 8),
+(701, 12, 25, '2025-11-26 00:19:24', 8),
+(702, 12, 28, '2025-11-26 00:19:24', 8),
+(703, 12, 22, '2025-11-26 00:19:24', 8),
+(704, 12, 23, '2025-11-26 00:19:24', 8),
+(705, 12, 17, '2025-11-26 00:19:24', 8),
+(706, 12, 19, '2025-11-26 00:19:24', 8),
+(707, 12, 18, '2025-11-26 00:19:24', 8),
+(708, 12, 20, '2025-11-26 00:19:24', 8),
+(709, 12, 21, '2025-11-26 00:19:24', 8),
+(710, 12, 16, '2025-11-26 00:19:24', 8),
+(711, 12, 11, '2025-11-26 00:19:24', 8),
+(712, 12, 13, '2025-11-26 00:19:24', 8),
+(713, 12, 12, '2025-11-26 00:19:24', 8),
+(714, 12, 15, '2025-11-26 00:19:24', 8),
+(715, 12, 14, '2025-11-26 00:19:24', 8),
+(716, 12, 10, '2025-11-26 00:19:24', 8),
+(717, 12, 9, '2025-11-26 00:19:24', 8);
 
 -- --------------------------------------------------------
 
@@ -1411,7 +1595,37 @@ INSERT INTO `security_logs` (`id`, `user_id`, `event_type`, `event_description`,
 (128, 37, 'unauthorized_access', 'Intento de acceso no autorizado - Tipo: permission, Requerido: view_users', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '{\"access_type\":\"permission\",\"required\":\"view_users\",\"page\":\"\\/hospital\\/hms\\/admin\\/manage-users.php?tab=listado\",\"method\":\"GET\"}', '2025-10-28 12:42:31'),
 (129, 37, 'unauthorized_access', 'Intento de acceso no autorizado - Tipo: permission, Requerido: view_users', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '{\"access_type\":\"permission\",\"required\":\"view_users\",\"page\":\"\\/hospital\\/hms\\/admin\\/manage-users.php?tab=stats\",\"method\":\"GET\"}', '2025-10-28 12:42:33'),
 (130, 8, 'unauthorized_access', 'Intento de acceso no autorizado - Tipo: permission, Requerido: security.unlock_accounts', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '{\"access_type\":\"permission\",\"required\":\"security.unlock_accounts\",\"page\":\"\\/hospital\\/hms\\/admin\\/unlock-accounts.php\",\"method\":\"GET\"}', '2025-10-30 05:55:35'),
-(131, 8, 'unauthorized_access', 'Intento de acceso no autorizado - Tipo: permission, Requerido: security.unlock_accounts', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '{\"access_type\":\"permission\",\"required\":\"security.unlock_accounts\",\"page\":\"\\/hospital\\/hms\\/admin\\/unlock-accounts.php\",\"method\":\"GET\"}', '2025-10-30 06:03:07');
+(131, 8, 'unauthorized_access', 'Intento de acceso no autorizado - Tipo: permission, Requerido: security.unlock_accounts', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '{\"access_type\":\"permission\",\"required\":\"security.unlock_accounts\",\"page\":\"\\/hospital\\/hms\\/admin\\/unlock-accounts.php\",\"method\":\"GET\"}', '2025-10-30 06:03:07'),
+(132, 8, 'unauthorized_access', 'Intento de acceso no autorizado - Tipo: permission, Requerido: manage_roles', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '{\"access_type\":\"permission\",\"required\":\"manage_roles\",\"page\":\"\\/hospital\\/hms\\/admin\\/manage-roles.php\",\"method\":\"GET\"}', '2025-10-30 13:51:49'),
+(133, 8, 'unauthorized_access', 'Intento de acceso no autorizado - Tipo: permission, Requerido: manage_roles', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '{\"access_type\":\"permission\",\"required\":\"manage_roles\",\"page\":\"\\/hospital\\/hms\\/admin\\/manage-roles.php\",\"method\":\"GET\"}', '2025-10-30 13:52:49'),
+(134, 8, 'unauthorized_access', 'Intento de acceso no autorizado - Tipo: permission, Requerido: manage_roles', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '{\"access_type\":\"permission\",\"required\":\"manage_roles\",\"page\":\"\\/hospital\\/hms\\/admin\\/manage-roles.php\",\"method\":\"POST\"}', '2025-10-30 14:20:02'),
+(135, 8, 'unauthorized_access', 'Intento de acceso no autorizado - Tipo: permission, Requerido: manage_roles', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', '{\"access_type\":\"permission\",\"required\":\"manage_roles\",\"page\":\"\\/hospital\\/hms\\/admin\\/manage-roles.php\",\"method\":\"GET\"}', '2025-10-30 14:20:07');
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `sessions_by_browser`
+-- (See below for the actual view)
+--
+CREATE TABLE `sessions_by_browser` (
+`browser` varchar(50)
+,`total_sessions` bigint(21)
+,`unique_users` bigint(21)
+,`avg_duration_seconds` decimal(14,4)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `sessions_by_device`
+-- (See below for the actual view)
+--
+CREATE TABLE `sessions_by_device` (
+`device_type` enum('desktop','mobile','tablet','other')
+,`total_sessions` bigint(21)
+,`unique_users` bigint(21)
+,`avg_duration_seconds` decimal(14,4)
+);
 
 -- --------------------------------------------------------
 
@@ -1445,7 +1659,12 @@ INSERT INTO `system_settings` (`id`, `setting_key`, `setting_value`, `setting_ca
 (9, 'email_domain', 'clinica.muelitas.com', 'email', 'Dominio corporativo para emails', '2025-10-28 13:26:21', NULL),
 (10, 'email_format_template', '{firstname}.{lastname_initial}@{domain}', 'email', 'Plantilla de formato de email. Tokens: {firstname}, {lastname}, {firstname_initial}, {lastname_initial}, {domain}', '2025-10-28 08:55:57', NULL),
 (11, 'email_auto_generate', '1', 'email', 'Auto-generar emails al crear usuarios (1=sí, 0=no)', '2025-10-28 08:55:57', NULL),
-(12, 'email_allow_custom', '0', 'email', 'Permitir emails personalizados fuera del formato (1=sí, 0=no)', '2025-10-28 08:55:57', NULL);
+(12, 'email_allow_custom', '0', 'email', 'Permitir emails personalizados fuera del formato (1=sí, 0=no)', '2025-10-28 08:55:57', NULL),
+(13, 'session_timeout_minutes', '5', 'security', 'Tiempo de inactividad en minutos antes de cerrar sesión', '2025-11-25 13:00:16', 8),
+(14, 'session_max_duration_hours', '8', 'security', 'Duración máxima de sesión en horas', '2025-11-25 13:00:16', 8),
+(15, 'session_warning_minutes', '2', 'security', 'Minutos antes de mostrar advertencia de expiración', '2025-11-25 13:00:16', 8),
+(16, 'remember_me_enabled', '1', 'security', 'Habilitar función Recordarme (1=si, 0=no)', '2025-11-25 13:00:16', 8),
+(17, 'remember_me_duration_days', '30', 'security', 'Duración de la cookie Recordarme en días', '2025-11-25 13:00:16', 8);
 
 -- --------------------------------------------------------
 
@@ -1551,32 +1770,39 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `email`, `password`, `user_type`, `full_name`, `status`, `created_at`, `updated_at`, `last_login`, `failed_login_attempts`, `lockout_count`, `last_lockout_date`, `account_locked_until`, `password_expires_at`, `password_changed_at`, `last_login_ip`, `force_password_change`) VALUES
-(8, 'willy.z@clinica.muelitas.com', '$2y$12$xpRZx/B1nX.nHu9uV0eY6ecbfxFDfbJhibXgKsW9xtoWcbk4Za7m.', 'admin', 'Willy Perez Marco', 'active', '2025-10-21 00:57:55', '2025-10-30 04:09:28', '2025-10-30 04:09:28', 0, 0, NULL, NULL, '2026-01-18 20:57:55', '2025-10-20 20:57:55', '::1', 0),
-(24, 'pablo.s@clinica.muelitas.com', '$2y$10$VZZC5SxyYa.XPJ00cED9MeaDtEDZJo3RVNfAzaIzfmpsoVIZhEU6a', 'patient', 'Pablo Chávez Sánchez', 'active', '2025-10-24 00:37:22', '2025-10-24 02:45:30', '2025-10-24 00:44:09', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
+(8, 'willy.z@clinica.muelitas.com', '$2y$12$xpRZx/B1nX.nHu9uV0eY6ecbfxFDfbJhibXgKsW9xtoWcbk4Za7m.', 'admin', 'Willy Perez Marco', 'active', '2025-10-21 00:57:55', '2025-11-26 01:43:13', '2025-11-26 01:43:13', 0, 0, NULL, NULL, '2026-01-18 20:57:55', '2025-10-20 20:57:55', '::1', 0),
+(24, 'pablo.s@clinica.muelitas.com', '$2y$10$VZZC5SxyYa.XPJ00cED9MeaDtEDZJo3RVNfAzaIzfmpsoVIZhEU6a', 'patient', 'Pablo Chávez Sánchez', 'inactive', '2025-10-24 00:37:22', '2025-11-25 12:34:06', '2025-10-24 00:44:09', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
 (25, 'juan.t@clinica.muelitas.com', '$2y$10$1bj.m68c2pFWtXie1tvonOR7dAJwlgK5NiGe2q7WMoZeinJIFeUHG', 'patient', 'Juan Andres Torrez', 'inactive', '2025-10-24 00:48:37', '2025-10-29 18:28:10', '2025-10-28 05:20:15', 3, 0, NULL, '2025-10-28 08:22:25', NULL, NULL, '::1', 0),
 (26, 'marcos.t@clinica.muelitas.com', '$2y$10$HFyVWzWRyM8/lpmgM0zO/eIjCphn1ucufvwrG8UASRzd/tqmi1sD2', 'doctor', 'Marcos Torrico Gutiérrez', 'inactive', '2025-10-24 00:55:25', '2025-10-24 02:48:05', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
 (27, 'quenta.f@clinica.muelitas.com', '$2y$10$UVW7UQllD36gM4xJaU79v.dzh5XQ/9MexqMpVC8Yl1XRhja7wVbt6', 'patient', 'Quenta Flores Ramos', 'inactive', '2025-10-24 01:22:17', '2025-10-24 01:49:51', '2025-10-24 01:22:32', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
 (28, 'paul.g@clinica.muelitas.com', '$2y$10$FT/ugM8GMFsQ4nUUUM9tD.ie6tAWDjym8fVgeoh/K2T85MgKlO/Wu', 'patient', 'Paul Gomez Lopez', 'active', '2025-10-24 01:47:03', '2025-10-24 01:47:46', '2025-10-24 01:47:46', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
 (29, 'carlos.m@clinica.muelitas.com', '$2y$10$iQ1/PtzCFJJjwUr/P5AywOMZOSp8nQCFJwGktK6lxeaJCUFw2Bu.i', 'doctor', 'Carlos Molina Vázquez', 'active', '2025-10-24 01:52:23', '2025-10-28 05:39:25', '2025-10-28 05:39:25', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
 (30, 'adrian.m@clinica.muelitas.com', '$2y$10$PIrEjHVJ2F71XWBf5LcnSeuTLlXGTKfDHuXjF8oAOqmSgQ7JRbTrq', 'patient', 'Adrian Medina Jiménez', 'active', '2025-10-24 02:36:18', '2025-10-30 04:16:09', '2025-10-27 02:28:01', 1, 0, NULL, NULL, NULL, NULL, '::1', 0),
-(31, 'fredy.y@clinica.muelitas.com', '$2y$10$AHhB3AXA1xKXqGivbbWlpOXjWqus8Rmz/naa4fEHFudKCvgdVzNgO', 'admin', 'Fredy Yousaf Lon', 'active', '2025-10-26 23:30:14', '2025-10-27 15:01:21', '2025-10-27 15:01:21', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
-(34, 'gustavo.quisbert.c@ucb.edu.bo', '$2y$10$x8oUdXTz8TkcwAj9OeFCcuSQaMV3rnmsHA2zR7Gq/RjRhRbzjzUwe', 'doctor', 'gustavo', 'blocked', '2025-10-27 19:13:34', '2025-10-28 11:50:32', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
+(31, 'fredy.y@clinica.muelitas.com', '$2y$10$AHhB3AXA1xKXqGivbbWlpOXjWqus8Rmz/naa4fEHFudKCvgdVzNgO', 'admin', 'Fredy Yousaf Lon', 'active', '2025-10-26 23:30:14', '2025-11-26 00:02:42', '2025-11-25 06:27:14', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
+(34, 'gustavo.quisbert.c@ucb.edu.bo', '$2y$10$x8oUdXTz8TkcwAj9OeFCcuSQaMV3rnmsHA2zR7Gq/RjRhRbzjzUwe', 'doctor', 'gustavo', 'inactive', '2025-10-27 19:13:34', '2025-11-26 00:01:42', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
 (35, 'gustavo.walter.q@clinica.dental.muelitas', '$2y$10$nCRMKN08x5oe7XcDiTMo6uVBVK1yUAAc.zTT2v6gsVt../y4x9gyy', 'patient', 'Gustavo Walter Quisbert Chana', 'inactive', '2025-10-28 11:31:44', '2025-10-28 11:34:26', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
 (36, 'gustavo.q@clinica.dental.muelitas', '$2y$10$9aomuZCJkKJngO.okkjjKe5tciREwBeB82NAkWnSpehb8M7l5Ppci', 'patient', 'Gustavo Quisbert Chana', 'inactive', '2025-10-28 11:33:18', '2025-10-28 11:34:32', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
 (37, 'juan.c@clinica.dental.muelitas', '$2y$10$o7IA56/YQigcZAvbf3fvHeYtAxYX49VIjKEHWEMFkn5sKdk2mCTj2', 'patient', 'Juan Jose Claros Sanchez', 'active', '2025-10-28 12:41:50', '2025-10-28 12:42:05', '2025-10-28 12:42:05', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
 (41, 'antonio.gs@clinica.muelitas.com', '$2y$10$UBFQGcEazCtLF4qiIsPIUOWZprV3/mjTPMC85sBlcZqKk6PkimG82', 'doctor', 'Antonio Doria Gutierrez Ramirez', 'active', '2025-10-29 17:24:10', '2025-10-29 18:40:03', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
-(42, 'maria.p@clinica.muelitas.com', '$2y$10$VAJnvJsrENZLpl9124XaPe6PtGJS3Cv1BiuJ2uDlkgW4LYYiXyIz2', 'admin', 'Maria Fernanda  Perez Velasquez', 'active', '2025-10-29 17:26:11', '2025-10-29 17:26:11', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
+(42, 'maria.p@clinica.muelitas.com', '$2y$10$VAJnvJsrENZLpl9124XaPe6PtGJS3Cv1BiuJ2uDlkgW4LYYiXyIz2', 'admin', 'Maria Fernanda  Perez Velasquez', 'active', '2025-10-29 17:26:11', '2025-11-26 00:03:07', NULL, 0, 1, '2025-11-25 09:21:05', NULL, NULL, NULL, NULL, 0),
 (43, 'juan.c@clinica.muelitas.com', '$2y$10$AtMbmKcizQ7jHsui999QWePHo5OPIsAYSuWiwfkU.EQFk.GqCNGve', 'patient', 'Juan Jose Claros Perez', 'active', '2025-10-29 17:28:59', '2025-10-29 17:28:59', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
-(44, 'juan.p@clinica.muelitas.com', '$2y$10$GvGZ/9fqKyk6WA6zySvHl.FVwM3AEWnko.DeOzRPcbIpsar6ih5Ou', 'admin', 'Juan Jose Claros Perez', 'active', '2025-10-29 17:34:17', '2025-10-29 17:34:17', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
+(44, 'juan.p@clinica.muelitas.com', '$2y$10$GvGZ/9fqKyk6WA6zySvHl.FVwM3AEWnko.DeOzRPcbIpsar6ih5Ou', 'admin', 'Juan Jose Claros Perez', 'active', '2025-10-29 17:34:17', '2025-11-25 13:25:04', NULL, 3, 2, '2025-11-25 09:25:04', '2025-11-25 11:25:04', NULL, NULL, NULL, 0),
 (45, 'jose.c@clinica.muelitas.com', '$2y$10$IxJNqCgro2B1xOnyfOUfHuOCwMNX0c6UKk3NizGlEePpfFhE7F05u', 'patient', 'Juan Jose Claros Perez', 'active', '2025-10-29 18:12:33', '2025-10-29 18:12:33', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
 (46, 'julio.g@clinica.muelitas.com', '$2y$10$dCZV4LrzHZEQmCMmn.ARmeQWQ1FjMKLpuTMfupFZOqDjdib7V/43W', 'patient', 'Julio Cesar Gutierrez Ramirez', 'active', '2025-10-29 18:29:45', '2025-10-29 18:29:45', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
 (47, 'samuel.d@clinica.muelitas.com', '$2y$10$f1gTWnuRIXRABMp3kEbuAOjSQshLE/zEXKeuzuBX0.GBCG7LSDuo.', 'admin', 'Samuel Doria Medina', 'active', '2025-10-29 18:56:24', '2025-10-29 18:56:24', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
 (48, 'jose.p@clinica.muelitas.com', '$2y$10$Ig8xVYd8enMwcETz43ECguGwYGU1FYW/N0R7L8J2YYiuzFJ9AQ3XC', 'patient', 'Juan Jose Claros Perez', 'active', '2025-10-29 19:02:04', '2025-10-29 19:02:04', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
 (49, 'gustavo.q@clinica.muelitas.com', '$2y$10$VpOH/NEeG13t.bA0aaUjMOC1YJbZ5pzn809om9TmPsBclSSoVQIKe', 'doctor', 'Gustavo Walter Quisbert Chana', 'active', '2025-10-29 19:08:04', '2025-10-29 19:08:04', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
-(50, 'gustavo.c@clinica.muelitas.com', '$2y$10$Pc1ibcfpiBx5i0OFJ2MsUO93kNY7jrDpT4rgsgU7PlmY4U8qCwNJq', 'doctor', 'Gustavo Walter Quisbert Chana', 'active', '2025-10-29 19:34:19', '2025-10-29 21:25:35', '2025-10-29 21:25:35', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
+(50, 'gustavo.c@clinica.muelitas.com', '$2y$12$s4pPpYTn8G8eoHEae5Xfh.F0mf51szD4rXU3CQZySBIUIjTvlLxjq', 'doctor', 'Gustavo Walter Quisbert Chana', 'active', '2025-10-29 19:34:19', '2025-11-26 01:53:45', '2025-11-26 01:53:45', 0, 0, NULL, NULL, '2026-02-23 14:02:32', '2025-11-25 14:02:32', '::1', 0),
 (51, 'antonio.g@clinica.muelitas.com', '$2y$10$2JVlobHRoCStxJ3h9caUl.09/VFu/8H9KQX/xVokslcFu66YMMBoy', 'patient', 'Antonio Doria Gutierrez Ramirez', 'active', '2025-10-29 19:38:52', '2025-10-30 04:00:25', '2025-10-29 19:54:34', 1, 0, NULL, NULL, NULL, NULL, '::1', 0),
-(52, 'fernando.d@clinica.muelitas.com', '$2y$10$tWCwEo0wVeJM9w3GXi8rc.6DEASvYQH5MQxcwAF5qfLDDPB.nElOG', 'patient', 'Fernando Davila Williams', 'active', '2025-10-30 00:11:22', NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
-(53, 'antonio.c@clinica.muelitas.com', '$2y$12$VlTvotVkI2FPhLA/wYAr7eQUHn2P9mF0GsG57GLo1UFMftijxSPUu', 'patient', '<script>alert(\"Hacked\")</script> Claros Sanchez', 'active', '2025-10-30 03:01:59', '2025-10-30 06:07:05', '2025-10-30 04:01:10', 4, 2, '2025-10-30 02:07:05', '2025-10-30 04:07:05', '2026-01-27 23:58:15', '2025-10-29 23:58:15', '::1', 0);
+(52, 'fernando.d@clinica.muelitas.com', '$2y$12$/OMAdDSCMx8MES9yueMKYe5vo9C6t8/7of6zXVP4rAHp0f3eFkCQ.', 'patient', 'Fernando Davila Williams', 'active', '2025-10-30 00:11:22', '2025-11-26 02:03:49', '2025-11-26 02:03:49', 0, 0, NULL, NULL, '2026-02-23 21:48:50', '2025-11-25 21:48:50', '::1', 0),
+(53, 'antonio.c@clinica.muelitas.com', '$2y$12$VlTvotVkI2FPhLA/wYAr7eQUHn2P9mF0GsG57GLo1UFMftijxSPUu', 'patient', '<script>alert(\"Hacked\")</script> Claros Sanchez', 'active', '2025-10-30 03:01:59', '2025-10-30 06:07:05', '2025-10-30 04:01:10', 4, 2, '2025-10-30 02:07:05', '2025-10-30 04:07:05', '2026-01-27 23:58:15', '2025-10-29 23:58:15', '::1', 0),
+(54, 'walter.q@clinica.muelitas.com', '$2y$12$Bt9cZlT5Vth0h8sDnJwmj.iZBC3S/u.tkhZaE1HpmxChwTcTK5sWS', 'admin', 'Gustavo Walter Quisbert Chana', 'active', '2025-10-30 12:38:40', '2025-11-25 13:57:31', '2025-11-25 13:57:31', 0, 0, NULL, NULL, '2026-02-23 09:08:22', '2025-11-25 09:08:22', '::1', 0),
+(55, 'jackelin.s@clinica.muelitas.com', '$2y$10$opNHlTp23/tl1jHrEmbyIOTfEuQzl.HYGsyqz.kR5Nz2Bfd2HzfJq', 'patient', 'jackelin sejas', 'active', '2025-10-30 13:45:30', '2025-10-30 13:45:30', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
+(56, 'jorge.s@clinica.muelitas.com', '$2y$10$tEeo6Xr/QIrfWs7FG6l2te6R7aWpDEhxn7OhPqxWAl9TjTU6XQVW6', 'admin', 'Jorge Benito Suarez Luke', 'active', '2025-11-26 00:47:34', '2025-11-26 00:47:34', NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
+(57, 'andy.c@clinica.muelitas.com', '$2y$10$qlDEWs0mRLf1vv1gOmET5ulqDp1c4JJaHIsdA4ksrhXHY1J0D/mVy', 'patient', 'Andy Francis Calle León', 'active', '2025-11-26 01:19:28', '2025-11-26 01:19:58', '2025-11-26 01:19:58', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
+(58, 'manuel.r@clinica.muelitas.com', '$2y$10$0GUcPVMR6BNWE/.iNtvmveM8yXn7meRtrzBGnDJIYWLU6QmdzJPtS', 'patient', 'Manuel Ramiro Sánchez', 'active', '2025-11-26 01:34:53', NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, 0),
+(59, 'andres.r@clinica.muelitas.com', '$2y$10$lM1BUUy/OK06hWCHXgxV8u5d4OTkGF8KDA8tm5lXXk8EDX.kw7sCm', 'patient', 'Andres Ignacio Rosas Avalos', 'active', '2025-11-26 01:42:03', '2025-11-26 02:00:50', '2025-11-26 02:00:50', 0, 0, NULL, NULL, NULL, NULL, '::1', 0),
+(60, 'andres.m@clinica.muelitas.com', '$2y$10$Qrao7IIwIPfyFcj3iOwVme2uxecmY7XgqSL.PEFtkAqdRwU/4j69y', 'patient', 'Andres Lucas Medrano Medina', 'active', '2025-11-26 01:44:21', '2025-11-26 01:59:58', NULL, 1, 0, NULL, NULL, NULL, NULL, NULL, 0);
 
 --
 -- Triggers `users`
@@ -1727,7 +1953,20 @@ INSERT INTO `user_change_history` (`id`, `user_id`, `changed_by`, `change_type`,
 (123, 51, 8, 'create', NULL, NULL, NULL, 'Usuario creado desde panel de administración', '0', NULL, '2025-10-29 19:38:52'),
 (124, 52, 52, 'create', NULL, NULL, NULL, 'Usuario creado', NULL, NULL, '2025-10-30 00:11:22'),
 (125, 53, 53, 'create', NULL, NULL, NULL, 'Usuario creado', NULL, NULL, '2025-10-30 03:01:59'),
-(126, 53, 8, 'update', 'full_name', '<script>alert(\\\'Hacked\\\')</script> Claros Sanchez', '<script>alert(\"Hacked\")</script> Claros Sanchez', 'Usuario actualizado desde panel de administración', '0', NULL, '2025-10-30 03:39:11');
+(126, 53, 8, 'update', 'full_name', '<script>alert(\\\'Hacked\\\')</script> Claros Sanchez', '<script>alert(\"Hacked\")</script> Claros Sanchez', 'Usuario actualizado desde panel de administración', '0', NULL, '2025-10-30 03:39:11'),
+(127, 54, 54, 'create', NULL, NULL, NULL, 'Usuario creado', NULL, NULL, '2025-10-30 12:38:40'),
+(128, 54, 31, 'create', NULL, NULL, NULL, 'Usuario creado desde panel de administración', '0', NULL, '2025-10-30 12:38:40'),
+(129, 55, 55, 'create', NULL, NULL, NULL, 'Usuario creado', NULL, NULL, '2025-10-30 13:45:30'),
+(130, 55, 8, 'create', NULL, NULL, NULL, 'Usuario creado desde panel de administración', '0', NULL, '2025-10-30 13:45:30'),
+(131, 24, 8, 'status_change', 'status', 'active', 'inactive', 'Usuario eliminado desde panel de administración', '0', NULL, '2025-11-25 12:34:06'),
+(132, 34, 8, 'status_change', 'status', 'blocked', 'inactive', 'Usuario eliminado desde panel de administración', '0', NULL, '2025-11-26 00:01:42'),
+(133, 56, 56, 'create', NULL, NULL, NULL, 'Usuario creado', NULL, NULL, '2025-11-26 00:47:34'),
+(134, 56, 8, 'create', NULL, NULL, NULL, 'Usuario creado desde panel de administración', '0', NULL, '2025-11-26 00:47:34'),
+(135, 57, 57, 'create', NULL, NULL, NULL, 'Usuario creado', NULL, NULL, '2025-11-26 01:19:28'),
+(136, 58, 58, 'create', NULL, NULL, NULL, 'Usuario creado', NULL, NULL, '2025-11-26 01:34:53'),
+(137, 59, 59, 'create', NULL, NULL, NULL, 'Usuario creado', NULL, NULL, '2025-11-26 01:42:03'),
+(138, 60, 60, 'create', NULL, NULL, NULL, 'Usuario creado', NULL, NULL, '2025-11-26 01:44:21'),
+(139, 60, 8, 'create', NULL, NULL, NULL, 'Usuario creado desde panel de administración', '0', NULL, '2025-11-26 01:44:21');
 
 -- --------------------------------------------------------
 
@@ -1745,6 +1984,98 @@ CREATE TABLE `user_effective_permissions` (
 ,`permission_name` varchar(100)
 ,`module` varchar(50)
 );
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_logs`
+--
+
+CREATE TABLE `user_logs` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL COMMENT 'ID del usuario (users.id)',
+  `login_time` timestamp NOT NULL DEFAULT current_timestamp() COMMENT 'Fecha/hora de inicio de sesión',
+  `logout_time` timestamp NULL DEFAULT NULL COMMENT 'Fecha/hora de cierre de sesión',
+  `session_duration` int(11) DEFAULT NULL COMMENT 'Duración de la sesión en segundos',
+  `ip_address` varchar(45) NOT NULL COMMENT 'Dirección IP (soporta IPv4 e IPv6)',
+  `user_agent` text DEFAULT NULL COMMENT 'User agent completo del navegador',
+  `device_type` enum('desktop','mobile','tablet','other') DEFAULT 'other' COMMENT 'Tipo de dispositivo detectado',
+  `browser` varchar(50) DEFAULT NULL COMMENT 'Navegador detectado (Chrome, Firefox, etc)',
+  `os` varchar(50) DEFAULT NULL COMMENT 'Sistema operativo detectado',
+  `session_id` varchar(128) DEFAULT NULL COMMENT 'ID de sesión PHP',
+  `logout_reason` enum('manual','timeout','forced','error') DEFAULT NULL COMMENT 'Razón del cierre de sesión',
+  `is_active` tinyint(1) DEFAULT 1 COMMENT '1 = sesión activa, 0 = sesión cerrada',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Registro de sesiones de usuarios con información detallada de dispositivos';
+
+--
+-- Dumping data for table `user_logs`
+--
+
+INSERT INTO `user_logs` (`id`, `user_id`, `login_time`, `logout_time`, `session_duration`, `ip_address`, `user_agent`, `device_type`, `browser`, `os`, `session_id`, `logout_reason`, `is_active`, `created_at`) VALUES
+(1, 8, '2025-10-30 11:54:31', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '00ssama61ogq9jq8lv62pqcs80', NULL, 1, '2025-10-30 11:54:31'),
+(2, 31, '2025-10-30 12:34:03', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '00ssama61ogq9jq8lv62pqcs80', NULL, 1, '2025-10-30 12:34:03'),
+(3, 54, '2025-10-30 12:39:52', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '00ssama61ogq9jq8lv62pqcs80', NULL, 1, '2025-10-30 12:39:52'),
+(4, 8, '2025-10-30 12:40:49', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '00ssama61ogq9jq8lv62pqcs80', NULL, 1, '2025-10-30 12:40:49'),
+(5, 52, '2025-10-30 12:42:19', '2025-10-30 12:43:37', 78, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '00ssama61ogq9jq8lv62pqcs80', 'manual', 0, '2025-10-30 12:42:19'),
+(6, 50, '2025-10-30 12:44:00', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '00ssama61ogq9jq8lv62pqcs80', NULL, 1, '2025-10-30 12:44:00'),
+(7, 8, '2025-10-30 12:45:46', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '00ssama61ogq9jq8lv62pqcs80', NULL, 1, '2025-10-30 12:45:46'),
+(8, 31, '2025-10-30 14:01:20', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'tiaeo9kikfr4i2jr26pgg858aa', NULL, 1, '2025-10-30 14:01:20'),
+(9, 8, '2025-10-30 14:12:48', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'j2ke5n7fl3alo7jjnmn3oajpj8', NULL, 1, '2025-10-30 14:12:48'),
+(10, 8, '2025-10-30 14:21:09', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'dkqa1bcoqeael0nu47g06cf1e5', NULL, 1, '2025-10-30 14:21:09'),
+(11, 8, '2025-11-05 01:16:16', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '8g4csacsvd7tqd9e6ptoug7ebm', NULL, 1, '2025-11-05 01:16:16'),
+(12, 8, '2025-11-25 01:10:39', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '40pajig0sq07rinnbbs4tjt7ls', NULL, 1, '2025-11-25 01:10:39'),
+(13, 50, '2025-11-25 01:22:51', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '2hle12uqp374embmkcarr4v60l', NULL, 1, '2025-11-25 01:22:51'),
+(14, 8, '2025-11-25 02:22:59', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '0555qcn4uabj91rbgce09ththi', NULL, 1, '2025-11-25 02:22:59'),
+(15, 52, '2025-11-25 02:25:28', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'i6pegi34927hgkbnr66m4790fk', NULL, 1, '2025-11-25 02:25:28'),
+(16, 50, '2025-11-25 02:26:48', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '4q76sp6el00drdliqou7n6k0vi', NULL, 1, '2025-11-25 02:26:48'),
+(17, 8, '2025-11-25 02:45:08', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'eb7cmsfv3g351gratqotsv30nn', NULL, 1, '2025-11-25 02:45:08'),
+(18, 31, '2025-11-25 06:27:14', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'f0iorlk4sb1vgb43f43u30dkls', NULL, 1, '2025-11-25 06:27:14'),
+(19, 52, '2025-11-25 06:31:46', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'bqjnd9k0plvl04hre9iq7cksj5', NULL, 1, '2025-11-25 06:31:46'),
+(20, 8, '2025-11-25 11:43:21', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '61bqemjc41v7s70v73f5n6d9o1', NULL, 1, '2025-11-25 11:43:21'),
+(21, 54, '2025-11-25 11:46:23', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '70oclaufpe5lrkitq81v5g1so8', NULL, 1, '2025-11-25 11:46:23'),
+(22, 8, '2025-11-25 12:00:18', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'p26o3epkkl5r7i9ggh20ka8krn', NULL, 1, '2025-11-25 12:00:18'),
+(23, 8, '2025-11-25 12:05:08', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '34ipnoadn7sdi4v8rnoqavu5kh', NULL, 1, '2025-11-25 12:05:08'),
+(24, 8, '2025-11-25 12:12:35', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'hl5e4168cahl9pl78a2k16ek5s', NULL, 1, '2025-11-25 12:12:35'),
+(25, 8, '2025-11-25 12:25:21', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'ltfetie249a5p7qam8meb8dsco', NULL, 1, '2025-11-25 12:25:21'),
+(26, 50, '2025-11-25 12:29:35', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'qvio60kq7lljor9i60f8okep1o', NULL, 1, '2025-11-25 12:29:35'),
+(27, 54, '2025-11-25 12:31:40', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '5ijf046co64otcs5chtkfrb2iu', NULL, 1, '2025-11-25 12:31:40'),
+(28, 50, '2025-11-25 12:36:02', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '2k43859689bufifbn1pt0rq0vm', NULL, 1, '2025-11-25 12:36:02'),
+(29, 52, '2025-11-25 12:38:12', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'qa92ivjt6nmvgttts61qkhpp04', NULL, 1, '2025-11-25 12:38:12'),
+(30, 8, '2025-11-25 12:58:48', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '7t85be5mhc9no3qfr0lenqeeau', NULL, 1, '2025-11-25 12:58:48'),
+(31, 54, '2025-11-25 13:04:57', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '3g9g71b2mfa4m6amk6ppn745mg', NULL, 1, '2025-11-25 13:04:57'),
+(32, 50, '2025-11-25 13:11:59', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'nfrcn4i90huup76jacp636r5c7', NULL, 1, '2025-11-25 13:11:59'),
+(33, 8, '2025-11-25 13:18:02', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'japd3s9raim1rtsnjd6kopngeo', NULL, 1, '2025-11-25 13:18:02'),
+(34, 54, '2025-11-25 13:27:34', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '5nbe6t73p47a8mgm0qfer54vtu', NULL, 1, '2025-11-25 13:27:34'),
+(35, 8, '2025-11-25 13:40:33', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'dg6k5bvfqeh58ha8t41fnenveq', NULL, 1, '2025-11-25 13:40:33'),
+(36, 8, '2025-11-25 13:47:23', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '823m0cfu1nt4s8900ipgcmqc6f', NULL, 1, '2025-11-25 13:47:23'),
+(37, 54, '2025-11-25 13:49:59', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '6qop2kbt79b88i1l9fqlk8il1l', NULL, 1, '2025-11-25 13:49:59'),
+(38, 8, '2025-11-25 13:55:55', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'fu4k762aoleglpd7japuavfa7a', NULL, 1, '2025-11-25 13:55:55'),
+(39, 54, '2025-11-25 13:57:31', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '266n3s9kfuqlntud1dl61or6ne', NULL, 1, '2025-11-25 13:57:31'),
+(40, 50, '2025-11-25 14:02:34', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'gq9cj5tfs4dodvh4ns9q85actb', NULL, 1, '2025-11-25 14:02:34'),
+(41, 8, '2025-11-25 17:21:59', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '0f8big91q8nfuu7s5eb41q2i1m', NULL, 1, '2025-11-25 17:21:59'),
+(42, 8, '2025-11-25 17:22:40', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'ude4ksjmjesjosdcn4mk2tmcih', NULL, 1, '2025-11-25 17:22:40'),
+(43, 50, '2025-11-25 17:28:19', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'acragbvg63f250njjhqat3rei6', NULL, 1, '2025-11-25 17:28:19'),
+(44, 50, '2025-11-25 17:40:14', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '11putq38b32dmgq3hfbe4n1lgk', NULL, 1, '2025-11-25 17:40:14'),
+(45, 50, '2025-11-25 17:49:59', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'dnr4laqo1vj9idr6hvvltcn2vt', NULL, 1, '2025-11-25 17:49:59'),
+(46, 50, '2025-11-25 18:01:33', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'uhqpi0769evla8m719blkv72c5', NULL, 1, '2025-11-25 18:01:33'),
+(47, 50, '2025-11-25 19:29:37', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'c6spvbk4m4jv70gm8rpbcmc0bd', NULL, 1, '2025-11-25 19:29:37'),
+(48, 50, '2025-11-25 19:30:06', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '4j8gmjg3puovegisnrpa2nqeeh', NULL, 1, '2025-11-25 19:30:06'),
+(49, 8, '2025-11-25 23:59:29', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '0nnrck263k51rke8sqvnf50evh', NULL, 1, '2025-11-25 23:59:29'),
+(50, 8, '2025-11-26 00:15:12', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '81ij6ustmd0489ucoja6u1hp78', NULL, 1, '2025-11-26 00:15:12'),
+(51, 8, '2025-11-26 00:25:35', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'slgmhs5qumeljeia18v3omqi40', NULL, 1, '2025-11-26 00:25:35'),
+(52, 8, '2025-11-26 00:32:14', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 's7a2qm8dr88muhod3njut04fgp', NULL, 1, '2025-11-26 00:32:14'),
+(53, 8, '2025-11-26 00:35:34', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '6ircebm2rf5ac3a43uvbuvfgst', NULL, 1, '2025-11-26 00:35:34'),
+(54, 8, '2025-11-26 00:46:06', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'k5va4o229qpgt3m9rrjkm5kilq', NULL, 1, '2025-11-26 00:46:06'),
+(55, 57, '2025-11-26 01:19:58', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '1tjothsf3hacoki7ui8d1131er', NULL, 1, '2025-11-26 01:19:58'),
+(56, 59, '2025-11-26 01:42:35', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '1dugh2ua2k8kivaau25cnbrbs8', NULL, 1, '2025-11-26 01:42:35'),
+(57, 8, '2025-11-26 01:43:13', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'p80dkevg0tb3erpkdsqkqdh5r4', NULL, 1, '2025-11-26 01:43:13'),
+(58, 52, '2025-11-26 01:46:50', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '0hcgb8f3fetu8slhja5jodb249', NULL, 1, '2025-11-26 01:46:50'),
+(59, 52, '2025-11-26 01:50:21', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '0vihupsfld5agb5ri9r9cjn304', NULL, 1, '2025-11-26 01:50:21'),
+(60, 52, '2025-11-26 01:51:10', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'cu9qn0t3bfkgsdsm4kjsim04an', NULL, 1, '2025-11-26 01:51:10'),
+(61, 50, '2025-11-26 01:53:45', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '0qevchg0ff8jaet3acmqsu7k9h', NULL, 1, '2025-11-26 01:53:45'),
+(62, 59, '2025-11-26 02:00:50', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', 'jtgnucm94babqhdkl6ajhn776r', NULL, 1, '2025-11-26 02:00:50'),
+(63, 52, '2025-11-26 02:03:49', NULL, NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'desktop', 'Chrome', 'Windows 10/11', '3te2mfrnhk6pcmqohn8d5rh355', NULL, 1, '2025-11-26 02:03:49');
 
 -- --------------------------------------------------------
 
@@ -1818,20 +2149,26 @@ INSERT INTO `user_roles` (`id`, `user_id`, `role_id`, `assigned_at`, `assigned_b
 (36, 43, 4, '2025-10-29 17:28:59', 8, NULL, 1),
 (37, 45, 3, '2025-10-29 18:12:33', 8, NULL, 1),
 (38, 30, 10, '2025-10-29 18:14:23', 8, NULL, 1),
-(39, 44, 1, '2025-10-29 18:18:17', 8, NULL, 1),
 (40, 44, 2, '2025-10-29 18:18:17', 8, NULL, 1),
 (41, 43, 6, '2025-10-29 18:21:30', 8, NULL, 1),
 (42, 46, 3, '2025-10-29 18:29:46', 8, NULL, 1),
 (43, 47, 6, '2025-10-29 18:56:24', 8, NULL, 1),
 (44, 47, 5, '2025-10-29 18:56:24', 8, NULL, 1),
-(45, 47, 4, '2025-10-29 18:56:24', 8, NULL, 1),
 (46, 48, 3, '2025-10-29 19:02:04', 8, NULL, 1),
 (47, 49, 2, '2025-10-29 19:08:04', 8, NULL, 1),
 (48, 49, 3, '2025-10-29 19:09:06', 8, NULL, 1),
 (49, 50, 3, '2025-10-29 19:34:19', 8, NULL, 1),
 (50, 51, 4, '2025-10-29 19:38:52', 8, NULL, 1),
 (51, 52, 4, '2025-10-30 00:11:23', 52, NULL, 1),
-(52, 53, 4, '2025-10-30 03:01:59', 53, NULL, 1);
+(52, 53, 4, '2025-10-30 03:01:59', 53, NULL, 1),
+(53, 54, 2, '2025-10-30 12:38:40', 31, NULL, 1),
+(54, 55, 4, '2025-10-30 13:45:30', 8, NULL, 1),
+(55, 31, 2, '2025-10-30 14:02:41', 31, NULL, 1),
+(56, 56, 2, '2025-11-26 00:47:34', 8, NULL, 1),
+(57, 57, 4, '2025-11-26 01:19:28', 57, NULL, 1),
+(58, 58, 4, '2025-11-26 01:34:53', 58, NULL, 1),
+(59, 59, 4, '2025-11-26 01:42:03', 59, NULL, 1),
+(60, 60, 4, '2025-11-26 01:44:21', 8, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -1872,6 +2209,24 @@ CREATE TABLE `user_sessions` (
 -- --------------------------------------------------------
 
 --
+-- Stand-in structure for view `user_session_summary`
+-- (See below for the actual view)
+--
+CREATE TABLE `user_session_summary` (
+`user_id` int(11)
+,`full_name` varchar(255)
+,`email` varchar(255)
+,`user_type` enum('patient','doctor','admin')
+,`total_sessions` bigint(21)
+,`active_sessions` decimal(22,0)
+,`last_login` timestamp
+,`avg_session_duration_seconds` decimal(14,4)
+,`total_time_logged_seconds` decimal(32,0)
+);
+
+-- --------------------------------------------------------
+
+--
 -- Stand-in structure for view `user_statistics_by_role`
 -- (See below for the actual view)
 --
@@ -1893,6 +2248,15 @@ CREATE TABLE `user_statistics_by_role` (
 DROP TABLE IF EXISTS `access_attempts_by_ip`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `access_attempts_by_ip`  AS SELECT `sl`.`ip_address` AS `ip_address`, count(0) AS `total_attempts`, count(distinct `sl`.`user_id`) AS `unique_users`, max(`sl`.`created_at`) AS `last_attempt`, sum(case when `sl`.`event_type` = 'unauthorized_access' then 1 else 0 end) AS `unauthorized_attempts` FROM `security_logs` AS `sl` GROUP BY `sl`.`ip_address` ORDER BY count(0) DESC ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `active_sessions`
+--
+DROP TABLE IF EXISTS `active_sessions`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `active_sessions`  AS SELECT `ul`.`id` AS `id`, `ul`.`user_id` AS `user_id`, `u`.`full_name` AS `full_name`, `u`.`email` AS `email`, `u`.`user_type` AS `user_type`, `ul`.`login_time` AS `login_time`, `ul`.`ip_address` AS `ip_address`, `ul`.`device_type` AS `device_type`, `ul`.`browser` AS `browser`, `ul`.`os` AS `os`, timestampdiff(MINUTE,`ul`.`login_time`,current_timestamp()) AS `minutes_active` FROM (`user_logs` `ul` join `users` `u` on(`ul`.`user_id` = `u`.`id`)) WHERE `ul`.`is_active` = 1 ORDER BY `ul`.`login_time` DESC ;
 
 -- --------------------------------------------------------
 
@@ -1951,6 +2315,24 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 -- --------------------------------------------------------
 
 --
+-- Structure for view `sessions_by_browser`
+--
+DROP TABLE IF EXISTS `sessions_by_browser`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `sessions_by_browser`  AS SELECT `user_logs`.`browser` AS `browser`, count(0) AS `total_sessions`, count(distinct `user_logs`.`user_id`) AS `unique_users`, avg(`user_logs`.`session_duration`) AS `avg_duration_seconds` FROM `user_logs` WHERE `user_logs`.`browser` is not null GROUP BY `user_logs`.`browser` ORDER BY count(0) DESC ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `sessions_by_device`
+--
+DROP TABLE IF EXISTS `sessions_by_device`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `sessions_by_device`  AS SELECT `user_logs`.`device_type` AS `device_type`, count(0) AS `total_sessions`, count(distinct `user_logs`.`user_id`) AS `unique_users`, avg(`user_logs`.`session_duration`) AS `avg_duration_seconds` FROM `user_logs` WHERE `user_logs`.`device_type` is not null GROUP BY `user_logs`.`device_type` ORDER BY count(0) DESC ;
+
+-- --------------------------------------------------------
+
+--
 -- Structure for view `unauthorized_access_summary`
 --
 DROP TABLE IF EXISTS `unauthorized_access_summary`;
@@ -1992,6 +2374,15 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 DROP TABLE IF EXISTS `user_roles_summary`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `user_roles_summary`  AS SELECT `u`.`id` AS `user_id`, `u`.`email` AS `email`, `u`.`full_name` AS `full_name`, `u`.`user_type` AS `user_type`, group_concat(`r`.`role_name` order by `r`.`priority` ASC separator ', ') AS `roles`, group_concat(`r`.`display_name` order by `r`.`priority` ASC separator ', ') AS `roles_display`, count(distinct `r`.`id`) AS `total_roles`, count(distinct `p`.`id`) AS `total_permissions` FROM ((((`users` `u` left join `user_roles` `ur` on(`u`.`id` = `ur`.`user_id` and `ur`.`is_active` = 1)) left join `roles` `r` on(`ur`.`role_id` = `r`.`id` and `r`.`status` = 'active')) left join `role_permissions` `rp` on(`r`.`id` = `rp`.`role_id`)) left join `permissions` `p` on(`rp`.`permission_id` = `p`.`id`)) WHERE `u`.`status` = 'active' GROUP BY `u`.`id`, `u`.`email`, `u`.`full_name`, `u`.`user_type` ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `user_session_summary`
+--
+DROP TABLE IF EXISTS `user_session_summary`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `user_session_summary`  AS SELECT `u`.`id` AS `user_id`, `u`.`full_name` AS `full_name`, `u`.`email` AS `email`, `u`.`user_type` AS `user_type`, count(0) AS `total_sessions`, sum(case when `ul`.`is_active` = 1 then 1 else 0 end) AS `active_sessions`, max(`ul`.`login_time`) AS `last_login`, avg(`ul`.`session_duration`) AS `avg_session_duration_seconds`, sum(`ul`.`session_duration`) AS `total_time_logged_seconds` FROM (`users` `u` left join `user_logs` `ul` on(`u`.`id` = `ul`.`user_id`)) GROUP BY `u`.`id`, `u`.`full_name`, `u`.`email`, `u`.`user_type` ORDER BY count(0) DESC ;
 
 -- --------------------------------------------------------
 
@@ -2145,14 +2536,6 @@ ALTER TABLE `roles`
   ADD KEY `created_by` (`created_by`);
 
 --
--- Indexes for table `role_hierarchy`
---
-ALTER TABLE `role_hierarchy`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `unique_hierarchy` (`parent_role_id`,`child_role_id`),
-  ADD KEY `child_role_id` (`child_role_id`);
-
---
 -- Indexes for table `role_permissions`
 --
 ALTER TABLE `role_permissions`
@@ -2224,6 +2607,22 @@ ALTER TABLE `user_change_history`
   ADD KEY `idx_created_at` (`created_at`);
 
 --
+-- Indexes for table `user_logs`
+--
+ALTER TABLE `user_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_user_id` (`user_id`),
+  ADD KEY `idx_login_time` (`login_time`),
+  ADD KEY `idx_logout_time` (`logout_time`),
+  ADD KEY `idx_is_active` (`is_active`),
+  ADD KEY `idx_ip_address` (`ip_address`),
+  ADD KEY `idx_session_id` (`session_id`),
+  ADD KEY `idx_device_type` (`device_type`),
+  ADD KEY `idx_created_at` (`created_at`),
+  ADD KEY `idx_user_active` (`user_id`,`is_active`),
+  ADD KEY `idx_user_login` (`user_id`,`login_time`);
+
+--
 -- Indexes for table `user_notes`
 --
 ALTER TABLE `user_notes`
@@ -2273,7 +2672,7 @@ ALTER TABLE `user_sessions`
 -- AUTO_INCREMENT for table `admins`
 --
 ALTER TABLE `admins`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `appointment`
@@ -2285,7 +2684,7 @@ ALTER TABLE `appointment`
 -- AUTO_INCREMENT for table `audit_role_changes`
 --
 ALTER TABLE `audit_role_changes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=83;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=103;
 
 --
 -- AUTO_INCREMENT for table `doctors`
@@ -2309,13 +2708,13 @@ ALTER TABLE `doctorspecilization`
 -- AUTO_INCREMENT for table `login_attempts`
 --
 ALTER TABLE `login_attempts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=134;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=226;
 
 --
 -- AUTO_INCREMENT for table `password_history`
 --
 ALTER TABLE `password_history`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `password_policy_config`
@@ -2333,7 +2732,7 @@ ALTER TABLE `password_reset_tokens`
 -- AUTO_INCREMENT for table `patients`
 --
 ALTER TABLE `patients`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `permissions`
@@ -2351,31 +2750,25 @@ ALTER TABLE `permission_categories`
 -- AUTO_INCREMENT for table `roles`
 --
 ALTER TABLE `roles`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
-
---
--- AUTO_INCREMENT for table `role_hierarchy`
---
-ALTER TABLE `role_hierarchy`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `role_permissions`
 --
 ALTER TABLE `role_permissions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=612;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=718;
 
 --
 -- AUTO_INCREMENT for table `security_logs`
 --
 ALTER TABLE `security_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=132;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=136;
 
 --
 -- AUTO_INCREMENT for table `system_settings`
 --
 ALTER TABLE `system_settings`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `tblcontactus`
@@ -2399,13 +2792,19 @@ ALTER TABLE `userlog`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- AUTO_INCREMENT for table `user_change_history`
 --
 ALTER TABLE `user_change_history`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=127;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=140;
+
+--
+-- AUTO_INCREMENT for table `user_logs`
+--
+ALTER TABLE `user_logs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
 
 --
 -- AUTO_INCREMENT for table `user_notes`
@@ -2423,7 +2822,7 @@ ALTER TABLE `user_profile_photos`
 -- AUTO_INCREMENT for table `user_roles`
 --
 ALTER TABLE `user_roles`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- AUTO_INCREMENT for table `user_sessions`
@@ -2501,13 +2900,6 @@ ALTER TABLE `roles`
   ADD CONSTRAINT `roles_ibfk_1` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL;
 
 --
--- Constraints for table `role_hierarchy`
---
-ALTER TABLE `role_hierarchy`
-  ADD CONSTRAINT `role_hierarchy_ibfk_1` FOREIGN KEY (`parent_role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `role_hierarchy_ibfk_2` FOREIGN KEY (`child_role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE;
-
---
 -- Constraints for table `role_permissions`
 --
 ALTER TABLE `role_permissions`
@@ -2533,6 +2925,12 @@ ALTER TABLE `system_settings`
 ALTER TABLE `user_change_history`
   ADD CONSTRAINT `user_change_history_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `user_change_history_ibfk_2` FOREIGN KEY (`changed_by`) REFERENCES `users` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `user_logs`
+--
+ALTER TABLE `user_logs`
+  ADD CONSTRAINT `fk_user_logs_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `user_notes`

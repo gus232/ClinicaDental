@@ -13,6 +13,16 @@
 // Cargar variables de entorno
 require_once __DIR__ . '/env-loader.php';
 
+/**
+ * Verificar si estamos en entorno de producción
+ * @return bool
+ */
+if (!function_exists('isProduction')) {
+    function isProduction() {
+        return env('APP_ENV', 'development') === 'production';
+    }
+}
+
 // ===================================
 // CONFIGURACIÓN DE BASE DE DATOS
 // ===================================
@@ -42,6 +52,12 @@ if (mysqli_connect_errno()) {
 mysqli_set_charset($con, 'utf8mb4');
 
 // ===================================
+// INCLUIR FUNCIONES RBAC
+// ===================================
+// Cargar funciones de control de acceso basado en roles
+require_once __DIR__ . '/rbac-functions.php';
+
+// ===================================
 // CONFIGURACIÓN REGIONAL
 // ===================================
 
@@ -56,6 +72,12 @@ $offset = $datetime->format('P'); // Formato: +04:00 o -04:00
 mysqli_query($con, "SET time_zone = '$offset'");
 
 // ===================================
+// NOTA: Configuración de reCAPTCHA
+// ===================================
+// Las constantes de reCAPTCHA se definen en recaptcha-config.php
+// (incluido en login.php y registration.php según sea necesario)
+
+// ===================================
 // NOTA: Configuración de Sesiones
 // ===================================
 // Las configuraciones de sesiones (timeouts, duración, advertencias) se gestionan
@@ -68,7 +90,8 @@ mysqli_query($con, "SET time_zone = '$offset'");
 // ===================================
 // INFORMACIÓN DE DEBUG (Solo Desarrollo)
 // ===================================
-
+// COMENTADO: Este output corrompe las respuestas JSON de las APIs
+/*
 if (isDebugMode()) {
     // Mostrar información de configuración en comentarios HTML (no visible en la página)
     echo "<!-- \n";
@@ -83,3 +106,4 @@ if (isDebugMode()) {
     echo "============================================\n";
     echo "-->\n";
 }
+*/

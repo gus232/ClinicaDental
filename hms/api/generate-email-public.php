@@ -21,7 +21,7 @@ header('Content-Type: application/json');
 
 // Incluir archivos necesarios
 include('../include/config.php');
-include('../include/rbac-functions.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 
 // Verificar método POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

@@ -3,7 +3,7 @@ session_start();
 error_reporting(0);
 include('include/config.php');
 include('include/checklogin.php');
-include('include/rbac-functions.php');
+include_once('include/rbac-functions.php');
 include('include/password-policy.php');
 
 check_login();
@@ -22,6 +22,12 @@ $policy = new PasswordPolicy($con);
 
 // Obtener requisitos para mostrar en UI
 $requirements = $policy->getPasswordRequirements();
+
+// Obtener configuración para JavaScript
+$config = $policy->getConfig();
+$min_length = $config['min_length'];
+$password_expiry_days = $config['password_expiry_days'];
+$special_chars = $config['special_chars_allowed'];
 
 // Verificar si debe cambiar contraseña por expiración
 if ($is_expired || $is_forced) {
@@ -73,8 +79,17 @@ if (isset($_POST['submit'])) {
                 unset($_SESSION['temp_user_id']);
                 unset($_SESSION['temp_email']);
 
+                // Determinar dashboard según el rol del usuario
+                $redirect_url = 'dashboard1.php'; // Por defecto para pacientes
+
+                if (isAdminRole()) {
+                    $redirect_url = 'admin/dashboard.php';
+                } elseif (hasRole('doctor')) {
+                    $redirect_url = 'doctor/dashboard.php';
+                }
+
                 // Redirigir después de 2 segundos
-                header("refresh:2;url=dashboard1.php");
+                header("refresh:2;url=" . $redirect_url);
             } else {
                 $error_message = $change_result['message'];
             }
@@ -142,6 +157,10 @@ if (isset($_POST['submit'])) {
     </style>
 
     <script type="text/javascript">
+        // Configuración desde base de datos
+        var MIN_PASSWORD_LENGTH = <?php echo $min_length; ?>;
+        var SPECIAL_CHARS_PATTERN = /[<?php echo preg_quote($special_chars, '/'); ?>]/;
+
         function validatePassword() {
             var currentPass = document.chngpwd.cpass.value;
             var newPass = document.chngpwd.npass.value;
@@ -171,8 +190,8 @@ if (isset($_POST['submit'])) {
                 return false;
             }
 
-            if (newPass.length < 8) {
-                alert("La contraseña debe tener al menos 8 caracteres");
+            if (newPass.length < MIN_PASSWORD_LENGTH) {
+                alert("La contraseña debe tener al menos " + MIN_PASSWORD_LENGTH + " caracteres");
                 document.chngpwd.npass.focus();
                 return false;
             }
@@ -187,11 +206,11 @@ if (isset($_POST['submit'])) {
 
             var strength = 0;
             var checks = {
-                length: password.length >= 8,
+                length: password.length >= MIN_PASSWORD_LENGTH,
                 uppercase: /[A-Z]/.test(password),
                 lowercase: /[a-z]/.test(password),
                 number: /[0-9]/.test(password),
-                special: /[@#$%^&*()_+\-=\[\]{}|;:,.<>?]/.test(password)
+                special: SPECIAL_CHARS_PATTERN.test(password)
             };
 
             // Actualizar checks visuales
@@ -243,9 +262,30 @@ if (isset($_POST['submit'])) {
 </head>
 <body>
     <div id="app">
-        <?php include('include/sidebar.php');?>
+        <?php
+        // Incluir el sidebar correcto según el rol del usuario
+        if (isAdminRole()) {
+            // Usuario con rol administrativo (admin_tecnico, admin_operativo, OSI)
+            include('admin/include/sidebar.php');
+        } elseif (hasRole('doctor')) {
+            // Usuario con rol de doctor
+            include('doctor/include/sidebar.php');
+        } else {
+            // Usuario paciente o sin rol específico
+            include('include/sidebar.php');
+        }
+        ?>
         <div class="app-content">
-            <?php include('include/header.php');?>
+            <?php
+            // Incluir el header correcto según el rol del usuario
+            if (isAdminRole()) {
+                include('admin/include/header.php');
+            } elseif (hasRole('doctor')) {
+                include('doctor/include/header.php');
+            } else {
+                include('include/header.php');
+            }
+            ?>
             <div class="main-content">
                 <div class="wrap-content container" id="container">
                     <section id="page-title">
@@ -345,7 +385,7 @@ if (isset($_POST['submit'])) {
 
                                                 <!-- Checks en vivo -->
                                                 <div class="requirement-check">
-                                                    <small id="check-length" class="invalid"><i class="fa fa-circle"></i> Mínimo 8 caracteres</small><br>
+                                                    <small id="check-length" class="invalid"><i class="fa fa-circle"></i> Mínimo <?php echo $min_length; ?> caracteres</small><br>
                                                     <small id="check-uppercase" class="invalid"><i class="fa fa-circle"></i> Una mayúscula</small><br>
                                                     <small id="check-lowercase" class="invalid"><i class="fa fa-circle"></i> Una minúscula</small><br>
                                                     <small id="check-number" class="invalid"><i class="fa fa-circle"></i> Un número</small><br>
@@ -392,7 +432,7 @@ if (isset($_POST['submit'])) {
                                         <li>Considere usar un gestor de contraseñas como LastPass o Bitwarden</li>
                                         <li>No comparta su contraseña con nadie</li>
                                         <li>Cambie su contraseña regularmente</li>
-                                        <li>Su contraseña expirará cada 90 días</li>
+                                        <li>Su contraseña expirará cada <?php echo $password_expiry_days; ?> días</li>
                                     </ul>
                                 </div>
                             </div>

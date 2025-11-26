@@ -3,8 +3,18 @@ session_start();
 error_reporting(0);
 include('include/config.php');
 include('include/checklogin.php');
-include('include/rbac-functions.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 check_login();
+
+// Verificar que el usuario NO tenga roles administrativos o de doctor
+// Si tiene esos roles, redirigir a su dashboard apropiado
+if (isAdminRole()) {
+	header("Location: admin/dashboard.php");
+	exit();
+} elseif (hasRole('doctor')) {
+	header("Location: doctor/dashboard.php");
+	exit();
+}
 
 ?>
 <!DOCTYPE html>
@@ -302,30 +312,13 @@ check_login();
             jQuery(document).ready(function() {
                 Main.init();
                 FormElements.init();
-
-                // Function to reset the timer
-                function resetTimer() {
-                    clearTimeout(inactivityTimeout);
-                    inactivityTimeout = setTimeout(logout, 90000); // 10 seconds
-                }
-
-                // Function to log out
-                function logout() {
-                    alert('Sesión cerrada por inactividad.');
-                    window.location.href = 'login.php';
-                }
-
-                // Set the initial timer
-                var inactivityTimeout = setTimeout(logout, 10000); // 10 seconds
-
-                // Add event listeners to reset the timer on user activity
-                window.addEventListener('mousemove', resetTimer);
-                window.addEventListener('keypress', resetTimer);
-                window.addEventListener('click', resetTimer);
-                window.addEventListener('scroll', resetTimer);
             });
         </script>
         <!-- end: JavaScript Event Handlers for this page -->
+
+        <!-- Session Timeout Handler -->
+        <script src="assets/js/session-timeout-handler.js"></script>
+
         <!-- end: CLIP-TWO JAVASCRIPTS -->
     </body>
 </html>

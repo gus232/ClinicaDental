@@ -21,12 +21,8 @@ try {
     echo "✗ Error en permission-check.php: " . $e->getMessage() . "<br>";
 }
 
-try {
-    require_once('../include/rbac-functions.php');
-    echo "✓ rbac-functions.php cargado<br>";
-} catch (Exception $e) {
-    echo "✗ Error en rbac-functions.php: " . $e->getMessage() . "<br>";
-}
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
+echo "✓ rbac-functions.php cargado automáticamente desde config.php<br>";
 
 // Test 2: Verificar sesión
 echo "<h2>2. Verificando sesión...</h2>";

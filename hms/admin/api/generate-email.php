@@ -21,9 +21,8 @@ session_start();
 header('Content-Type: application/json');
 
 // Incluir archivos necesarios
-include('../include/config.php');
-include('../include/checklogin.php');
-include('../../include/rbac-functions.php');
+include('../../include/config.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 
 // Verificar que la sesión esté activa
 if (!isset($_SESSION['id'])) {

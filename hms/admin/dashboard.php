@@ -3,8 +3,19 @@ session_start();
 error_reporting(0);
 include('include/config.php');
 include('include/checklogin.php');
-include('../include/rbac-functions.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
 check_login();
+
+// Verificar que el usuario tenga rol administrativo
+if (!isAdminRole()) {
+	// Redirigir al dashboard apropiado según su rol
+	if (hasRole('doctor')) {
+		header("Location: ../doctor/dashboard.php");
+	} else {
+		header("Location: ../dashboard1.php");
+	}
+	exit();
+}
 
 // Obtener estadísticas generales con manejo de errores
 $stats = [];

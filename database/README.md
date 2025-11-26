@@ -1,219 +1,213 @@
-# Database Setup
+# 🗄️ Database - Hospital Management System
 
-## 📊 Estructura de la Base de Datos
+## 📁 Archivos Principales
 
-Este proyecto utiliza una base de datos MySQL normalizada a **3FN (Third Normal Form)**.
+### Base de Datos Completa
+- **`hms_v2.sql`** (221 KB) - Base de datos completa del sistema
+  - 26 tablas (autenticación, RBAC, seguridad, operacional)
+  - 6 vistas SQL optimizadas
+  - Datos iniciales de roles y permisos
+  - Índices y claves foráneas
+  - Configuración UTF-8 MB4
 
-## 🚀 Instalación
+### Instalador de Stored Procedures
+- **`instalar-sp.php`** - Instalador automático de stored procedures
+  - Instala los 9 stored procedures del sistema
+  - Interfaz web simple
+  - Validación de instalación exitosa
 
-### Opción 1: phpMyAdmin (Recomendado para principiantes)
-
-1. Abre phpMyAdmin en tu navegador: `http://localhost/phpmyadmin`
-2. Haz clic en "Import" (Importar)
-3. Selecciona el archivo `schema.sql`
-4. Haz clic en "Go" (Ejecutar)
-
-### Opción 2: Línea de comandos
-
-```bash
-# Navega a la carpeta del proyecto
-cd C:\xampp\htdocs\hospital\database
-
-# Importa el schema
-mysql -u root -p < schema.sql
-
-# O si no tienes contraseña:
-mysql -u root < schema.sql
-```
-
-### Opción 3: XAMPP Shell
-
-```bash
-# Abre XAMPP Shell
-cd C:\xampp\htdocs\hospital\database
-C:\xampp\mysql\bin\mysql.exe -u root < schema.sql
-```
-
-## 🔑 Configuración
-
-Después de importar la base de datos, actualiza el archivo de configuración:
-
-1. Copia `hms/include/config.php.example` a `hms/include/config.php`
-2. Edita las credenciales si es necesario:
-
-```php
-define('DB_SERVER','localhost');
-define('DB_USER','root');
-define('DB_PASS' ,'');  // Cambia si tienes contraseña
-define('DB_NAME', 'hms');
-```
-
-## 👤 Crear el Primer Usuario Administrador
-
-### Opción A: Registrarse y luego promover a admin
-
-1. Ve a: `http://localhost/hospital/hms/registration.php`
-2. Regístrate como paciente con tu email
-3. Ejecuta este SQL en phpMyAdmin:
-
-```sql
--- Reemplaza 'tuemail@test.com' con tu email
-UPDATE users SET user_type='admin' WHERE email='tuemail@test.com';
-
--- Obtén el user_id primero
-SELECT id FROM users WHERE email='tuemail@test.com';
-
--- Luego crea el registro en admins (reemplaza 1 con tu user_id)
-INSERT INTO admins (user_id, username) VALUES (1, 'admin');
-```
-
-### Opción B: Crear directamente en la base de datos
-
-```sql
--- 1. Crear usuario admin (la contraseña es: Test@123)
-INSERT INTO users (email, password, user_type, full_name, status) VALUES
-('admin@hospital.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 'Administrador Principal', 'active');
-
--- 2. Obtener el ID del usuario recién creado
-SET @admin_user_id = LAST_INSERT_ID();
-
--- 3. Crear registro en tabla admins
-INSERT INTO admins (user_id, username) VALUES (@admin_user_id, 'admin');
-```
-
-## 📋 Estructura de Tablas
-
-### Tablas Principales
-
-1. **users** - Autenticación unificada (16 usuarios después de migración)
-   - `id`, `email`, `password`, `user_type`, `full_name`, `status`
-   - Tipos: `patient`, `doctor`, `admin`
-
-2. **patients** - Información específica de pacientes
-   - `id`, `user_id` (FK), `address`, `city`, `gender`
-
-3. **doctors** - Información específica de doctores
-   - `id`, `user_id` (FK), `specilization`, `doctorName`, `address`, `docFees`
-
-4. **admins** - Información específica de administradores
-   - `id`, `user_id` (FK), `username`, `permissions`
-
-### Tablas de Soporte
-
-5. **doctorspecilization** - Especialidades médicas
-6. **appointment** - Citas médicas
-7. **tblcontactus** - Consultas de contacto
-8. **tblmedicalhistory** - Historia médica de pacientes
-9. **userlog** - Logs de sesión de pacientes
-10. **doctorslog** - Logs de sesión de doctores
-
-## 🔄 Diagrama de Relaciones
-
-```
-users (tabla principal)
-├── patients (1:1 con user_id FK)
-├── doctors (1:1 con user_id FK)
-└── admins (1:1 con user_id FK)
-
-appointment
-├── doctorId → doctors.id
-└── userId → users.id
-
-tblmedicalhistory
-└── PatientID → patients.id
-```
-
-## ✅ Verificar Instalación
-
-Ejecuta este SQL para verificar que todo está correcto:
-
-```sql
--- Verificar que las tablas existan
-SHOW TABLES;
-
--- Debe mostrar 10 tablas:
--- users, patients, doctors, admins, doctorspecilization,
--- appointment, tblcontactus, tblmedicalhistory, userlog, doctorslog
-
--- Verificar Foreign Keys
-SELECT
-    TABLE_NAME,
-    COLUMN_NAME,
-    CONSTRAINT_NAME,
-    REFERENCED_TABLE_NAME,
-    REFERENCED_COLUMN_NAME
-FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
-WHERE TABLE_SCHEMA = 'hms'
-AND REFERENCED_TABLE_NAME IS NOT NULL;
-
--- Debe mostrar 3 Foreign Keys:
--- patients.user_id → users.id
--- doctors.user_id → users.id
--- admins.user_id → users.id
-```
-
-## 🎯 Datos de Prueba (Opcional)
-
-Si quieres datos de prueba, puedes crear usuarios manualmente:
-
-```sql
--- Crear un paciente de prueba (contraseña: Test@123)
-INSERT INTO users (email, password, user_type, full_name, status) VALUES
-('paciente@test.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'patient', 'Juan Pérez', 'active');
-
-SET @patient_id = LAST_INSERT_ID();
-
-INSERT INTO patients (user_id, address, city, gender) VALUES
-(@patient_id, 'Av. Ejemplo 123', 'La Paz', 'Male');
-
--- Crear un doctor de prueba (contraseña: Test@123)
-INSERT INTO users (email, password, user_type, full_name, status) VALUES
-('doctor@test.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'doctor', 'Dr. María García', 'active');
-
-SET @doctor_id = LAST_INSERT_ID();
-
-INSERT INTO doctors (user_id, specilization, doctorName, address, docFees, contactno, docEmail) VALUES
-(@doctor_id, 'Dentist', 'Dr. María García', 'Calle Médica 456', '150', 77012345, 'doctor@test.com');
-```
-
-## 🔐 Contraseñas
-
-Todas las contraseñas en este sistema están hasheadas con **bcrypt**.
-
-La contraseña de prueba `Test@123` tiene este hash:
-```
-$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
-```
-
-## 📝 Notas Importantes
-
-1. **NO subas backups** a GitHub - están en el .gitignore por seguridad
-2. **Cambia las contraseñas** en producción
-3. **Usa siempre HTTPS** en producción
-4. **Haz backups regulares** de tu base de datos
-5. **Este schema es para desarrollo**, ajusta según necesites
-
-## 🆘 Problemas Comunes
-
-### Error: "Access denied for user 'root'@'localhost'"
-**Solución:** Verifica tus credenciales en `config.php`
-
-### Error: "Unknown database 'hms'"
-**Solución:** El schema crea la BD automáticamente, pero puedes crearla manualmente:
-```sql
-CREATE DATABASE hms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
-
-### Error: "Can't create table (errno: 150)"
-**Solución:** Problema de Foreign Keys. Importa el schema completo desde cero.
-
-## 📚 Recursos
-
-- [Documentación MySQL](https://dev.mysql.com/doc/)
-- [phpMyAdmin Docs](https://docs.phpmyadmin.net/)
-- [README principal del proyecto](../README.md)
-- [Documentación completa](../docs/)
+### Stored Procedures
+- **`stored-procedures/`** - Código fuente de todos los SPs
+  - `EJECUTAR_TODOS_LOS_SP.sql` - Script maestro (ejecuta todos)
+  - `01_assign_role_to_user.sql` - Asignar rol a usuario
+  - `02_revoke_role_from_user.sql` - Revocar rol de usuario
+  - `03_user_has_permission.sql` - Verificar permisos
+  - `04_get_user_permissions.sql` - Obtener permisos de usuario
+  - `05_cleanup_old_security_data.sql` - Limpieza de datos antiguos
+  - `06_create_user_with_audit.sql` - Crear usuario con auditoría
+  - `07_update_user_with_history.sql` - Actualizar usuario con historial
+  - `08_search_users.sql` - Búsqueda avanzada de usuarios
+  - `09_get_user_statistics.sql` - Estadísticas de usuarios
 
 ---
 
-**Última actualización:** 12 de Octubre, 2025
+## 🚀 Instalación Rápida
+
+### Paso 1: Crear e Importar Base de Datos
+
+**Opción A: phpMyAdmin** (Más Fácil)
+1. Abrir `http://localhost/phpmyadmin`
+2. Crear base de datos `hms_v2`
+3. Ir a pestaña "Importar"
+4. Seleccionar archivo `hms_v2.sql`
+5. Click en "Continuar"
+6. Esperar 1-2 minutos
+
+**Opción B: Línea de Comandos** (Más Rápido)
+```bash
+# Crear base de datos
+mysql -u root -p -e "CREATE DATABASE hms_v2"
+
+# Importar esquema completo
+mysql -u root -p hms_v2 < hms_v2.sql
+```
+
+### Paso 2: Instalar Stored Procedures
+
+**Opción A: Instalador Automático** (Recomendado)
+```
+http://localhost/hospital/database/instalar-sp.php
+```
+Debe mostrar: ✅ INSTALACIÓN EXITOSA
+
+**Opción B: Manualmente desde phpMyAdmin**
+1. Copiar contenido de `stored-procedures/EJECUTAR_TODOS_LOS_SP.sql`
+2. Pegar en phpMyAdmin → pestaña SQL
+3. Ejecutar
+
+### Paso 3: Verificar Instalación
+
+```sql
+-- Verificar tablas creadas (debe mostrar 26)
+SHOW TABLES;
+
+-- Verificar stored procedures (debe mostrar 9)
+SHOW PROCEDURE STATUS WHERE Db = 'hms_v2';
+
+-- Verificar vistas creadas (debe mostrar 6)
+SHOW FULL TABLES WHERE Table_type = 'VIEW';
+```
+
+---
+
+## 📊 Estructura de la Base de Datos
+
+### Tablas por Categoría
+
+#### Autenticación (4 tablas)
+- `users` - Usuarios del sistema
+- `user_sessions` - Sesiones activas
+- `login_attempts` - Intentos de login (bloqueos)
+- `password_history` - Historial de contraseñas
+
+#### RBAC - Control de Acceso (4 tablas)
+- `roles` - Roles del sistema (7 roles)
+- `permissions` - Permisos disponibles (58+ permisos)
+- `role_permissions` - Relación roles-permisos
+- `user_roles` - Asignación de roles a usuarios
+
+#### Seguridad y Auditoría (5 tablas)
+- `user_change_history` - Historial de cambios de usuarios
+- `audit_role_changes` - Auditoría de cambios en roles
+- `security_logs` - Logs de eventos de seguridad
+- `user_logs` - Logs de login/logout
+- `system_settings` - Configuración del sistema
+
+#### Operacional (6 tablas principales)
+- `doctors` - Información de doctores
+- `doctorspecilization` - Especialidades médicas
+- `appointment` - Citas médicas
+- `patients` - Pacientes registrados
+- `tblmedicalhistory` - Historiales médicos
+- `tblcontactus` - Mensajes de contacto
+
+#### Otras (7 tablas)
+- `admin`, `userlog`, `tblpage`, `tblpatient`, `adminlog`, `doctor_profile`, `patient_info`
+
+### Vistas SQL (6)
+- `user_effective_permissions` - Permisos efectivos por usuario
+- `user_roles_view` - Vista de roles asignados
+- `access_matrix_view` - Matriz de accesos
+- `role_hierarchy_view` - Jerarquía de roles
+- `user_permissions_summary` - Resumen de permisos
+- `security_overview` - Vista general de seguridad
+
+### Stored Procedures (9)
+Ver carpeta `stored-procedures/` para documentación detallada de cada SP.
+
+---
+
+## ⚠️ Consideraciones Importantes
+
+### Tabla Faltante: `remember_me_tokens`
+
+La tabla `remember_me_tokens` es utilizada por `SessionManager.php` para la funcionalidad "Recordarme" pero **NO está incluida** en `hms_v2.sql`.
+
+Si deseas usar esta funcionalidad, crea la tabla manualmente:
+
+```sql
+CREATE TABLE `remember_me_tokens` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `user_id` INT NOT NULL,
+    `selector` VARCHAR(64) NOT NULL UNIQUE,
+    `token` VARCHAR(64) NOT NULL,
+    `expires_at` DATETIME NOT NULL,
+    `user_agent` VARCHAR(255),
+    `ip_address` VARCHAR(45),
+    `last_used` DATETIME,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+    INDEX `idx_selector` (`selector`),
+    INDEX `idx_user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+### Asignar Roles Iniciales
+
+Después de importar la base de datos, asigna roles a usuarios:
+
+```sql
+-- Ver usuarios disponibles
+SELECT id, email, full_name FROM users LIMIT 5;
+
+-- Asignar rol Super Admin al usuario ID 1
+CALL assign_role_to_user(1, 1, 1, NULL);
+```
+
+**Parámetros:**
+- Parámetro 1: `user_id` (ID del usuario)
+- Parámetro 2: `role_id` (1 = Super Admin, 2 = Admin, 3 = Doctor, 4 = Patient)
+- Parámetro 3: `assigned_by` (ID del admin que asigna)
+- Parámetro 4: `expires_at` (NULL = sin expiración)
+
+---
+
+## 📁 Carpeta `_archive`
+
+Contiene archivos históricos y obsoletos que fueron movidos para mantener limpia la estructura:
+- Scripts de migración antiguos
+- Documentación temporal
+- Versiones anteriores de instaladores
+- Archivos de reparación y fixes históricos
+
+**Nota:** Esta carpeta NO es necesaria para la instalación del sistema.
+
+---
+
+## 🔧 Problemas Comunes
+
+### Error: "Table doesn't exist"
+**Causa:** No importaste `hms_v2.sql`
+**Solución:** Importar el archivo completo desde phpMyAdmin o línea de comandos
+
+### Error: "Procedure does not exist"
+**Causa:** No instalaste los stored procedures
+**Solución:** Ejecutar `instalar-sp.php` o importar `EJECUTAR_TODOS_LOS_SP.sql`
+
+### Error: "Access denied for user"
+**Causa:** Credenciales incorrectas en `.env`
+**Solución:** Verificar variables `DB_USER` y `DB_PASS` en archivo `.env`
+
+---
+
+## 📚 Documentación Adicional
+
+Para instrucciones completas de instalación, consulta:
+- **`../README.md`** - Documentación principal del proyecto
+- **`../SETUP_DESARROLLO.md`** - Guía paso a paso para desarrolladores
+- **`../ANALISIS_PROYECTO_SIS321.md`** - Análisis técnico completo
+
+---
+
+**Versión de BD:** 2.5.0
+**Última actualización:** 2024-11-25

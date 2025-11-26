@@ -29,6 +29,13 @@ function check_login()
 		require_once(dirname(__FILE__) . '/../../include/SessionManager.php');
 
 		$sessionManager = new SessionManager($con);
+
+		// Si hay un POST activo, actualizar actividad PRIMERO
+		// Esto evita que un formulario expire la sesión justo antes de procesarse
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			$sessionManager->updateLastActivity();
+		}
+
 		$result = $sessionManager->checkSessionTimeout();
 
 		if ($result['expired']) {
@@ -44,8 +51,10 @@ function check_login()
 			exit();
 		}
 
-		// Sesión válida, actualizar última actividad
-		$sessionManager->updateLastActivity();
+		// Sesión válida, actualizar última actividad para GET requests
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+			$sessionManager->updateLastActivity();
+		}
 	}
 }
 ?>
