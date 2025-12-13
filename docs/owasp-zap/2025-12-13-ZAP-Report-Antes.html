@@ -1,0 +1,4442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAP por Informe de Escaneo Checkmarx Antes</title>
+<link
+	href="2025-12-13-ZAP-Report-Antes/normalize/normalize.css" rel="stylesheet">
+<link
+	href="2025-12-13-ZAP-Report-Antes/themes/original/main.css" rel="stylesheet">
+<link
+	href="2025-12-13-ZAP-Report-Antes/themes/original/colors.css" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<h1>ZAP por Informe de Escaneo Checkmarx Antes</h1>
+		<p>
+			<span>Generated with</span> <a href="https://zaproxy.org"><img
+				src="2025-12-13-ZAP-Report-Antes/zap32x32.png" alt="The ZAP logo" class="zap-logo">ZAP</a>
+			<span>on sáb 13 dic 2025, at 15:41:44</span>
+		</p>
+		<p>ZAP Versión: 2.16.1</p>
+		<p>
+			ZAP by <a href="https://checkmarx.com/">Checkmarx</a>
+		</p>
+	</header>
+
+	<main>
+
+		<section id="contents" class="contents">
+			<h2>Contents</h2>
+			<nav>
+				<ol>
+					<li><a
+						href="#about-this-report">About this report</a>
+						<ol>
+							
+							<li><a
+								href="#report-parameters">Report parameters</a></li>
+						</ol></li>
+					<data-th-block>
+					<li><a
+						href="#summaries">Summaries</a>
+						<ol>
+							<li><a
+								href="#risk-confidence-counts">Alert counts by risk and confidence</a></li>
+							<li><a
+								href="#site-risk-counts">Alert counts by site and risk</a></li>
+							<li><a
+								href="#alert-type-counts">Alert counts by alert type</a></li>
+						</ol></li>
+					<li><a
+						href="#alerts">Alerts</a>
+						<ol>
+							
+							 
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-2-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Medio</span>, <span>Confidence</span>=<span
+									class="confidence-level">Alta</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-2-confidence-2"><span>Risk</span>=<span
+									class="risk-level">Medio</span>, <span>Confidence</span>=<span
+									class="confidence-level">Media</span> <span>(3)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-2-confidence-1"><span>Risk</span>=<span
+									class="risk-level">Medio</span>, <span>Confidence</span>=<span
+									class="confidence-level">Baja</span> <span>(2)</span></a></li>
+							  
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-1-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Bajo</span>, <span>Confidence</span>=<span
+									class="confidence-level">Alta</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-1-confidence-2"><span>Risk</span>=<span
+									class="risk-level">Bajo</span>, <span>Confidence</span>=<span
+									class="confidence-level">Media</span> <span>(5)</span></a></li>
+							
+							
+							  
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-0-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Informativo</span>, <span>Confidence</span>=<span
+									class="confidence-level">Alta</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-2"><span>Risk</span>=<span
+									class="risk-level">Informativo</span>, <span>Confidence</span>=<span
+									class="confidence-level">Media</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-1"><span>Risk</span>=<span
+									class="risk-level">Informativo</span>, <span>Confidence</span>=<span
+									class="confidence-level">Baja</span> <span>(1)</span></a></li>
+							  
+						</ol></li>
+					<li><a
+						href="#appendix">Appendix</a>
+						<ol>
+							<li><a
+								href="#alert-types">Alert types</a></li>
+						</ol></li>
+					</data-th-block>
+				</ol>
+			</nav>
+		</section>
+
+		<section
+			id="about-this-report" class="about-this-report">
+			<h2>About this report</h2>
+
+			
+
+			<section
+				id="report-parameters">
+				<h3>Report parameters</h3>
+				<div class="report-parameters--container">
+					<h4>Contexts</h4>
+					
+					
+					<p>No contexts were selected, so all contexts were included by default.</p>
+					  
+
+					<h4>Sites</h4>
+					
+					<p>The following sites were included:</p>
+					<ul class="sites-list">
+						<li><span class="site">http://localhost</span></li>
+					</ul>
+					
+					<p>(If no sites were selected, all sites were included by default.)</p>
+					<p>An included site must also be within one of the included contexts for its data to be included in the report.</p>
+
+					<h4>Risk levels</h4>
+					<p>
+						<span>Included</span>:
+						 
+						<span class="included-risk-codes"><span class="risk-level">Alto</span>, <span class="risk-level">Medio</span>, <span class="risk-level">Bajo</span>, <span class="risk-level">Informativo</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						 <span>None</span>
+						
+					</p>
+
+					<h4>Confidence levels</h4>
+					<p>
+						<span>Included</span>:
+						
+						
+						<span class="included-confidence-codes"><span class="confidence-level">Confirmado por Usuario</span>, <span class="confidence-level">Alta</span>, <span class="confidence-level">Media</span>, <span class="confidence-level">Baja</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						
+						
+						<span class="included-confidence-codes"> <span class="confidence-level">Confirmado por Usuario</span>, <span class="confidence-level">Alta</span>, <span class="confidence-level">Media</span>, <span class="confidence-level">Baja</span>, <span class="confidence-level">Falso positivo</span></span>
+					</p>
+				</div>
+			</section>
+		</section>
+
+		
+		<section>
+			
+		</section>
+		
+		<section id="summaries" class="summaries">
+			<h2>Summaries</h2>
+
+			<section
+				id="risk-confidence-counts">
+				<h3>Alert counts by risk and confidence</h3>
+				<table class="risk-confidence-counts-table">
+					<caption>
+						<p>This table shows the number of alerts for each level of risk and confidence included in the report.</p>
+						<p>(The percentages in brackets represent the count as a percentage of the total number of alerts included in the report, rounded to one decimal place.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%">
+						<col style="width: 14.0%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup"
+								colspan="5">Confidence</th>
+						</tr>
+						<tr>
+							<th scope="col">Confirmado por Usuario</th>
+							<th scope="col">Alta</th>
+							<th scope="col">Media</th>
+							<th scope="col">Baja</th>
+							<th scope="col">Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="5">Risk</th>
+							<th scope="row">Alto</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0,0 %)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0,0 %)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0,0 %)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0,0 %)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0,0 %)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Medio</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0,0 %)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(6,7 %)</span></td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(20,0 %)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(13,3 %)</span></td>
+							<td><span>6</span><br> <span class="additional-info-percentages">(40,0 %)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Bajo</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0,0 %)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(6,7 %)</span></td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(33,3 %)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0,0 %)</span></td>
+							<td><span>6</span><br> <span class="additional-info-percentages">(40,0 %)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Informativo</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0,0 %)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(6,7 %)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(6,7 %)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(6,7 %)</span></td>
+							<td><span>3</span><br> <span class="additional-info-percentages">(20,0 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row">Total</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0,0 %)</span></td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(20,0 %)</span></td>
+							<td><span>9</span><br> <span
+								class="additional-info-percentages">(60,0 %)</span></td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(20,0 %)</span></td>
+							<td><span>15</span><br> <span
+								class="additional-info-percentages">(100%)</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="site-risk-counts">
+				<h3>Alert counts by site and risk</h3>
+				<table class="site-risk-counts-table">
+					<caption>
+						<p>This table shows, for each site for which one or more alerts were raised, the number of alerts raised at each risk level.</p>
+						<p>Alerts with a confidence level of &quot;False Positive&quot; have been excluded from these counts.</p>
+						<p>(The numbers in brackets are the number of alerts raised for the site at or above that risk level.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup" colspan="4">Risk</th>
+						</tr>
+						<tr>
+							<th scope="col">
+								<span>Alto</span><br>  <span
+									class="additional-info-percentages">(= Alto)</span>  
+							</th>
+							<th scope="col">
+								<span>Medio</span><br>   <span
+									class="additional-info-percentages">(&gt;= Medio)</span> 
+							</th>
+							<th scope="col">
+								<span>Bajo</span><br>   <span
+									class="additional-info-percentages">(&gt;= Bajo)</span> 
+							</th>
+							<th scope="col">
+								<span>Informativo</span><br>   <span
+									class="additional-info-percentages">(&gt;= Informativo)</span> 
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="1">Site</th>
+							<th scope="row">http://localhost</th>
+							
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>6</span><br> <span
+								class="additional-info-percentages">(6)</span></td>
+							<td><span>6</span><br> <span
+								class="additional-info-percentages">(12)</span></td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(15)</span></td>
+							
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="alert-type-counts">
+				<h3>Alert counts by alert type</h3>
+				<table class="alert-type-counts-table">
+					<caption>
+						<p>This table shows the number of alerts of each alert type, together with the alert type&#39;s risk level.</p>
+						<p>(The percentages in brackets represent each count as a percentage, rounded to one decimal place, of the total number of alerts included in this report.)</p>
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">Alert type</th>
+							<th scope="col">Risk</th>
+							<th scope="col">Count</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-0">Ausencia de Tokens Anti-CSRF</a></th>
+							<td class="risk-level">Medio</td>
+							<td><span>7</span><br> <span
+								class="additional-info-percentages">(46,7 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-1">Cabecera Content Security Policy (CSP) no configurada</a></th>
+							<td class="risk-level">Medio</td>
+							<td><span>25</span><br> <span
+								class="additional-info-percentages">(166,7 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-2">Directory Browsing (Exploración de directorios)</a></th>
+							<td class="risk-level">Medio</td>
+							<td><span>8</span><br> <span
+								class="additional-info-percentages">(53,3 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-3">Divulgación de error de aplicación</a></th>
+							<td class="risk-level">Medio</td>
+							<td><span>4</span><br> <span
+								class="additional-info-percentages">(26,7 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-4">Falta de cabecera Anti-Clickjacking</a></th>
+							<td class="risk-level">Medio</td>
+							<td><span>10</span><br> <span
+								class="additional-info-percentages">(66,7 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-5">Parameter Tampering (Manipulación de Parámetros)</a></th>
+							<td class="risk-level">Medio</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(33,3 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-6">Cookie Sin Flag HttpOnly</a></th>
+							<td class="risk-level">Bajo</td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(6,7 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-7">Cookie sin el atributo SameSite</a></th>
+							<td class="risk-level">Bajo</td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(6,7 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-8">El servidor divulga información mediante un campo(s) de encabezado de respuesta HTTP &#39;&#39;&#39;&#39;X-Powered-By&#39;&#39;&#39;&#39;</a></th>
+							<td class="risk-level">Bajo</td>
+							<td><span>8</span><br> <span
+								class="additional-info-percentages">(53,3 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-9">El servidor filtra información de versión a través del campo &quot;Server&quot; del encabezado de respuesta HTTP</a></th>
+							<td class="risk-level">Bajo</td>
+							<td><span>38</span><br> <span
+								class="additional-info-percentages">(253,3 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-10">Falta encabezado X-Content-Type-Options</a></th>
+							<td class="risk-level">Bajo</td>
+							<td><span>23</span><br> <span
+								class="additional-info-percentages">(153,3 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-11">Inclusión de archivos fuente JavaScript entre dominios</a></th>
+							<td class="risk-level">Bajo</td>
+							<td><span>8</span><br> <span
+								class="additional-info-percentages">(53,3 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-12">Atributo de elemento HTML controlable por el usuario (XSS potencial)</a></th>
+							<td class="risk-level">Informativo</td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(6,7 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-13">Petición de Autenticación Identificada</a></th>
+							<td class="risk-level">Informativo</td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(13,3 %)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-14">Respuesta de Gestión de Sesión Identificada</a></th>
+							<td class="risk-level">Informativo</td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(13,3 %)</span></td>
+						</tr>
+					</tbody>
+					<tfoot>
+						<tr>
+							<th scope="row">Total</th>
+							<td></td>
+							<td>15</td>
+						</tr>
+					</tfoot>
+				</table>
+			</section>
+		</section>
+
+		<section id="alerts" class="alerts">
+			<h2>Alerts</h2>
+			<ol>
+				
+				 
+				 
+				
+				
+				<li id="alerts--risk-2-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Medio</span>, <span>Confidence</span>=<span
+							class="confidence-level">Alta</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://localhost</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-1">Cabecera Content Security Policy (CSP) no configurada</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/robots.txt</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/693.html">CWE-693</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>La Política de seguridad de contenido (CSP) es una capa adicional de seguridad que ayuda a detectar y mitigar ciertos tipos de ataques, incluidos Cross Site Scripting (XSS) y ataques de inyección de datos. Estos ataques se utilizan para todo, desde el robo de datos hasta la desfiguración del sitio o la distribución de malware. CSP proporciona un conjunto de encabezados HTTP estándar que permiten a los propietarios de sitios web declarar fuentes de contenido aprobadas que los navegadores deberían poder cargar en esa página; los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, imágenes y objetos incrustados como applets de Java, ActiveX, archivos de audio y video.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (229 bytes)</summary>
+				
+				<pre><code>GET http://localhost/robots.txt HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (185 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 404 Not Found
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+Content-Length: 295
+Content-Type: text/html; charset=iso-8859-1
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (295 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE HTML PUBLIC &quot;-//IETF//DTD HTML 2.0//EN&quot;&gt;
+&lt;html&gt;&lt;head&gt;
+&lt;title&gt;404 Not Found&lt;/title&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Not Found&lt;/h1&gt;
+&lt;p&gt;The requested URL was not found on this server.&lt;/p&gt;
+&lt;hr&gt;
+&lt;address&gt;Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12 Server at localhost Port 80&lt;/address&gt;
+&lt;/body&gt;&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Asegúrese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. esté configurado para establecer la cabecera Content-Security-Policy.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-2-confidence-2">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Medio</span>, <span>Confidence</span>=<span
+							class="confidence-level">Media</span> <span>(3)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://localhost</span> <span>(3)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-2">Directory Browsing (Exploración de directorios)</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/css/</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/A01_2021-Broken_Access_Control/">OWASP_2021_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A5_2017-Broken_Access_Control.html">OWASP_2017_A05</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_API = </span>
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_QA_FULL = </span>
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/548.html">CWE-548</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>Es posible ver el listado de directorios. El listado de directorios puede revelar scripts ocultos, archivos incluidos, archivos de respaldo de código fuente, etc., los cuales pueden ser accedidos para leer información sensible.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (279 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/css/ HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (173 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:21 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+Content-Length: 1236
+Content-Type: text/html;charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (1236 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 3.2 Final//EN&quot;&gt;
+&lt;html&gt;
+ &lt;head&gt;
+  &lt;title&gt;Index of /ClinicaDental/css&lt;/title&gt;
+ &lt;/head&gt;
+ &lt;body&gt;
+&lt;h1&gt;Index of /ClinicaDental/css&lt;/h1&gt;
+  &lt;table&gt;
+   &lt;tr&gt;&lt;th valign=&quot;top&quot;&gt;&lt;img src=&quot;/icons/blank.gif&quot; alt=&quot;[ICO]&quot;&gt;&lt;/th&gt;&lt;th&gt;&lt;a href=&quot;?C=N;O=D&quot;&gt;Name&lt;/a&gt;&lt;/th&gt;&lt;th&gt;&lt;a href=&quot;?C=M;O=A&quot;&gt;Last modified&lt;/a&gt;&lt;/th&gt;&lt;th&gt;&lt;a href=&quot;?C=S;O=A&quot;&gt;Size&lt;/a&gt;&lt;/th&gt;&lt;th&gt;&lt;a href=&quot;?C=D;O=A&quot;&gt;Description&lt;/a&gt;&lt;/th&gt;&lt;/tr&gt;
+   &lt;tr&gt;&lt;th colspan=&quot;5&quot;&gt;&lt;hr&gt;&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td valign=&quot;top&quot;&gt;&lt;img src=&quot;/icons/back.gif&quot; alt=&quot;[PARENTDIR]&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;/ClinicaDental/&quot;&gt;Parent Directory&lt;/a&gt;       &lt;/td&gt;&lt;td&gt;&amp;nbsp;&lt;/td&gt;&lt;td align=&quot;right&quot;&gt;  - &lt;/td&gt;&lt;td&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td valign=&quot;top&quot;&gt;&lt;img src=&quot;/icons/text.gif&quot; alt=&quot;[TXT]&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;responsiveslides.css&quot;&gt;responsiveslides.css&lt;/a&gt;   &lt;/td&gt;&lt;td align=&quot;right&quot;&gt;2025-11-29 23:20  &lt;/td&gt;&lt;td align=&quot;right&quot;&gt;503 &lt;/td&gt;&lt;td&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td valign=&quot;top&quot;&gt;&lt;img src=&quot;/icons/text.gif&quot; alt=&quot;[TXT]&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;style.css&quot;&gt;style.css&lt;/a&gt;              &lt;/td&gt;&lt;td align=&quot;right&quot;&gt;2025-11-29 23:20  &lt;/td&gt;&lt;td align=&quot;right&quot;&gt; 21K&lt;/td&gt;&lt;td&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;
+   &lt;tr&gt;&lt;th colspan=&quot;5&quot;&gt;&lt;hr&gt;&lt;/th&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;address&gt;Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12 Server at localhost Port 80&lt;/address&gt;
+&lt;/body&gt;&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Attack</th>
+		<td><pre><code>http://localhost/ClinicaDental/css/</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>Parent Directory</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Desactiva la exploración de directorios. Si necesitas tenerlo activado, asegúrate de que los archivos listados no conlleven riesgos.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-3">Divulgación de error de aplicación</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/contact.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/08-Testing_for_Error_Handling/02-Testing_for_Stack_Traces">WSTG-v42-ERRH-02</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/08-Testing_for_Error_Handling/01-Testing_For_Improper_Error_Handling">WSTG-v42-ERRH-01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/550.html">CWE-550</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>Esta página contiene un mensaje de error/advertencia que podría revelar información sensible como la ubicación del archivo que produjo la excepción no controlada. Esta información puede ser usada para lanzas futuros ataques contra la aplicación web. La alerta podría ser una falso positivo si el mensaje de error es encontrado dentro de una página de documentación.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (286 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/contact.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (200 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Content-Length: 3195
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (3195 bytes)</summary>
+				
+				<pre><code>&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(hms/include/config.php): Failed to open stream: No such file or directory in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(): Failed opening &#39;hms/include/config.php&#39; for inclusion (include_path=&#39;C:\xampp\php\PEAR&#39;) in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+	&lt;head&gt;
+		&lt;title&gt;Clinica denntal | Contactos es&lt;/title&gt;
+		&lt;link href=&quot;css/style.css&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;  media=&quot;all&quot; /&gt;
+		&lt;link href=&#39;http://fonts.googleapis.com/css?family=Ropa+Sans&#39; rel=&#39;stylesheet&#39; type=&#39;text/css&#39;&gt;
+	&lt;/head&gt;
+	&lt;body&gt;
+		&lt;!--start-wrap--&gt;
+		
+			&lt;!--start-header--&gt;
+			&lt;div class=&quot;header&quot;&gt;
+				&lt;div class=&quot;wrap&quot;&gt;
+				&lt;!--start-logo--&gt;
+				&lt;div class=&quot;logo&quot;&gt;
+		&lt;a href=&quot;index.html&quot; style=&quot;font-size: 30px;&quot;&gt;Clinica Dental&lt;/a&gt; 
+				&lt;/div&gt;
+				&lt;!--end-logo--&gt;
+				&lt;!--start-top-nav--&gt;
+				&lt;div class=&quot;top-nav&quot;&gt;
+					&lt;ul&gt;
+						&lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+					
+						&lt;li class=&quot;active&quot;&gt;&lt;a href=&quot;contact.php&quot;&gt;contactos&lt;/a&gt;&lt;/li&gt;
+					&lt;/ul&gt;					
+				&lt;/div&gt;
+				&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+				&lt;!--end-top-nav--&gt;
+			&lt;/div&gt;
+			&lt;!--end-header--&gt;
+		&lt;/div&gt;
+		    &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;div class=&quot;wrap&quot;&gt;
+		   	&lt;div class=&quot;contact&quot;&gt;
+		   	&lt;div class=&quot;section group&quot;&gt;				
+				&lt;div class=&quot;col span_1_of_3&quot;&gt;
+					
+      			&lt;div class=&quot;company_address&quot;&gt;
+				     	&lt;h2&gt;Clinica Direccion :&lt;/h2&gt;
+						    	&lt;p&gt;obrajes calle 2,&lt;/p&gt;
+						   		&lt;p&gt;universidad catolica&lt;/p&gt;
+						   		&lt;p&gt;UCB&lt;/p&gt;
+				   		&lt;p&gt;Phone:(591) 21648&lt;/p&gt;
+				   		&lt;p&gt;Fax: (000) 000 00 00 0&lt;/p&gt;
+				 	 	&lt;p&gt;Email: &lt;span&gt;muelitas@gmail.com&lt;/span&gt;&lt;/p&gt;
+				   	
+				   &lt;/div&gt;
+				&lt;/div&gt;				
+				&lt;div class=&quot;col span_2_of_3&quot;&gt;
+				  &lt;div class=&quot;contact-form&quot;&gt;
+				  	&lt;h2&gt;Contact Us&lt;/h2&gt;
+					    &lt;form name=&quot;contactus&quot; method=&quot;post&quot;&gt;
+					    	&lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;NAME&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;text&quot; name=&quot;fullname&quot; required=&quot;true&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;E-MAIL&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;email&quot; name=&quot;emailid&quot; required=&quot;ture&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						     	&lt;span&gt;&lt;label&gt;MOBILE&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;text&quot; name=&quot;mobileno&quot; required=&quot;true&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;Description&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;textarea name=&quot;description&quot; required=&quot;true&quot;&gt; &lt;/textarea&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						   &lt;div&gt;
+						   		&lt;span&gt;&lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;Submit&quot;&gt;&lt;/span&gt;
+						  &lt;/div&gt;
+					    &lt;/form&gt;
+				    &lt;/div&gt;
+  				&lt;/div&gt;				
+			  &lt;/div&gt;
+			  	 &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+	&lt;/div&gt;
+	&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+			&lt;/div&gt;
+	      &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;div class=&quot;footer&quot;&gt;
+		   	 &lt;div class=&quot;wrap&quot;&gt;
+		   	&lt;div class=&quot;footer-left&quot;&gt;
+		   			&lt;ul&gt;
+						&lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+						
+						&lt;li&gt;&lt;a href=&quot;contact.php&quot;&gt;contact&lt;/a&gt;&lt;/li&gt;
+					&lt;/ul&gt;
+		   	&lt;/div&gt;
+		  
+		   	&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;/div&gt;
+		   &lt;/div&gt;
+		&lt;!--end-wrap--&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>&lt;b&gt;Warning&lt;/b&gt;:  include_once(hms/include/config.php): Failed to open stream: No such file or directory in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Revisar el código de fuente de esta página. Implementación de páginas de error personalizadas. Considerar implementar un mecanismos para proveer una única referencia/identificación de error para el cliente (navegador) mientras insertando los detalles en el sitio del navegador y no exponiéndolos al usuario.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-4">Falta de cabecera Anti-Clickjacking</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/contact.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/11-Client-side_Testing/09-Testing_for_Clickjacking">WSTG-v42-CLNT-09</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/1021.html">CWE-1021</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>La respuesta no protege contra ataques de &quot;ClickJacking&quot;. Debes incluir Content-Security-Policy con la directiva &quot;frame-ancestors&quot; o X-Frame-Options.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (286 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/contact.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (200 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Content-Length: 3195
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (3195 bytes)</summary>
+				
+				<pre><code>&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(hms/include/config.php): Failed to open stream: No such file or directory in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(): Failed opening &#39;hms/include/config.php&#39; for inclusion (include_path=&#39;C:\xampp\php\PEAR&#39;) in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+	&lt;head&gt;
+		&lt;title&gt;Clinica denntal | Contactos es&lt;/title&gt;
+		&lt;link href=&quot;css/style.css&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;  media=&quot;all&quot; /&gt;
+		&lt;link href=&#39;http://fonts.googleapis.com/css?family=Ropa+Sans&#39; rel=&#39;stylesheet&#39; type=&#39;text/css&#39;&gt;
+	&lt;/head&gt;
+	&lt;body&gt;
+		&lt;!--start-wrap--&gt;
+		
+			&lt;!--start-header--&gt;
+			&lt;div class=&quot;header&quot;&gt;
+				&lt;div class=&quot;wrap&quot;&gt;
+				&lt;!--start-logo--&gt;
+				&lt;div class=&quot;logo&quot;&gt;
+		&lt;a href=&quot;index.html&quot; style=&quot;font-size: 30px;&quot;&gt;Clinica Dental&lt;/a&gt; 
+				&lt;/div&gt;
+				&lt;!--end-logo--&gt;
+				&lt;!--start-top-nav--&gt;
+				&lt;div class=&quot;top-nav&quot;&gt;
+					&lt;ul&gt;
+						&lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+					
+						&lt;li class=&quot;active&quot;&gt;&lt;a href=&quot;contact.php&quot;&gt;contactos&lt;/a&gt;&lt;/li&gt;
+					&lt;/ul&gt;					
+				&lt;/div&gt;
+				&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+				&lt;!--end-top-nav--&gt;
+			&lt;/div&gt;
+			&lt;!--end-header--&gt;
+		&lt;/div&gt;
+		    &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;div class=&quot;wrap&quot;&gt;
+		   	&lt;div class=&quot;contact&quot;&gt;
+		   	&lt;div class=&quot;section group&quot;&gt;				
+				&lt;div class=&quot;col span_1_of_3&quot;&gt;
+					
+      			&lt;div class=&quot;company_address&quot;&gt;
+				     	&lt;h2&gt;Clinica Direccion :&lt;/h2&gt;
+						    	&lt;p&gt;obrajes calle 2,&lt;/p&gt;
+						   		&lt;p&gt;universidad catolica&lt;/p&gt;
+						   		&lt;p&gt;UCB&lt;/p&gt;
+				   		&lt;p&gt;Phone:(591) 21648&lt;/p&gt;
+				   		&lt;p&gt;Fax: (000) 000 00 00 0&lt;/p&gt;
+				 	 	&lt;p&gt;Email: &lt;span&gt;muelitas@gmail.com&lt;/span&gt;&lt;/p&gt;
+				   	
+				   &lt;/div&gt;
+				&lt;/div&gt;				
+				&lt;div class=&quot;col span_2_of_3&quot;&gt;
+				  &lt;div class=&quot;contact-form&quot;&gt;
+				  	&lt;h2&gt;Contact Us&lt;/h2&gt;
+					    &lt;form name=&quot;contactus&quot; method=&quot;post&quot;&gt;
+					    	&lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;NAME&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;text&quot; name=&quot;fullname&quot; required=&quot;true&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;E-MAIL&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;email&quot; name=&quot;emailid&quot; required=&quot;ture&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						     	&lt;span&gt;&lt;label&gt;MOBILE&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;text&quot; name=&quot;mobileno&quot; required=&quot;true&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;Description&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;textarea name=&quot;description&quot; required=&quot;true&quot;&gt; &lt;/textarea&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						   &lt;div&gt;
+						   		&lt;span&gt;&lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;Submit&quot;&gt;&lt;/span&gt;
+						  &lt;/div&gt;
+					    &lt;/form&gt;
+				    &lt;/div&gt;
+  				&lt;/div&gt;				
+			  &lt;/div&gt;
+			  	 &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+	&lt;/div&gt;
+	&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+			&lt;/div&gt;
+	      &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;div class=&quot;footer&quot;&gt;
+		   	 &lt;div class=&quot;wrap&quot;&gt;
+		   	&lt;div class=&quot;footer-left&quot;&gt;
+		   			&lt;ul&gt;
+						&lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+						
+						&lt;li&gt;&lt;a href=&quot;contact.php&quot;&gt;contact&lt;/a&gt;&lt;/li&gt;
+					&lt;/ul&gt;
+		   	&lt;/div&gt;
+		  
+		   	&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;/div&gt;
+		   &lt;/div&gt;
+		&lt;!--end-wrap--&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>x-frame-options</code></pre></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Los navegadores web modernos admiten las cabeceras HTTP Content-Security-Policy y X-Frame-Options. Asegúrese de que una de ellas está configurada en todas las páginas web devueltas por su sitio/aplicación.</p>
+
+<p>Si espera que la página esté enmarcada solo por páginas en su servidor (por ejemplo, si forma parte de un FRAMESET), utilice SAMEORIGIN; de lo contrario, si no espera que la página esté enmarcada, utilice DENY. Alternativamente, considere implementar la directiva &quot;frame-ancestors&quot; de la Política de Seguridad de Contenidos.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-2-confidence-1">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Medio</span>, <span>Confidence</span>=<span
+							class="confidence-level">Baja</span> <span>(2)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://localhost</span> <span>(2)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-0">Ausencia de Tokens Anti-CSRF</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/contact.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/A01_2021-Broken_Access_Control/">OWASP_2021_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/06-Session_Management_Testing/05-Testing_for_Cross_Site_Request_Forgery">WSTG-v42-SESS-05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A5_2017-Broken_Access_Control.html">OWASP_2017_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/352.html">CWE-352</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>No se encontraron tokens Anti-CSRF en formulario de envío HTML.</p>
+
+<p>Una solicutud falsa entre sitios en un ataque que compromete y obliga a una víctima a enviar su solicitud HTTP a un destino objetivo sin su conocimiento o intención para poder realizar una acción como víctima. La causa oculta es la funcionalidad de la aplicación utilizando acciones de URL/formulario que pueden ser adivinados de forma repetible. La naturaleza del ataque es que CSRG explota la confianza que un sitio web proporciona a un usuario. Por el contrario, las cadenas de comandos de los sitios cruzados (XSS) explotan la confianza que un usuario proporciona en un sitio web. Al igual que XSS, los ataques CSRG no son de forma necesaria de sitios cruzados, pero hay la posibilidad de que si pueden serlo. La falsificación de las solicitudes ente los sitios también se conoce como CSRF, XSRG, ataques con un solo clic, montaje de sesión, diputado confundido y navegación en alta mar.</p>
+
+<p>Los ataques de CSRG son muy efectivos en varias situaciones, que incluyen:</p>
+
+<p>*La victima tiene una sesión activa en el sitio de destino.</p>
+
+<p>    *La víctima se autoriza por medio de la autenticación HTTP en el sitio de destino.</p>
+
+<p>    *La víctima se encuentra en la misma red local que el sitio de destino.</p>
+
+<p>CSRF se ha utilizado especialmente para poder realizar una acción contra un sitio objetivo utilizando los privilegios de la víctima, pero se han revelado técnicas recientes para difundir información al obtener el acceso a la respuesta. El riesgo de divulgación de información aumenta de forma drástica cuando el sitio de destino se encuentra vulnerable a XSS, porque XSS se puede utilizar como una plataforma para CSRF, lo que le permite al atacante que opere desde adentro de los líites de la misma política de origen.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>No se ha encontrado ningún token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 1: &quot;emailid&quot; &quot;fullname&quot; &quot;mobileno&quot; &quot;submit&quot; ].</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (286 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/contact.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (200 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Content-Length: 3195
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (3195 bytes)</summary>
+				
+				<pre><code>&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(hms/include/config.php): Failed to open stream: No such file or directory in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(): Failed opening &#39;hms/include/config.php&#39; for inclusion (include_path=&#39;C:\xampp\php\PEAR&#39;) in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+	&lt;head&gt;
+		&lt;title&gt;Clinica denntal | Contactos es&lt;/title&gt;
+		&lt;link href=&quot;css/style.css&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;  media=&quot;all&quot; /&gt;
+		&lt;link href=&#39;http://fonts.googleapis.com/css?family=Ropa+Sans&#39; rel=&#39;stylesheet&#39; type=&#39;text/css&#39;&gt;
+	&lt;/head&gt;
+	&lt;body&gt;
+		&lt;!--start-wrap--&gt;
+		
+			&lt;!--start-header--&gt;
+			&lt;div class=&quot;header&quot;&gt;
+				&lt;div class=&quot;wrap&quot;&gt;
+				&lt;!--start-logo--&gt;
+				&lt;div class=&quot;logo&quot;&gt;
+		&lt;a href=&quot;index.html&quot; style=&quot;font-size: 30px;&quot;&gt;Clinica Dental&lt;/a&gt; 
+				&lt;/div&gt;
+				&lt;!--end-logo--&gt;
+				&lt;!--start-top-nav--&gt;
+				&lt;div class=&quot;top-nav&quot;&gt;
+					&lt;ul&gt;
+						&lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+					
+						&lt;li class=&quot;active&quot;&gt;&lt;a href=&quot;contact.php&quot;&gt;contactos&lt;/a&gt;&lt;/li&gt;
+					&lt;/ul&gt;					
+				&lt;/div&gt;
+				&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+				&lt;!--end-top-nav--&gt;
+			&lt;/div&gt;
+			&lt;!--end-header--&gt;
+		&lt;/div&gt;
+		    &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;div class=&quot;wrap&quot;&gt;
+		   	&lt;div class=&quot;contact&quot;&gt;
+		   	&lt;div class=&quot;section group&quot;&gt;				
+				&lt;div class=&quot;col span_1_of_3&quot;&gt;
+					
+      			&lt;div class=&quot;company_address&quot;&gt;
+				     	&lt;h2&gt;Clinica Direccion :&lt;/h2&gt;
+						    	&lt;p&gt;obrajes calle 2,&lt;/p&gt;
+						   		&lt;p&gt;universidad catolica&lt;/p&gt;
+						   		&lt;p&gt;UCB&lt;/p&gt;
+				   		&lt;p&gt;Phone:(591) 21648&lt;/p&gt;
+				   		&lt;p&gt;Fax: (000) 000 00 00 0&lt;/p&gt;
+				 	 	&lt;p&gt;Email: &lt;span&gt;muelitas@gmail.com&lt;/span&gt;&lt;/p&gt;
+				   	
+				   &lt;/div&gt;
+				&lt;/div&gt;				
+				&lt;div class=&quot;col span_2_of_3&quot;&gt;
+				  &lt;div class=&quot;contact-form&quot;&gt;
+				  	&lt;h2&gt;Contact Us&lt;/h2&gt;
+					    &lt;form name=&quot;contactus&quot; method=&quot;post&quot;&gt;
+					    	&lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;NAME&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;text&quot; name=&quot;fullname&quot; required=&quot;true&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;E-MAIL&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;email&quot; name=&quot;emailid&quot; required=&quot;ture&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						     	&lt;span&gt;&lt;label&gt;MOBILE&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;text&quot; name=&quot;mobileno&quot; required=&quot;true&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;Description&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;textarea name=&quot;description&quot; required=&quot;true&quot;&gt; &lt;/textarea&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						   &lt;div&gt;
+						   		&lt;span&gt;&lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;Submit&quot;&gt;&lt;/span&gt;
+						  &lt;/div&gt;
+					    &lt;/form&gt;
+				    &lt;/div&gt;
+  				&lt;/div&gt;				
+			  &lt;/div&gt;
+			  	 &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+	&lt;/div&gt;
+	&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+			&lt;/div&gt;
+	      &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;div class=&quot;footer&quot;&gt;
+		   	 &lt;div class=&quot;wrap&quot;&gt;
+		   	&lt;div class=&quot;footer-left&quot;&gt;
+		   			&lt;ul&gt;
+						&lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+						
+						&lt;li&gt;&lt;a href=&quot;contact.php&quot;&gt;contact&lt;/a&gt;&lt;/li&gt;
+					&lt;/ul&gt;
+		   	&lt;/div&gt;
+		  
+		   	&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;/div&gt;
+		   &lt;/div&gt;
+		&lt;!--end-wrap--&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>&lt;form name=&quot;contactus&quot; method=&quot;post&quot;&gt;</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Fase: Arquitectura y Diseño</p>
+
+<p>Utilizar una biblioteca o framework verificado y confiable que evite esta vulnerabilidad o proporcione elementos que faciliten evitarla.</p>
+
+<p>Por ejemplo, utilice el paquete anti-CSRG como el CSRGuard de OWASP.</p>
+
+<p>Fase: Implementación</p>
+
+<p>Asegúrese de que su aplicación esté libre de fallas de secuencias de comandos entre sitios, ya que la mayoría de las defensas de CSRF pueden detenerse por alto por medio del uso de secuencias de comandos manejadas por el atacante.</p>
+
+<p>Fase: Arquitectura y Diseño</p>
+
+<p>Origina un nonce único para cada uno de los formularios, coloque el nonce en el formularo y confirme la independencia al obtener el formulario. Asegúrese de que el nonce no sea predecible (CWE-330).</p>
+
+<p>Usted tiene que tener en cuenta que esto puede pasar desapercibido utilizando XSS.</p>
+
+<p>Identificar las operaciones que sean especialmente peligrosas. Cuando el usuario desarrolla una operación peligrosa, envíe una solicitud de confirmación de forma separada para poder garantizar que el usuario tenga la intención de desarrollar esa operación.</p>
+
+<p>Usted tiene que tener en cuenta que esto puede pasar desapercibido utilizando XSS.</p>
+
+<p>Utilice el control de gestión de la sesión de ESAPI.</p>
+
+<p>Este control introduce un elemento para CSRF.</p>
+
+<p>No utilice el método GET para ninguna de las solicitudes que puedan desencadenar un cambio de estado.</p>
+
+<p>Fase: Implementación</p>
+
+<p>Revise que la solicitud se creó en la página esperada. Esto podría quebrar la funcionalidad auténtica, ya que los usuarios o los representantes puede ser que hayan desactivado el envío de Referer por motivos de privacidad.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-5">Parameter Tampering (Manipulación de Parámetros)</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST http://localhost/ClinicaDental/contact.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A1_2017-Injection.html">OWASP_2017_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/472.html">CWE-472</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/A04_2021-Insecure_Design/">OWASP_2021_A04</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_API = </span>
+				</li>
+				<li>
+					 <span>POLICY_DEV_FULL = </span>
+				</li>
+				<li>
+					 <span>POLICY_QA_FULL = </span>
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>La manipulación de parámetros provocó que se mostrara una página de error o un rastreo de pila de Java. Esto indica una falta de manejo de excepciones y posibles áreas para poder ser explotado en el futuro.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (414 bytes)</summary>
+				
+				<pre><code>POST http://localhost/ClinicaDental/contact.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+content-type: application/x-www-form-urlencoded
+referer: http://localhost/ClinicaDental/contact.php
+content-length: 184
+Cookie: PHPSESSID=rp3l5omtmhk712d50p9k46crqu
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (184 bytes)</summary>
+				
+				<pre><code>=&amp;emailid=foo-bar%40example.com&amp;mobileno=ZAP&amp;description=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&amp;submit=Submit</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (200 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:22 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Content-Length: 1007
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (1007 bytes)</summary>
+				
+				<pre><code>&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(hms/include/config.php): Failed to open stream: No such file or directory in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(): Failed opening &#39;hms/include/config.php&#39; for inclusion (include_path=&#39;C:\xampp\php\PEAR&#39;) in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  Undefined array key &quot;fullname&quot; in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;5&lt;/b&gt;&lt;br /&gt;
+&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  Undefined variable $con in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;9&lt;/b&gt;&lt;br /&gt;
+&lt;br /&gt;
+&lt;b&gt;Fatal error&lt;/b&gt;:  Uncaught TypeError: mysqli_query(): Argument #1 ($mysql) must be of type mysqli, null given in C:\xampp\htdocs\ClinicaDental\contact.php:9
+Stack trace:
+#0 C:\xampp\htdocs\ClinicaDental\contact.php(9): mysqli_query(NULL, &#39;insert into tbl...&#39;)
+#1 {main}
+  thrown in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;9&lt;/b&gt;&lt;br /&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>fullname</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code> on line &lt;b&gt;</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Identifica la causa del error y corrígelo. No confíes en la entrada del lado del cliente y aplica una verificación rigurosa en el lado del servidor. Además, maneja las excepciones adecuadamente. Utiliza una página de error 500 genérica para los errores internos del servidor.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				  
+				 
+				
+				
+				<li id="alerts--risk-1-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Bajo</span>, <span>Confidence</span>=<span
+							class="confidence-level">Alta</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://localhost</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-9">El servidor filtra información de versión a través del campo &quot;Server&quot; del encabezado de respuesta HTTP</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/css/responsiveslides.css</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server">WSTG-v42-INFO-02</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/497.html">CWE-497</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>El servidor web/aplicación está filtrando información de versión a través de la cabecera de respuesta HTTP &quot;Server&quot;. El acceso a dicha información puede facilitar a los atacantes la identificación de otras vulnerabilidades a las que está sujeto su servidor web/aplicación.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (299 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/css/responsiveslides.css HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (252 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+Last-Modified: Sun, 30 Nov 2025 03:20:06 GMT
+ETag: &quot;1f7-644c756d2f0b5&quot;
+Accept-Ranges: bytes
+Content-Length: 503
+Content-Type: text/css
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (503 bytes)</summary>
+				
+				<pre><code>/*! http://responsiveslides.com v1.53 by @viljamis */
+
+.rslides {
+  position: relative;
+  list-style: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  }
+
+.rslides li {
+  -webkit-backface-visibility: hidden;
+  position: absolute;
+  display: none;
+  width: 100%;
+  left: 0;
+  top: 0;
+  }
+
+.rslides li:first-child {
+  position: relative;
+  display: block;
+  float: left;
+  }
+
+.rslides img {
+ 	display: block;
+	height: auto;
+	float: left;
+	border: 0;
+	width: 100%;
+  }
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Asegúrese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. está configurado para suprimir la cabecera &quot;Server&quot; o proporcionar detalles genéricos.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-1-confidence-2">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Bajo</span>, <span>Confidence</span>=<span
+							class="confidence-level">Media</span> <span>(5)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://localhost</span> <span>(5)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-6">Cookie Sin Flag HttpOnly</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/hms/login.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/1004.html">CWE-1004</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/06-Session_Management_Testing/02-Testing_for_Cookies_Attributes">WSTG-v42-SESS-02</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>Se ha establecido una cookie sin el flag HttpOnly, lo que significa que JavaScript puede acceder a la cookie. Si un script malicioso puede ser ejecutado en esta página, entonces la cookie será accesible y puede ser transmitida a otro sitio. Si se trata de una cookie de sesión, el secuestro de sesión puede ser posible.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (288 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/hms/login.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (368 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Set-Cookie: PHPSESSID=rp3l5omtmhk712d50p9k46crqu; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Length: 6357
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (6357 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Login - Hospital Management System&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css&quot;&gt;
+    &lt;style&gt;
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: &#39;Segoe UI&#39;, Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-container {
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .login-card {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .login-header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .login-header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        .login-body {
+            padding: 40px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-control {
+            height: 50px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            padding: 10px 15px;
+            font-size: 15px;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-login {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .alert {
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .login-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        .user-type-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px;
+        }
+        .badge-patient { background-color: #e3f2fd; color: #1976d2; }
+        .badge-doctor { background-color: #f3e5f5; color: #7b1fa2; }
+        .badge-admin { background-color: #fce4ec; color: #c2185b; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;login-container&quot;&gt;
+            &lt;div class=&quot;login-card&quot;&gt;
+                &lt;div class=&quot;login-header&quot;&gt;
+                    &lt;i class=&quot;fas fa-hospital fa-3x mb-3&quot;&gt;&lt;/i&gt;
+                    &lt;h2&gt;Hospital Management System&lt;/h2&gt;
+                    &lt;p&gt;Ingrese sus credenciales para continuar&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;login-body&quot;&gt;
+                    
+                    
+                    &lt;form method=&quot;post&quot;&gt;
+                        &lt;div class=&quot;form-group&quot;&gt;
+                            &lt;label&gt;&lt;i class=&quot;fas fa-envelope&quot;&gt;&lt;/i&gt; Email&lt;/label&gt;
+                            &lt;input type=&quot;email&quot; class=&quot;form-control&quot; name=&quot;email&quot; placeholder=&quot;Ingrese su email&quot; required autofocus&gt;
+                        &lt;/div&gt;
+
+                        &lt;div class=&quot;form-group&quot;&gt;
+                            &lt;label&gt;&lt;i class=&quot;fas fa-lock&quot;&gt;&lt;/i&gt; Contraseña&lt;/label&gt;
+                            &lt;input type=&quot;password&quot; class=&quot;form-control&quot; name=&quot;password&quot; placeholder=&quot;Ingrese su contraseña&quot; required&gt;
+                        &lt;/div&gt;
+
+                        &lt;button type=&quot;submit&quot; name=&quot;submit&quot; class=&quot;btn btn-login&quot;&gt;
+                            &lt;i class=&quot;fas fa-sign-in-alt&quot;&gt;&lt;/i&gt; Iniciar Sesión
+                        &lt;/button&gt;
+                    &lt;/form&gt;
+
+                    &lt;div class=&quot;login-footer&quot;&gt;
+                        &lt;p class=&quot;text-muted mb-2&quot;&gt;
+                            &lt;small&gt;El sistema detectá automáticamente su tipo de usuario&lt;/small&gt;
+                        &lt;/p&gt;
+                        &lt;div&gt;
+                            &lt;span class=&quot;user-type-badge badge-patient&quot;&gt;&lt;i class=&quot;fas fa-user&quot;&gt;&lt;/i&gt; Paciente&lt;/span&gt;
+                            &lt;span class=&quot;user-type-badge badge-doctor&quot;&gt;&lt;i class=&quot;fas fa-user-md&quot;&gt;&lt;/i&gt; Doctor&lt;/span&gt;
+                            &lt;span class=&quot;user-type-badge badge-admin&quot;&gt;&lt;i class=&quot;fas fa-user-shield&quot;&gt;&lt;/i&gt; Admin&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;p class=&quot;mt-3&quot;&gt;
+                            &lt;a href=&quot;forgot-password.php&quot;&gt;&lt;i class=&quot;fas fa-question-circle&quot;&gt;&lt;/i&gt; ¿Olvidó su contraseña?&lt;/a&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;¿No tiene cuenta? &lt;a href=&quot;registration.php&quot;&gt;Regístrese aquí&lt;/a&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;text-center mt-3&quot;&gt;
+                &lt;small class=&quot;text-white&quot;&gt;&amp;copy; 2025 HMS. Todos los derechos reservados.&lt;/small&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.5.1.slim.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>PHPSESSID</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>Set-Cookie: PHPSESSID</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Asegúrese de que la flag HttpOnly está establecida para todas las cookies.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-7">Cookie sin el atributo SameSite</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/hms/login.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/A01_2021-Broken_Access_Control/">OWASP_2021_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A5_2017-Broken_Access_Control.html">OWASP_2017_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/06-Session_Management_Testing/02-Testing_for_Cookies_Attributes">WSTG-v42-SESS-02</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/1275.html">CWE-1275</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>Se ha establecido una cookie sin el atributo SameSite, lo que significa que la cookie puede ser enviada como resultado de una solicitud &#39;cross-site&#39;. El atributo SameSite es una medida eficaz para contrarrestar la falsificación de peticiones entre sitios, la inclusión de scripts entre sitios y los ataques de sincronización.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (288 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/hms/login.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (368 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Set-Cookie: PHPSESSID=rp3l5omtmhk712d50p9k46crqu; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Length: 6357
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (6357 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Login - Hospital Management System&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css&quot;&gt;
+    &lt;style&gt;
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: &#39;Segoe UI&#39;, Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-container {
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .login-card {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .login-header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .login-header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        .login-body {
+            padding: 40px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-control {
+            height: 50px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            padding: 10px 15px;
+            font-size: 15px;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-login {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .alert {
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .login-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        .user-type-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px;
+        }
+        .badge-patient { background-color: #e3f2fd; color: #1976d2; }
+        .badge-doctor { background-color: #f3e5f5; color: #7b1fa2; }
+        .badge-admin { background-color: #fce4ec; color: #c2185b; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;login-container&quot;&gt;
+            &lt;div class=&quot;login-card&quot;&gt;
+                &lt;div class=&quot;login-header&quot;&gt;
+                    &lt;i class=&quot;fas fa-hospital fa-3x mb-3&quot;&gt;&lt;/i&gt;
+                    &lt;h2&gt;Hospital Management System&lt;/h2&gt;
+                    &lt;p&gt;Ingrese sus credenciales para continuar&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;login-body&quot;&gt;
+                    
+                    
+                    &lt;form method=&quot;post&quot;&gt;
+                        &lt;div class=&quot;form-group&quot;&gt;
+                            &lt;label&gt;&lt;i class=&quot;fas fa-envelope&quot;&gt;&lt;/i&gt; Email&lt;/label&gt;
+                            &lt;input type=&quot;email&quot; class=&quot;form-control&quot; name=&quot;email&quot; placeholder=&quot;Ingrese su email&quot; required autofocus&gt;
+                        &lt;/div&gt;
+
+                        &lt;div class=&quot;form-group&quot;&gt;
+                            &lt;label&gt;&lt;i class=&quot;fas fa-lock&quot;&gt;&lt;/i&gt; Contraseña&lt;/label&gt;
+                            &lt;input type=&quot;password&quot; class=&quot;form-control&quot; name=&quot;password&quot; placeholder=&quot;Ingrese su contraseña&quot; required&gt;
+                        &lt;/div&gt;
+
+                        &lt;button type=&quot;submit&quot; name=&quot;submit&quot; class=&quot;btn btn-login&quot;&gt;
+                            &lt;i class=&quot;fas fa-sign-in-alt&quot;&gt;&lt;/i&gt; Iniciar Sesión
+                        &lt;/button&gt;
+                    &lt;/form&gt;
+
+                    &lt;div class=&quot;login-footer&quot;&gt;
+                        &lt;p class=&quot;text-muted mb-2&quot;&gt;
+                            &lt;small&gt;El sistema detectá automáticamente su tipo de usuario&lt;/small&gt;
+                        &lt;/p&gt;
+                        &lt;div&gt;
+                            &lt;span class=&quot;user-type-badge badge-patient&quot;&gt;&lt;i class=&quot;fas fa-user&quot;&gt;&lt;/i&gt; Paciente&lt;/span&gt;
+                            &lt;span class=&quot;user-type-badge badge-doctor&quot;&gt;&lt;i class=&quot;fas fa-user-md&quot;&gt;&lt;/i&gt; Doctor&lt;/span&gt;
+                            &lt;span class=&quot;user-type-badge badge-admin&quot;&gt;&lt;i class=&quot;fas fa-user-shield&quot;&gt;&lt;/i&gt; Admin&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;p class=&quot;mt-3&quot;&gt;
+                            &lt;a href=&quot;forgot-password.php&quot;&gt;&lt;i class=&quot;fas fa-question-circle&quot;&gt;&lt;/i&gt; ¿Olvidó su contraseña?&lt;/a&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;¿No tiene cuenta? &lt;a href=&quot;registration.php&quot;&gt;Regístrese aquí&lt;/a&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;text-center mt-3&quot;&gt;
+                &lt;small class=&quot;text-white&quot;&gt;&amp;copy; 2025 HMS. Todos los derechos reservados.&lt;/small&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.5.1.slim.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>PHPSESSID</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>Set-Cookie: PHPSESSID</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Asegúrese que el atributo SameSite está establecido como &#39;lax&#39; o idealmente &#39;strict&#39; para todas las cookies.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-8">El servidor divulga información mediante un campo(s) de encabezado de respuesta HTTP &#39;&#39;&#39;&#39;X-Powered-By&#39;&#39;&#39;&#39;</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/contact.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/A01_2021-Broken_Access_Control/">OWASP_2021_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A3_2017-Sensitive_Data_Exposure.html">OWASP_2017_A03</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework">WSTG-v42-INFO-08</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/497.html">CWE-497</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>El servidor de la web/aplicación está divulgando información mediante uno o más encabezados de respuesta HTTP &#39;&#39;&#39;&#39;X-Powered-By&#39;&#39;&#39;&#39;. El acceso a tal información podría facilitarle a los atacantes la identificación de otros marcos/componentes de los que su aplicación web depende y las vulnerabilidades a las que pueden estar sujetos tales componentes.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (286 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/contact.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (200 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Content-Length: 3195
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (3195 bytes)</summary>
+				
+				<pre><code>&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(hms/include/config.php): Failed to open stream: No such file or directory in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(): Failed opening &#39;hms/include/config.php&#39; for inclusion (include_path=&#39;C:\xampp\php\PEAR&#39;) in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\contact.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+	&lt;head&gt;
+		&lt;title&gt;Clinica denntal | Contactos es&lt;/title&gt;
+		&lt;link href=&quot;css/style.css&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;  media=&quot;all&quot; /&gt;
+		&lt;link href=&#39;http://fonts.googleapis.com/css?family=Ropa+Sans&#39; rel=&#39;stylesheet&#39; type=&#39;text/css&#39;&gt;
+	&lt;/head&gt;
+	&lt;body&gt;
+		&lt;!--start-wrap--&gt;
+		
+			&lt;!--start-header--&gt;
+			&lt;div class=&quot;header&quot;&gt;
+				&lt;div class=&quot;wrap&quot;&gt;
+				&lt;!--start-logo--&gt;
+				&lt;div class=&quot;logo&quot;&gt;
+		&lt;a href=&quot;index.html&quot; style=&quot;font-size: 30px;&quot;&gt;Clinica Dental&lt;/a&gt; 
+				&lt;/div&gt;
+				&lt;!--end-logo--&gt;
+				&lt;!--start-top-nav--&gt;
+				&lt;div class=&quot;top-nav&quot;&gt;
+					&lt;ul&gt;
+						&lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+					
+						&lt;li class=&quot;active&quot;&gt;&lt;a href=&quot;contact.php&quot;&gt;contactos&lt;/a&gt;&lt;/li&gt;
+					&lt;/ul&gt;					
+				&lt;/div&gt;
+				&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+				&lt;!--end-top-nav--&gt;
+			&lt;/div&gt;
+			&lt;!--end-header--&gt;
+		&lt;/div&gt;
+		    &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;div class=&quot;wrap&quot;&gt;
+		   	&lt;div class=&quot;contact&quot;&gt;
+		   	&lt;div class=&quot;section group&quot;&gt;				
+				&lt;div class=&quot;col span_1_of_3&quot;&gt;
+					
+      			&lt;div class=&quot;company_address&quot;&gt;
+				     	&lt;h2&gt;Clinica Direccion :&lt;/h2&gt;
+						    	&lt;p&gt;obrajes calle 2,&lt;/p&gt;
+						   		&lt;p&gt;universidad catolica&lt;/p&gt;
+						   		&lt;p&gt;UCB&lt;/p&gt;
+				   		&lt;p&gt;Phone:(591) 21648&lt;/p&gt;
+				   		&lt;p&gt;Fax: (000) 000 00 00 0&lt;/p&gt;
+				 	 	&lt;p&gt;Email: &lt;span&gt;muelitas@gmail.com&lt;/span&gt;&lt;/p&gt;
+				   	
+				   &lt;/div&gt;
+				&lt;/div&gt;				
+				&lt;div class=&quot;col span_2_of_3&quot;&gt;
+				  &lt;div class=&quot;contact-form&quot;&gt;
+				  	&lt;h2&gt;Contact Us&lt;/h2&gt;
+					    &lt;form name=&quot;contactus&quot; method=&quot;post&quot;&gt;
+					    	&lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;NAME&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;text&quot; name=&quot;fullname&quot; required=&quot;true&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;E-MAIL&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;email&quot; name=&quot;emailid&quot; required=&quot;ture&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						     	&lt;span&gt;&lt;label&gt;MOBILE&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;input type=&quot;text&quot; name=&quot;mobileno&quot; required=&quot;true&quot; value=&quot;&quot;&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						    &lt;div&gt;
+						    	&lt;span&gt;&lt;label&gt;Description&lt;/label&gt;&lt;/span&gt;
+						    	&lt;span&gt;&lt;textarea name=&quot;description&quot; required=&quot;true&quot;&gt; &lt;/textarea&gt;&lt;/span&gt;
+						    &lt;/div&gt;
+						   &lt;div&gt;
+						   		&lt;span&gt;&lt;input type=&quot;submit&quot; name=&quot;submit&quot; value=&quot;Submit&quot;&gt;&lt;/span&gt;
+						  &lt;/div&gt;
+					    &lt;/form&gt;
+				    &lt;/div&gt;
+  				&lt;/div&gt;				
+			  &lt;/div&gt;
+			  	 &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+	&lt;/div&gt;
+	&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+			&lt;/div&gt;
+	      &lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;div class=&quot;footer&quot;&gt;
+		   	 &lt;div class=&quot;wrap&quot;&gt;
+		   	&lt;div class=&quot;footer-left&quot;&gt;
+		   			&lt;ul&gt;
+						&lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+						
+						&lt;li&gt;&lt;a href=&quot;contact.php&quot;&gt;contact&lt;/a&gt;&lt;/li&gt;
+					&lt;/ul&gt;
+		   	&lt;/div&gt;
+		  
+		   	&lt;div class=&quot;clear&quot;&gt; &lt;/div&gt;
+		   &lt;/div&gt;
+		   &lt;/div&gt;
+		&lt;!--end-wrap--&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>X-Powered-By: PHP/8.2.12</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Asegúrese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. está configurado para suprimir las cabeceras &quot;X-Powered-By&quot;.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-10">Falta encabezado X-Content-Type-Options</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/css/responsiveslides.css</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/693.html">CWE-693</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>La cabecera Anti-MIME-Sniffing X-Content-Type-Options no se ha establecido en &#39;nosniff&#39;. Esto permite que las versiones anteriores de Internet Explorer y Chrome realicen MIME-sniffing en el cuerpo de la respuesta, lo que puede provocar que el cuerpo dé la respuesta se interprete y se muestre como un tipo de contenido distinto del tipo de contenido declarado. Las versiones actuales (principios de 2014) y heredadas de Firefox utilizarán el tipo de contenido declarado (si se establece uno), en lugar de realizar MIME-sniffing.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>Este problema aún se aplica a las páginas de tipo error (401, 403, 500, etc.), ya que esas páginas a menudo se ven afectadas por problemas de inyección, en cuyo caso aún existe la preocupación de que los navegadores husmeen las páginas lejos de su tipo de contenido real.</p>
+
+<p>En el umbral «Alto» esta regla de análisis no alertará sobre respuestas de error del cliente o servidor.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (299 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/css/responsiveslides.css HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (252 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+Last-Modified: Sun, 30 Nov 2025 03:20:06 GMT
+ETag: &quot;1f7-644c756d2f0b5&quot;
+Accept-Ranges: bytes
+Content-Length: 503
+Content-Type: text/css
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (503 bytes)</summary>
+				
+				<pre><code>/*! http://responsiveslides.com v1.53 by @viljamis */
+
+.rslides {
+  position: relative;
+  list-style: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  }
+
+.rslides li {
+  -webkit-backface-visibility: hidden;
+  position: absolute;
+  display: none;
+  width: 100%;
+  left: 0;
+  top: 0;
+  }
+
+.rslides li:first-child {
+  position: relative;
+  display: block;
+  float: left;
+  }
+
+.rslides img {
+ 	display: block;
+	height: auto;
+	float: left;
+	border: 0;
+	width: 100%;
+  }
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>x-content-type-options</code></pre></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Asegúrese de que la aplicación/servidor web establece el encabezado Content-Type adecuadamente, y que establece el encabezado X-Content-Type-Options a &#39;nosniff&#39; para todas las páginas web.</p>
+
+<p>Si es posible, asegúrese de que el usuario final utiliza un navegador web moderno y compatible con los estándares que no realiza MIME-sniffing en absoluto, o que puede ser dirigido por la aplicación web/servidor web para que no realice MIME-sniffing.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-11">Inclusión de archivos fuente JavaScript entre dominios</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/">OWASP_2021_A08</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/829.html">CWE-829</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>La página incluye uno o más archivos de script de un dominio de terceros.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (233 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/ HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (255 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+Last-Modified: Sat, 13 Dec 2025 19:40:33 GMT
+ETag: &quot;25c3-645da8d242c29&quot;
+Accept-Ranges: bytes
+Content-Length: 9667
+Content-Type: text/html
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (9667 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE HTML&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Clínica Dental Muelitas&lt;/title&gt;
+    &lt;link href=&quot;https://fonts.googleapis.com/css?family=Ropa+Sans&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/responsiveslides.css&quot;&gt;
+    &lt;style&gt;
+        body {
+            font-family: &#39;Ropa Sans&#39;, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #007bff;
+        }
+        .login-container .form-group {
+            margin-bottom: 20px;
+        }
+        .login-container .btn-primary {
+            width: 100%;
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .login-container .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #004a99;
+        }
+        .login-container .text-danger {
+            margin-top: 10px;
+        }
+        .login-container .text-center {
+            margin-top: 20px;
+        }
+        .login-container .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .login-container .logo img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .header {
+            background-color: #eef4ef;
+            padding: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .wrap {
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            width: 80px;
+            height: auto;
+        }
+
+        .logo a {
+            font-size: 36px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #0a0a0a;
+            margin-left: 20px;
+        }
+
+        .top-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .top-nav ul li {
+            margin-left: 20px;
+        }
+
+        .top-nav ul li a {
+            text-decoration: none;
+            color: #0a0a0a;
+            font-size: 18px;
+        }
+
+        .top-nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .image-slider {
+            position: relative;
+            max-height: 600px;
+            overflow: hidden;
+        }
+
+        .rslides li img {
+            width: 100%;
+            max-height: 600px;
+            object-fit: cover;
+        }
+
+        .description-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 1;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .description-overlay h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .description-overlay p {
+            font-size: 24px;
+        }
+
+        .content-grids {
+            padding: 40px 0;
+        }
+
+        .listview_1_of_3 {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .listimg {
+            flex: 1;
+        }
+
+        .listimg img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .text {
+            flex: 2;
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .text h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .text p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .button span a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .button span a:hover {
+            background-color: #45a049;
+        }
+
+        .footer {
+            background-color: #2e38f7;
+            padding: 20px 0;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 -4px 8px rgba(0,0,0,0.1);
+        }
+
+        .footer-left {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-left ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-left ul li {
+            margin-right: 20px;
+        }
+
+        .footer-left ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .footer-left ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-left .button span a {
+            background-color: #fff;
+            color: #4CAF50;
+            padding: 10px 20px;
+        }
+
+        .footer-left .button span a:hover {
+            background-color: #f1f1f1;
+        }
+    &lt;/style&gt;
+    &lt;script src=&quot;http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;js/responsiveslides.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script&gt;
+        $(function () {
+            // Slideshow 1
+            $(&quot;#slider1&quot;).responsiveSlides({
+                maxwidth: 1600,
+                speed: 600
+            });
+        });
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;header&quot;&gt;
+        &lt;div class=&quot;wrap&quot;&gt;
+            &lt;div class=&quot;logo&quot;&gt;
+                &lt;div style=&quot;display: flex; align-items: center;&quot;&gt;
+                    &lt;img src=&quot;images/MUELITAS.jpg&quot; alt=&quot;Clínica Dental Muelitas&quot;&gt;
+                    &lt;a href=&quot;index.html&quot;&gt;Clínica Dental Muelitas&lt;/a&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;top-nav&quot;&gt;
+                    &lt;ul&gt;
+                        &lt;li class=&quot;active&quot;&gt;&lt;a href=&quot;index.html&quot;&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href=&quot;contact.php&quot;&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href=&quot;hms/login.php&quot;&gt;iniciar sesion&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;image-slider&quot;&gt;
+        &lt;ul class=&quot;rslides&quot; id=&quot;slider1&quot;&gt;
+            &lt;li&gt;&lt;img src=&quot;images/dental1.jpg&quot; alt=&quot;&quot;&gt;
+                &lt;div class=&quot;description-overlay&quot;&gt;
+                    &lt;h2&gt;¡Bienvenidos a Clínica Dental Muelitas!&lt;/h2&gt;
+                    &lt;p&gt;Somos una clínica dental dedicada a proporcionar servicios de odontología de alta calidad para toda la familia. Nuestro equipo de profesionales altamente cualificados se esfuerza por ofrecer atención personalizada y efectiva para mantener la salud bucal de nuestros pacientes.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/li&gt;
+            &lt;li&gt;&lt;img src=&quot;images/dental2.jpg&quot; alt=&quot;&quot;&gt;
+                &lt;div class=&quot;description-overlay&quot;&gt;
+                    &lt;h2&gt;¡Bienvenidos a Clínica Dental Muelitas!&lt;/h2&gt;
+                    &lt;p&gt;Somos una clínica dental dedicada a proporcionar servicios de odontología de alta calidad para toda la familia. Nuestro equipo de profesionales altamente cualificados se esfuerza por ofrecer atención personalizada y efectiva para mantener la salud bucal de nuestros pacientes.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/li&gt;
+            &lt;li&gt;&lt;img src=&quot;images/dental3.jpg&quot; alt=&quot;&quot;&gt;
+                &lt;div class=&quot;description-overlay&quot;&gt;
+                    &lt;h2&gt;¡Bienvenidos a Clínica Dental Muelitas!&lt;/h2&gt;
+                    &lt;p&gt;Somos una clínica dental dedicada a proporcionar servicios de odontología de alta calidad para toda la familia. Nuestro equipo de profesionales altamente cualificados se esfuerza por ofrecer atención personalizada y efectiva para mantener la salud bucal de nuestros pacientes.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;clear&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;content-grids&quot;&gt;
+        &lt;div class=&quot;wrap&quot;&gt;
+            &lt;div class=&quot;section group&quot;&gt;                             
+                &lt;div class=&quot;listview_1_of_3 images_1_of_3&quot;&gt;
+                    &lt;div class=&quot;listimg listimg_1_of_2&quot;&gt;
+                          &lt;img src=&quot;images/grid-img3.png&quot; alt=&quot;Pacientes&quot;&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;text list_1_of_2&quot;&gt;
+                          &lt;h3&gt;Pacientes&lt;/h3&gt;
+                          &lt;p&gt;Regístrate y reserva tu cita&lt;/p&gt;
+                          &lt;div class=&quot;button&quot;&gt;&lt;span&gt;&lt;a href=&quot;hms/login.php&quot;&gt;Haz clic aquí&lt;/a&gt;&lt;/span&gt;&lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;   
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class=&quot;clear&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;footer&quot;&gt;
+        &lt;div class=&quot;wrap&quot;&gt;
+            &lt;div class=&quot;footer-left&quot;&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;contact.php&quot;&gt;Contacto&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;hms/login.php&quot;&gt;Pacientes&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>&lt;script src=&quot;http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js&quot;&gt;&lt;/script&gt;</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Asegúrese de que los archivos fuente JavaScript se cargan solo desde fuentes de confianza, y que las fuentes no pueden ser controladas por los usuarios finales de la aplicación.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				
+				  
+				 
+				
+				
+				<li id="alerts--risk-0-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informativo</span>, <span>Confidence</span>=<span
+							class="confidence-level">Alta</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://localhost</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-13">Petición de Autenticación Identificada</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST http://localhost/ClinicaDental/hms/login.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>La petición en cuestión se ha identificado como una petición de autenticación. El campo &quot;Otra información&quot; contiene un conjunto de líneas key=vvalue que identifican cualquier campo relevante. Si la solicitud está en un contexto que tiene un método de autenticación configurado como &quot;Detección automática&quot;, esta regla cambiará la autenticación para que coincida con la petición identificada.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>userParam=email</p>
+
+<p>userValue=zaproxy@example.com</p>
+
+<p>passwordParam=password</p>
+
+<p>referer=http://localhost/ClinicaDental/hms/login.php</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (417 bytes)</summary>
+				
+				<pre><code>POST http://localhost/ClinicaDental/hms/login.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+content-type: application/x-www-form-urlencoded
+referer: http://localhost/ClinicaDental/hms/login.php
+content-length: 40
+Cookie: PHPSESSID=rp3l5omtmhk712d50p9k46crqu
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (40 bytes)</summary>
+				
+				<pre><code>email=zaproxy%40example.com&amp;password=ZAP</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (310 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Length: 6357
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (6357 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Login - Hospital Management System&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css&quot;&gt;
+    &lt;style&gt;
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: &#39;Segoe UI&#39;, Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-container {
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .login-card {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .login-header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .login-header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        .login-body {
+            padding: 40px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-control {
+            height: 50px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            padding: 10px 15px;
+            font-size: 15px;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-login {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .alert {
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .login-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        .user-type-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px;
+        }
+        .badge-patient { background-color: #e3f2fd; color: #1976d2; }
+        .badge-doctor { background-color: #f3e5f5; color: #7b1fa2; }
+        .badge-admin { background-color: #fce4ec; color: #c2185b; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;login-container&quot;&gt;
+            &lt;div class=&quot;login-card&quot;&gt;
+                &lt;div class=&quot;login-header&quot;&gt;
+                    &lt;i class=&quot;fas fa-hospital fa-3x mb-3&quot;&gt;&lt;/i&gt;
+                    &lt;h2&gt;Hospital Management System&lt;/h2&gt;
+                    &lt;p&gt;Ingrese sus credenciales para continuar&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;login-body&quot;&gt;
+                    
+                    
+                    &lt;form method=&quot;post&quot;&gt;
+                        &lt;div class=&quot;form-group&quot;&gt;
+                            &lt;label&gt;&lt;i class=&quot;fas fa-envelope&quot;&gt;&lt;/i&gt; Email&lt;/label&gt;
+                            &lt;input type=&quot;email&quot; class=&quot;form-control&quot; name=&quot;email&quot; placeholder=&quot;Ingrese su email&quot; required autofocus&gt;
+                        &lt;/div&gt;
+
+                        &lt;div class=&quot;form-group&quot;&gt;
+                            &lt;label&gt;&lt;i class=&quot;fas fa-lock&quot;&gt;&lt;/i&gt; Contraseña&lt;/label&gt;
+                            &lt;input type=&quot;password&quot; class=&quot;form-control&quot; name=&quot;password&quot; placeholder=&quot;Ingrese su contraseña&quot; required&gt;
+                        &lt;/div&gt;
+
+                        &lt;button type=&quot;submit&quot; name=&quot;submit&quot; class=&quot;btn btn-login&quot;&gt;
+                            &lt;i class=&quot;fas fa-sign-in-alt&quot;&gt;&lt;/i&gt; Iniciar Sesión
+                        &lt;/button&gt;
+                    &lt;/form&gt;
+
+                    &lt;div class=&quot;login-footer&quot;&gt;
+                        &lt;p class=&quot;text-muted mb-2&quot;&gt;
+                            &lt;small&gt;El sistema detectá automáticamente su tipo de usuario&lt;/small&gt;
+                        &lt;/p&gt;
+                        &lt;div&gt;
+                            &lt;span class=&quot;user-type-badge badge-patient&quot;&gt;&lt;i class=&quot;fas fa-user&quot;&gt;&lt;/i&gt; Paciente&lt;/span&gt;
+                            &lt;span class=&quot;user-type-badge badge-doctor&quot;&gt;&lt;i class=&quot;fas fa-user-md&quot;&gt;&lt;/i&gt; Doctor&lt;/span&gt;
+                            &lt;span class=&quot;user-type-badge badge-admin&quot;&gt;&lt;i class=&quot;fas fa-user-shield&quot;&gt;&lt;/i&gt; Admin&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;p class=&quot;mt-3&quot;&gt;
+                            &lt;a href=&quot;forgot-password.php&quot;&gt;&lt;i class=&quot;fas fa-question-circle&quot;&gt;&lt;/i&gt; ¿Olvidó su contraseña?&lt;/a&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;¿No tiene cuenta? &lt;a href=&quot;registration.php&quot;&gt;Regístrese aquí&lt;/a&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;text-center mt-3&quot;&gt;
+                &lt;small class=&quot;text-white&quot;&gt;&amp;copy; 2025 HMS. Todos los derechos reservados.&lt;/small&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.5.1.slim.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>email</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>password</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Se trata de una alerta informativa y no de una vulnerabilidad, por lo que no hay nada que corregir.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-2">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informativo</span>, <span>Confidence</span>=<span
+							class="confidence-level">Media</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://localhost</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-14">Respuesta de Gestión de Sesión Identificada</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://localhost/ClinicaDental/hms/login.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>Se ha identificado que la respuesta dada contiene un token de gestión de sesión. El campo &#39;Other Info&#39; contiene un conjunto de tokens de cabecera que pueden utilizarse en el método Header Based Session Management (gestión de sesión basado en cabecera). Si la petición se encuentra en un contexto que tiene un método Session Management establecido en &quot;Auto-Detect&quot;, esta regla cambiará la gestión de sesión para utilizar los tokens identificados.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>cookie:PHPSESSID</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (288 bytes)</summary>
+				
+				<pre><code>GET http://localhost/ClinicaDental/hms/login.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://localhost/ClinicaDental/
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (368 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Set-Cookie: PHPSESSID=rp3l5omtmhk712d50p9k46crqu; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Length: 6357
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (6357 bytes)</summary>
+				
+				<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Login - Hospital Management System&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css&quot;&gt;
+    &lt;style&gt;
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: &#39;Segoe UI&#39;, Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-container {
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .login-card {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .login-header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .login-header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        .login-body {
+            padding: 40px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-control {
+            height: 50px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            padding: 10px 15px;
+            font-size: 15px;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-login {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .alert {
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .login-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        .user-type-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px;
+        }
+        .badge-patient { background-color: #e3f2fd; color: #1976d2; }
+        .badge-doctor { background-color: #f3e5f5; color: #7b1fa2; }
+        .badge-admin { background-color: #fce4ec; color: #c2185b; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;login-container&quot;&gt;
+            &lt;div class=&quot;login-card&quot;&gt;
+                &lt;div class=&quot;login-header&quot;&gt;
+                    &lt;i class=&quot;fas fa-hospital fa-3x mb-3&quot;&gt;&lt;/i&gt;
+                    &lt;h2&gt;Hospital Management System&lt;/h2&gt;
+                    &lt;p&gt;Ingrese sus credenciales para continuar&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;login-body&quot;&gt;
+                    
+                    
+                    &lt;form method=&quot;post&quot;&gt;
+                        &lt;div class=&quot;form-group&quot;&gt;
+                            &lt;label&gt;&lt;i class=&quot;fas fa-envelope&quot;&gt;&lt;/i&gt; Email&lt;/label&gt;
+                            &lt;input type=&quot;email&quot; class=&quot;form-control&quot; name=&quot;email&quot; placeholder=&quot;Ingrese su email&quot; required autofocus&gt;
+                        &lt;/div&gt;
+
+                        &lt;div class=&quot;form-group&quot;&gt;
+                            &lt;label&gt;&lt;i class=&quot;fas fa-lock&quot;&gt;&lt;/i&gt; Contraseña&lt;/label&gt;
+                            &lt;input type=&quot;password&quot; class=&quot;form-control&quot; name=&quot;password&quot; placeholder=&quot;Ingrese su contraseña&quot; required&gt;
+                        &lt;/div&gt;
+
+                        &lt;button type=&quot;submit&quot; name=&quot;submit&quot; class=&quot;btn btn-login&quot;&gt;
+                            &lt;i class=&quot;fas fa-sign-in-alt&quot;&gt;&lt;/i&gt; Iniciar Sesión
+                        &lt;/button&gt;
+                    &lt;/form&gt;
+
+                    &lt;div class=&quot;login-footer&quot;&gt;
+                        &lt;p class=&quot;text-muted mb-2&quot;&gt;
+                            &lt;small&gt;El sistema detectá automáticamente su tipo de usuario&lt;/small&gt;
+                        &lt;/p&gt;
+                        &lt;div&gt;
+                            &lt;span class=&quot;user-type-badge badge-patient&quot;&gt;&lt;i class=&quot;fas fa-user&quot;&gt;&lt;/i&gt; Paciente&lt;/span&gt;
+                            &lt;span class=&quot;user-type-badge badge-doctor&quot;&gt;&lt;i class=&quot;fas fa-user-md&quot;&gt;&lt;/i&gt; Doctor&lt;/span&gt;
+                            &lt;span class=&quot;user-type-badge badge-admin&quot;&gt;&lt;i class=&quot;fas fa-user-shield&quot;&gt;&lt;/i&gt; Admin&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;p class=&quot;mt-3&quot;&gt;
+                            &lt;a href=&quot;forgot-password.php&quot;&gt;&lt;i class=&quot;fas fa-question-circle&quot;&gt;&lt;/i&gt; ¿Olvidó su contraseña?&lt;/a&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;¿No tiene cuenta? &lt;a href=&quot;registration.php&quot;&gt;Regístrese aquí&lt;/a&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;text-center mt-3&quot;&gt;
+                &lt;small class=&quot;text-white&quot;&gt;&amp;copy; 2025 HMS. Todos los derechos reservados.&lt;/small&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.5.1.slim.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>PHPSESSID</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>rp3l5omtmhk712d50p9k46crqu</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Se trata de una alerta informativa y no de una vulnerabilidad, por lo que no hay nada que corregir.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-1">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informativo</span>, <span>Confidence</span>=<span
+							class="confidence-level">Baja</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://localhost</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-12">Atributo de elemento HTML controlable por el usuario (XSS potencial)</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">POST http://localhost/ClinicaDental/hms/registration.php</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A1_2017-Injection.html">OWASP_2017_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/20.html">CWE-20</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/A03_2021-Injection/">OWASP_2021_A03</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>Esta comprobación examina la entrada proporcionada por el usuario en parámetros de cadenas de consulta y datos POST para identificar dónde podrían estar controlados ciertos valores de atributos HTML. Esto proporciona detección de puntos calientes para XSS (cross-site scripting) que requerirán una revisión adicional por parte de un analista de seguridad para determinar la explotabilidad.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>Se han encontrado valores de atributos HTML controlados por el usuario. Intente inyectar caracteres especiales para ver si es posible XSS. La página en la siguiente URL parece incluir una entrada de usuario en una etiqueta [input] atributo [value] La entrada de usuario encontrada era:gender=female El valor controlado por el usuario era:female.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (432 bytes)</summary>
+				
+				<pre><code>POST http://localhost/ClinicaDental/hms/registration.php HTTP/1.1
+host: localhost
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+content-type: application/x-www-form-urlencoded
+referer: http://localhost/ClinicaDental/hms/registration.php
+content-length: 136
+Cookie: PHPSESSID=rp3l5omtmhk712d50p9k46crqu
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (136 bytes)</summary>
+				
+				<pre><code>full_name=ZAP&amp;address=688+Zaproxy+Ridge&amp;city=East+Romaineburgh&amp;gender=female&amp;email=zaproxy%40example.com&amp;password=ZAP&amp;password_again=ZAP</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (200 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Date: Sat, 13 Dec 2025 19:41:12 GMT
+Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12
+X-Powered-By: PHP/8.2.12
+Content-Length: 5973
+Content-Type: text/html; charset=UTF-8
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (5973 bytes)</summary>
+				
+				<pre><code>&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(include/config.php): Failed to open stream: No such file or directory in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\hms\registration.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+&lt;br /&gt;
+&lt;b&gt;Warning&lt;/b&gt;:  include_once(): Failed opening &#39;include/config.php&#39; for inclusion (include_path=&#39;C:\xampp\php\PEAR&#39;) in &lt;b&gt;C:\xampp\htdocs\ClinicaDental\hms\registration.php&lt;/b&gt; on line &lt;b&gt;2&lt;/b&gt;&lt;br /&gt;
+
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+
+	&lt;head&gt;
+		&lt;title&gt;User Registration&lt;/title&gt;
+		
+		&lt;link href=&quot;http://fonts.googleapis.com/css?family=Lato:300,400,400italic,600,700|Raleway:300,400,500,600,700|Crete+Round:400italic&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot; /&gt;
+		&lt;link rel=&quot;stylesheet&quot; href=&quot;vendor/bootstrap/css/bootstrap.min.css&quot;&gt;
+		&lt;link rel=&quot;stylesheet&quot; href=&quot;vendor/fontawesome/css/font-awesome.min.css&quot;&gt;
+		&lt;link rel=&quot;stylesheet&quot; href=&quot;vendor/themify-icons/themify-icons.min.css&quot;&gt;
+		&lt;link href=&quot;vendor/animate.css/animate.min.css&quot; rel=&quot;stylesheet&quot; media=&quot;screen&quot;&gt;
+		&lt;link href=&quot;vendor/perfect-scrollbar/perfect-scrollbar.min.css&quot; rel=&quot;stylesheet&quot; media=&quot;screen&quot;&gt;
+		&lt;link href=&quot;vendor/switchery/switchery.min.css&quot; rel=&quot;stylesheet&quot; media=&quot;screen&quot;&gt;
+		&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/css/styles.css&quot;&gt;
+		&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/css/plugins.css&quot;&gt;
+		&lt;link rel=&quot;stylesheet&quot; href=&quot;assets/css/themes/theme-1.css&quot; id=&quot;skin_color&quot; /&gt;
+		
+		&lt;script type=&quot;text/javascript&quot;&gt;
+function valid()
+{
+ if(document.registration.password.value!= document.registration.password_again.value)
+{
+alert(&quot;Password and Confirm Password Field do not match  !!&quot;);
+document.registration.password_again.focus();
+return false;
+}
+return true;
+}
+&lt;/script&gt;
+		
+
+	&lt;/head&gt;
+
+	&lt;body class=&quot;login&quot;&gt;
+		&lt;!-- start: REGISTRATION --&gt;
+		&lt;div class=&quot;row&quot;&gt;
+			&lt;div class=&quot;main-login col-xs-10 col-xs-offset-1 col-sm-8 col-sm-offset-2 col-md-4 col-md-offset-4&quot;&gt;
+				&lt;div class=&quot;logo margin-top-30&quot;&gt;
+				&lt;a href=&quot;../index.html&quot;&gt;&lt;h2&gt;HMS | Patient Registration&lt;/h2&gt;&lt;/a&gt;
+				&lt;/div&gt;
+				&lt;!-- start: REGISTER BOX --&gt;
+				&lt;div class=&quot;box-register&quot;&gt;
+					&lt;form name=&quot;registration&quot; id=&quot;registration&quot;  method=&quot;post&quot; onSubmit=&quot;return valid();&quot;&gt;
+						&lt;fieldset&gt;
+							&lt;legend&gt;
+								Sign Up
+							&lt;/legend&gt;
+							&lt;p&gt;
+								Enter your personal details below:
+							&lt;/p&gt;
+							&lt;div class=&quot;form-group&quot;&gt;
+								&lt;input type=&quot;text&quot; class=&quot;form-control&quot; name=&quot;full_name&quot; placeholder=&quot;Full Name&quot; required&gt;
+							&lt;/div&gt;
+							&lt;div class=&quot;form-group&quot;&gt;
+								&lt;input type=&quot;text&quot; class=&quot;form-control&quot; name=&quot;address&quot; placeholder=&quot;Address&quot; required&gt;
+							&lt;/div&gt;
+							&lt;div class=&quot;form-group&quot;&gt;
+								&lt;input type=&quot;text&quot; class=&quot;form-control&quot; name=&quot;city&quot; placeholder=&quot;City&quot; required&gt;
+							&lt;/div&gt;
+							&lt;div class=&quot;form-group&quot;&gt;
+								&lt;label class=&quot;block&quot;&gt;
+									Gender
+								&lt;/label&gt;
+								&lt;div class=&quot;clip-radio radio-primary&quot;&gt;
+									&lt;input type=&quot;radio&quot; id=&quot;rg-female&quot; name=&quot;gender&quot; value=&quot;female&quot; &gt;
+									&lt;label for=&quot;rg-female&quot;&gt;
+										Female
+									&lt;/label&gt;
+									&lt;input type=&quot;radio&quot; id=&quot;rg-male&quot; name=&quot;gender&quot; value=&quot;male&quot;&gt;
+									&lt;label for=&quot;rg-male&quot;&gt;
+										Male
+									&lt;/label&gt;
+								&lt;/div&gt;
+							&lt;/div&gt;
+							&lt;p&gt;
+								Enter your account details below:
+							&lt;/p&gt;
+							&lt;div class=&quot;form-group&quot;&gt;
+								&lt;span class=&quot;input-icon&quot;&gt;
+									&lt;input type=&quot;email&quot; class=&quot;form-control&quot; name=&quot;email&quot; id=&quot;email&quot; onBlur=&quot;userAvailability()&quot;  placeholder=&quot;Email&quot; required&gt;
+									&lt;i class=&quot;fa fa-envelope&quot;&gt;&lt;/i&gt; &lt;/span&gt;
+									 &lt;span id=&quot;user-availability-status1&quot; style=&quot;font-size:12px;&quot;&gt;&lt;/span&gt;
+							&lt;/div&gt;
+							&lt;div class=&quot;form-group&quot;&gt;
+								&lt;span class=&quot;input-icon&quot;&gt;
+									&lt;input type=&quot;password&quot; class=&quot;form-control&quot; id=&quot;password&quot; name=&quot;password&quot; placeholder=&quot;Password&quot; required&gt;
+									&lt;i class=&quot;fa fa-lock&quot;&gt;&lt;/i&gt; &lt;/span&gt;
+							&lt;/div&gt;
+							&lt;div class=&quot;form-group&quot;&gt;
+								&lt;span class=&quot;input-icon&quot;&gt;
+									&lt;input type=&quot;password&quot; class=&quot;form-control&quot;  id=&quot;password_again&quot; name=&quot;password_again&quot; placeholder=&quot;Password Again&quot; required&gt;
+									&lt;i class=&quot;fa fa-lock&quot;&gt;&lt;/i&gt; &lt;/span&gt;
+							&lt;/div&gt;
+							&lt;div class=&quot;form-group&quot;&gt;
+								&lt;div class=&quot;checkbox clip-check check-primary&quot;&gt;
+									&lt;input type=&quot;checkbox&quot; id=&quot;agree&quot; value=&quot;agree&quot; checked=&quot;true&quot; readonly=&quot; true&quot;&gt;
+									&lt;label for=&quot;agree&quot;&gt;
+										I agree
+									&lt;/label&gt;
+								&lt;/div&gt;
+							&lt;/div&gt;
+							&lt;div class=&quot;form-actions&quot;&gt;
+								&lt;p&gt;
+									Already have an account?
+									&lt;a href=&quot;login.php&quot;&gt;
+										Log-in
+									&lt;/a&gt;
+								&lt;/p&gt;
+								&lt;button type=&quot;submit&quot; class=&quot;btn btn-primary pull-right&quot; id=&quot;submit&quot; name=&quot;submit&quot;&gt;
+									Submit &lt;i class=&quot;fa fa-arrow-circle-right&quot;&gt;&lt;/i&gt;
+								&lt;/button&gt;
+							&lt;/div&gt;
+						&lt;/fieldset&gt;
+					&lt;/form&gt;
+
+					&lt;div class=&quot;copyright&quot;&gt;
+						&amp;copy; &lt;span class=&quot;current-year&quot;&gt;&lt;/span&gt;&lt;span class=&quot;text-bold text-uppercase&quot;&gt; HMS&lt;/span&gt;. &lt;span&gt;All rights reserved&lt;/span&gt;
+					&lt;/div&gt;
+
+				&lt;/div&gt;
+
+			&lt;/div&gt;
+		&lt;/div&gt;
+		&lt;script src=&quot;vendor/jquery/jquery.min.js&quot;&gt;&lt;/script&gt;
+		&lt;script src=&quot;vendor/bootstrap/js/bootstrap.min.js&quot;&gt;&lt;/script&gt;
+		&lt;script src=&quot;vendor/modernizr/modernizr.js&quot;&gt;&lt;/script&gt;
+		&lt;script src=&quot;vendor/jquery-cookie/jquery.cookie.js&quot;&gt;&lt;/script&gt;
+		&lt;script src=&quot;vendor/perfect-scrollbar/perfect-scrollbar.min.js&quot;&gt;&lt;/script&gt;
+		&lt;script src=&quot;vendor/switchery/switchery.min.js&quot;&gt;&lt;/script&gt;
+		&lt;script src=&quot;vendor/jquery-validation/jquery.validate.min.js&quot;&gt;&lt;/script&gt;
+		&lt;script src=&quot;assets/js/main.js&quot;&gt;&lt;/script&gt;
+		&lt;script src=&quot;assets/js/login.js&quot;&gt;&lt;/script&gt;
+		&lt;script&gt;
+			jQuery(document).ready(function() {
+				Main.init();
+				Login.init();
+			});
+		&lt;/script&gt;
+		
+	&lt;script&gt;
+function userAvailability() {
+$(&quot;#loaderIcon&quot;).show();
+jQuery.ajax({
+url: &quot;check_availability.php&quot;,
+data:&#39;email=&#39;+$(&quot;#email&quot;).val(),
+type: &quot;POST&quot;,
+success:function(data){
+$(&quot;#user-availability-status1&quot;).html(data);
+$(&quot;#loaderIcon&quot;).hide();
+},
+error:function (){}
+});
+}
+&lt;/script&gt;	
+		
+	&lt;/body&gt;
+	&lt;!-- end: BODY --&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>gender</code></pre></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Válida la entrada y sanea la salida antes de escribirla en cualquier atributo HTML.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				  
+			</ol>
+		</section>
+
+		<section id="appendix" class="appendix">
+			<h2>Appendix</h2>
+
+			<section id="alert-types" class="alert-types">
+				<h3>Alert types</h3>
+				<p class="alert-types-intro">This section contains additional information on the types of alerts in the report.</p>
+				<ol>
+					<li
+						id="alert-type-0">
+						<h4>Ausencia de Tokens Anti-CSRF</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10202/">Ausencia de Tokens Anti-CSRF</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/352.html">352</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>9</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</a></li>
+										<li><a
+											href="https://cwe.mitre.org/data/definitions/352.html">https://cwe.mitre.org/data/definitions/352.html</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-1">
+						<h4>Cabecera Content Security Policy (CSP) no configurada</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10038/">Cabecera Content Security Policy (CSP) no configurada</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>15</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://developer.mozilla.org/en-US/docs/Web/Security/CSP/Introducing_Content_Security_Policy">https://developer.mozilla.org/en-US/docs/Web/Security/CSP/Introducing_Content_Security_Policy</a></li>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</a></li>
+										<li><a
+											href="https://www.w3.org/TR/CSP/">https://www.w3.org/TR/CSP/</a></li>
+										<li><a
+											href="https://w3c.github.io/webappsec-csp/">https://w3c.github.io/webappsec-csp/</a></li>
+										<li><a
+											href="https://web.dev/articles/csp">https://web.dev/articles/csp</a></li>
+										<li><a
+											href="https://caniuse.com/#feat=contentsecuritypolicy">https://caniuse.com/#feat=contentsecuritypolicy</a></li>
+										<li><a
+											href="https://content-security-policy.com/">https://content-security-policy.com/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-2">
+						<h4>Directory Browsing (Exploración de directorios)</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by an active scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/0/">Directory Browsing (Exploración de directorios)</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/548.html">548</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>48</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://httpd.apache.org/docs/mod/core.html#options">https://httpd.apache.org/docs/mod/core.html#options</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-3">
+						<h4>Divulgación de error de aplicación</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/90022/">Divulgación de error de aplicación</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/550.html">550</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							
+						</table>
+					</li>
+					<li
+						id="alert-type-4">
+						<h4>Falta de cabecera Anti-Clickjacking</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10020/">Cabecera Anti-Clickjacking</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/1021.html">1021</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>15</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-5">
+						<h4>Parameter Tampering (Manipulación de Parámetros)</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by an active scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/40008/">Parameter Tampering (Manipulación de Parámetros)</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/472.html">472</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>20</td>
+							</tr>
+							
+						</table>
+					</li>
+					<li
+						id="alert-type-6">
+						<h4>Cookie Sin Flag HttpOnly</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10010/">Cookie Sin Flag HttpOnly</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/1004.html">1004</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://owasp.org/www-community/HttpOnly">https://owasp.org/www-community/HttpOnly</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-7">
+						<h4>Cookie sin el atributo SameSite</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10054/">Cookie sin el atributo SameSite</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/1275.html">1275</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://tools.ietf.org/html/draft-ietf-httpbis-cookie-same-site">https://tools.ietf.org/html/draft-ietf-httpbis-cookie-same-site</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-8">
+						<h4>El servidor divulga información mediante un campo(s) de encabezado de respuesta HTTP &#39;&#39;&#39;&#39;X-Powered-By&#39;&#39;&#39;&#39;</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10037/">El servidor divulga información mediante un campo(s) de encabezado de respuesta HTTP &#39;&#39;&#39;&#39;X-Powered-By&#39;&#39;&#39;&#39;</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework">https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework</a></li>
+										<li><a
+											href="https://www.troyhunt.com/2012/02/shhh-dont-let-your-response-headers.html">https://www.troyhunt.com/2012/02/shhh-dont-let-your-response-headers.html</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-9">
+						<h4>El servidor filtra información de versión a través del campo &quot;Server&quot; del encabezado de respuesta HTTP</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10036/">Cabecera de Respuesta del Servidor HTTP</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://httpd.apache.org/docs/current/mod/core.html#servertokens">https://httpd.apache.org/docs/current/mod/core.html#servertokens</a></li>
+										<li><a
+											href="https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)">https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</a></li>
+										<li><a
+											href="https://www.troyhunt.com/shhh-dont-let-your-response-headers/">https://www.troyhunt.com/shhh-dont-let-your-response-headers/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-10">
+						<h4>Falta encabezado X-Content-Type-Options</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10021/">Falta encabezado X-Content-Type-Options</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>15</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)">https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</a></li>
+										<li><a
+											href="https://owasp.org/www-community/Security_Headers">https://owasp.org/www-community/Security_Headers</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-11">
+						<h4>Inclusión de archivos fuente JavaScript entre dominios</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10017/">Inclusión de archivos fuente JavaScript entre dominios</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/829.html">829</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>15</td>
+							</tr>
+							
+						</table>
+					</li>
+					<li
+						id="alert-type-12">
+						<h4>Atributo de elemento HTML controlable por el usuario (XSS potencial)</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10031/">Atributo de elemento HTML controlable por el usuario (XSS potencial)</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/20.html">20</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>20</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-13">
+						<h4>Petición de Autenticación Identificada</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10111/">Petición de Autenticación Identificada</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-14">
+						<h4>Respuesta de Gestión de Sesión Identificada</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10112/">Respuesta de Gestión de Sesión Identificada</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+				</ol>
+			</section>
+		</section>
+		 
+	</main>
+</body>
+</html>
+
+
+
