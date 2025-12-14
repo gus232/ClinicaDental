@@ -13,6 +13,9 @@
 // Cargar variables de entorno
 require_once __DIR__ . '/env-loader.php';
 
+// Cargar headers de seguridad (OWASP ZAP - correcciones)
+require_once __DIR__ . '/security_headers.php';
+
 /**
  * Verificar si estamos en entorno de producción
  * @return bool

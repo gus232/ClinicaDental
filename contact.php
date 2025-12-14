@@ -1,18 +1,54 @@
 <?php
+session_start();
 include_once('hms/include/config.php');
+include_once('hms/include/csrf_protection.php');
+
 if(isset($_POST['submit']))
 {
-$name=$_POST['fullname'];
-$email=$_POST['emailid'];
-$mobileno=$_POST['mobileno'];
-$dscrption=$_POST['description'];
-$query=mysqli_query($con,"insert into tblcontactus(fullname,email,contactno,message) value('$name','$email','$mobileno','$dscrption')");
-echo "<script>alert('Your information succesfully submitted');</script>";
-echo "<script>window.location.href ='contact.php'</script>";
+    // Verificar token CSRF
+    if (!validateCSRFToken($_POST['csrf_token'] ?? '')) {
+        echo "<script>alert('Invalid security token. Please try again.');</script>";
+        echo "<script>window.location.href ='contact.php'</script>";
+        exit();
+    }
 
+    // Sanitize and validate inputs
+    $name = trim($_POST['fullname']);
+    $email = trim($_POST['emailid']);
+    $mobileno = trim($_POST['mobileno']);
+    $dscrption = trim($_POST['description']);
+
+    // Validate email
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo "<script>alert('Invalid email address');</script>";
+        echo "<script>window.location.href ='contact.php'</script>";
+        exit();
+    }
+
+    // Use prepared statement to prevent SQL injection
+    $stmt = $con->prepare("INSERT INTO tblcontactus(fullname, email, contactno, message) VALUES (?, ?, ?, ?)");
+
+    if ($stmt) {
+        $stmt->bind_param("ssss", $name, $email, $mobileno, $dscrption);
+
+        if ($stmt->execute()) {
+            echo "<script>alert('Your information succesfully submitted');</script>";
+            echo "<script>window.location.href ='contact.php'</script>";
+        } else {
+            // Log error without exposing to user
+            error_log("Database error in contact.php: " . $stmt->error);
+            echo "<script>alert('An error occurred. Please try again later.');</script>";
+            echo "<script>window.location.href ='contact.php'</script>";
+        }
+
+        $stmt->close();
+    } else {
+        // Log error without exposing to user
+        error_log("Statement preparation failed in contact.php: " . $con->error);
+        echo "<script>alert('An error occurred. Please try again later.');</script>";
+        echo "<script>window.location.href ='contact.php'</script>";
+    }
 }
-
-
 ?>
 <!DOCTYPE HTML>
 <html>
@@ -66,6 +102,7 @@ echo "<script>window.location.href ='contact.php'</script>";
 				  <div class="contact-form">
 				  	<h2>Contact Us</h2>
 					    <form name="contactus" method="post">
+					    	<?php echo getCSRFField(); ?>
 					    	<div>
 						    	<span><label>NAME</label></span>
 						    	<span><input type="text" name="fullname" required="true" value=""></span>
