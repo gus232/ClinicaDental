@@ -1,14 +1,21 @@
 <?php
 session_start();
-error_reporting(0);
+error_reporting(0); // Cambiar a E_ALL para debug
+ini_set('display_errors', 0); // Cambiar a 1 para debug
 include('include/config.php');
 include('include/checklogin.php');
-include('include/rbac-functions.php');
+// rbac-functions.php ya está incluido en config.php
 check_login();
 
 if(isset($_GET['cancel'])) {
-    mysqli_query($con,"UPDATE appointment SET userStatus='0' WHERE id = '".$_GET['id']."'");
-    $_SESSION['msg']="¡Tu cita ha sido cancelada!";
+    // Actualizar estado a cancelled_by_patient
+    $appointment_id = intval($_GET['id']);
+    $update = mysqli_query($con, "UPDATE appointment SET userStatus='0', status='cancelled_by_patient' WHERE id = '$appointment_id' AND userId = '".$_SESSION['id']."'");
+    if($update) {
+        $_SESSION['msg']="¡Tu cita ha sido cancelada exitosamente!";
+    } else {
+        $_SESSION['msg']="Error al cancelar la cita.";
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -165,7 +172,17 @@ if(isset($_GET['cancel'])) {
                                 </thead>
                                 <tbody>
                                 <?php
-                                $sql=mysqli_query($con,"SELECT doctors.doctorName AS docname, appointment.*  FROM appointment JOIN doctors ON doctors.id=appointment.doctorId WHERE appointment.userId='".$_SESSION['id']."'");
+                                // Consulta actualizada para la nueva estructura de la BD
+                                $sql = mysqli_query($con, "
+                                    SELECT 
+                                        u.full_name AS docname,
+                                        appointment.*
+                                    FROM appointment 
+                                    JOIN doctors ON doctors.id = appointment.doctorId
+                                    JOIN users u ON doctors.user_id = u.id
+                                    WHERE appointment.userId = '".$_SESSION['id']."'
+                                    ORDER BY appointment.appointmentDate DESC, appointment.appointmentTime DESC
+                                ");
                                 $cnt=1;
                                 while($row=mysqli_fetch_array($sql))
                                 {
@@ -179,26 +196,56 @@ if(isset($_GET['cancel'])) {
                                         <td><?php echo $row['postingDate'];?></td>
                                         <td>
                                             <?php
-                                            if(($row['userStatus']==1) && ($row['doctorStatus']==1)) {
-                                                echo '<span class="status-badge status-active"><i class="fa fa-check-circle"></i> Activa</span>';
-                                            }
-                                            if(($row['userStatus']==0) && ($row['doctorStatus']==1)) {
-                                                echo '<span class="status-badge status-cancelled-user"><i class="fa fa-times-circle"></i> Cancelada por Ti</span>';
-                                            }
-                                            if(($row['userStatus']==1) && ($row['doctorStatus']==0)) {
-                                                echo '<span class="status-badge status-cancelled-doctor"><i class="fa fa-ban"></i> Cancelada por el Doctor</span>';
+                                            // Usar el nuevo sistema de estados
+                                            $status = $row['status'] ?? 'pending';
+                                            
+                                            switch($status) {
+                                                case 'pending':
+                                                    echo '<span class="status-badge" style="background: #ffeaa7; color: #d63031;"><i class="fa fa-clock-o"></i> Pendiente de Confirmación</span>';
+                                                    break;
+                                                case 'confirmed':
+                                                    echo '<span class="status-badge status-active"><i class="fa fa-check-circle"></i> Confirmada</span>';
+                                                    break;
+                                                case 'in_progress':
+                                                    echo '<span class="status-badge" style="background: #74b9ff; color: #0984e3;"><i class="fa fa-stethoscope"></i> En Consulta</span>';
+                                                    break;
+                                                case 'completed':
+                                                    echo '<span class="status-badge" style="background: #55efc4; color: #00b894;"><i class="fa fa-check"></i> Completada</span>';
+                                                    break;
+                                                case 'cancelled_by_patient':
+                                                    echo '<span class="status-badge status-cancelled-user"><i class="fa fa-times-circle"></i> Cancelada por Ti</span>';
+                                                    break;
+                                                case 'cancelled_by_doctor':
+                                                    echo '<span class="status-badge status-cancelled-doctor"><i class="fa fa-ban"></i> Cancelada por el Doctor</span>';
+                                                    break;
+                                                case 'no_show':
+                                                    echo '<span class="status-badge" style="background: #636e72; color: white;"><i class="fa fa-user-times"></i> No Asistió</span>';
+                                                    break;
+                                                default:
+                                                    // Fallback a lógica antigua
+                                                    if(($row['userStatus']==1) && ($row['doctorStatus']==1)) {
+                                                        echo '<span class="status-badge status-active"><i class="fa fa-check-circle"></i> Activa</span>';
+                                                    }
+                                                    if(($row['userStatus']==0) && ($row['doctorStatus']==1)) {
+                                                        echo '<span class="status-badge status-cancelled-user"><i class="fa fa-times-circle"></i> Cancelada por Ti</span>';
+                                                    }
+                                                    if(($row['userStatus']==1) && ($row['doctorStatus']==0)) {
+                                                        echo '<span class="status-badge status-cancelled-doctor"><i class="fa fa-ban"></i> Cancelada por el Doctor</span>';
+                                                    }
                                             }
                                             ?>
                                         </td>
                                         <td>
                                             <div class="visible-md visible-lg hidden-sm hidden-xs">
                                                 <?php
-                                                if(($row['userStatus']==1) && ($row['doctorStatus']==1)) {
+                                                $status = $row['status'] ?? 'pending';
+                                                // Solo permitir cancelar si está pending o confirmed
+                                                if(in_array($status, ['pending', 'confirmed'])) {
                                                     ?>
                                                     <a href="appointment-history.php?id=<?php echo $row['id']?>&cancel=update" onClick="return confirm('¿Estás seguro de que deseas cancelar esta cita?')" class="btn btn-transparent btn-xs tooltips" title="Cancelar Cita" tooltip-placement="top" tooltip="Eliminar">Cancelar</a>
                                                     <?php
                                                 } else {
-                                                    echo "Cancelada";
+                                                    echo '<span style="color: #999;">No se puede cancelar</span>';
                                                 }
                                                 ?>
                                             </div>

@@ -15,7 +15,8 @@ if (isset($_SESSION['id']) && $_SESSION['id']) {
 // Mensaje de logout
 session_start();
 $_SESSION['errmsg'] = "Has cerrado sesión exitosamente";
+
+// Redirigir a la página principal del sistema
+header("Location: ../../index.html");
+exit();
 ?>
-<script language="javascript">
-document.location="../index.php";
-</script>

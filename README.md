@@ -64,11 +64,13 @@ cp .env.example .env
 Edita `.env` con tus credenciales de MySQL:
 
 ```env
-DB_SERVER=localhost
+DB_SERVER=localhost:3307  # Puerto personalizado (3306 por defecto en XAMPP estándar)
 DB_USER=root
 DB_PASS=
 DB_NAME=hms_v2
 ```
+
+> **⚠️ IMPORTANTE:** Si tu XAMPP usa el puerto estándar (3306), cambia a `DB_SERVER=localhost`
 
 #### 4️⃣ Crear e Importar Base de Datos
 
@@ -79,8 +81,19 @@ DB_NAME=hms_v2
 
 **Opción B: Línea de Comandos**
 ```bash
+# Si usas puerto 3307 (personalizado)
+mysql -u root -P 3307 -h localhost -e "CREATE DATABASE hms_v2"
+mysql -u root -P 3307 -h localhost hms_v2 < database/hms_v2.sql
+
+# Si usas puerto 3306 (estándar)
 mysql -u root -p -e "CREATE DATABASE hms_v2"
 mysql -u root -p hms_v2 < database/hms_v2.sql
+```
+
+**Opción C: Scripts Automáticos (Windows)**
+```bash
+# Ejecuta este archivo batch en la carpeta del proyecto
+instalar-sistema.bat
 ```
 
 #### 5️⃣ Instalar Stored Procedures (RBAC)

@@ -1,25 +1,17 @@
 <?php
 session_start();
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+error_reporting(0); // Cambiar a E_ALL para debug
+ini_set('display_errors', 0); // Cambiar a 1 para debug
 
-// Debug paso a paso
-echo "<!-- DEBUG: Iniciando script -->";
-try {
-    include('include/config.php');
-    echo "<!-- DEBUG: Config OK -->";
+include('include/config.php');
+include('include/checklogin.php');
+// Nota: rbac-functions.php ya se incluye automáticamente en config.php
+check_login();
 
-    include('include/checklogin.php');
-    echo "<!-- DEBUG: Checklogin OK -->";
-
-    // Nota: rbac-functions.php ya se incluye automáticamente en config.php
-    echo "<!-- DEBUG: RBAC OK (incluido desde config.php) -->";
-
-    check_login();
-    echo "<!-- DEBUG: Login verificado -->";
-
-} catch (Exception $e) {
-    die("ERROR CRÍTICO: " . $e->getMessage());
+// Verificar que sea doctor
+if (!hasRole('doctor')) {
+    header('Location: ../access-denied.php');
+    exit;
 }
 ?>
 <!DOCTYPE html>
@@ -185,53 +177,76 @@ try {
 </thead>
 <tbody>
 <?php
-echo "<!-- DEBUG: Iniciando consulta SQL -->";
 $docid = $_SESSION['id'];
-echo "<!-- DEBUG: Doctor ID = $docid -->";
 
-// Consulta súper simple para evitar errores
-$sql = false;
-$patients = array();
-
-// Intentar consulta básica
+// Consulta para obtener pacientes del doctor
 try {
-    echo "<!-- DEBUG: Probando consulta básica -->";
-    $query = "SELECT id, fullName FROM users LIMIT 5";
-    $test = mysqli_query($con, $query);
-    if ($test) {
-        echo "<!-- DEBUG: Consulta básica OK -->";
-        // Si funciona, intentar la consulta real
-        $real_query = "SELECT DISTINCT u.id, u.fullName, u.address, u.gender 
+    // Primero obtener el ID del doctor en la tabla doctors
+    $doctor_query = "SELECT id FROM doctors WHERE user_id = '$docid' LIMIT 1";
+    $doctor_result = mysqli_query($con, $doctor_query);
+    
+    if ($doctor_result && mysqli_num_rows($doctor_result) > 0) {
+        $doctor_row = mysqli_fetch_assoc($doctor_result);
+        $doctor_table_id = $doctor_row['id'];
+        
+        // Obtener pacientes que han tenido citas con este doctor
+        $real_query = "SELECT DISTINCT 
+                          u.id, 
+                          u.full_name, 
+                          u.phone, 
+                          p.gender,
+                          u.created_at,
+                          u.updated_at
                        FROM users u 
-                       WHERE u.id IN (SELECT userId FROM appointment WHERE doctorId = '$docid')";
+                       INNER JOIN patients p ON u.id = p.user_id
+                       WHERE u.id IN (
+                           SELECT DISTINCT userId 
+                           FROM appointment 
+                           WHERE doctorId IN ('$docid', '$doctor_table_id')
+                       )
+                       ORDER BY u.full_name";
         $sql = mysqli_query($con, $real_query);
         if (!$sql) {
-            echo "<!-- DEBUG: Error en consulta real: " . mysqli_error($con) . " -->";
-        } else {
-            echo "<!-- DEBUG: Consulta real OK -->";
+            echo "<!-- DEBUG: Error en consulta: " . mysqli_error($con) . " -->";
         }
     } else {
-        echo "<!-- DEBUG: Error en consulta básica: " . mysqli_error($con) . " -->";
+        // Si no está en tabla doctors, buscar directamente por user_id
+        $real_query = "SELECT DISTINCT 
+                          u.id, 
+                          u.full_name, 
+                          u.phone, 
+                          p.gender,
+                          u.created_at,
+                          u.updated_at
+                       FROM users u 
+                       INNER JOIN patients p ON u.id = p.user_id
+                       WHERE u.id IN (
+                           SELECT DISTINCT userId 
+                           FROM appointment 
+                           WHERE doctorId = '$docid'
+                       )
+                       ORDER BY u.full_name";
+        $sql = mysqli_query($con, $real_query);
     }
 } catch (Exception $e) {
     echo "<!-- DEBUG: Excepción en SQL: " . $e->getMessage() . " -->";
+    $sql = false;
 }
-echo "<!-- DEBUG: Mostrando resultados -->";
+
 if ($sql && mysqli_num_rows($sql) > 0) {
     $cnt = 1;
     while($row = mysqli_fetch_array($sql)) {
-        echo "<!-- DEBUG: Procesando fila $cnt -->";
 ?>
 <tr>
 <td class="center"><?php echo $cnt;?>.</td>
-<td class="hidden-xs"><?php echo isset($row['fullName']) ? $row['fullName'] : 'Sin nombre';?></td>
-<td><?php echo isset($row['address']) ? $row['address'] : 'No disponible';?></td>
-<td><?php echo isset($row['gender']) ? $row['gender'] : 'No especificado';?></td>
-<td>Fecha creación</td>
-<td>Fecha actualización</td>
+<td class="hidden-xs"><?php echo htmlentities($row['full_name']);?></td>
+<td><?php echo htmlentities($row['phone'] ?? 'No disponible');?></td>
+<td><?php echo htmlentities($row['gender'] ?? 'No especificado');?></td>
+<td><?php echo date('d/m/Y', strtotime($row['created_at']));?></td>
+<td><?php echo date('d/m/Y', strtotime($row['updated_at']));?></td>
 <td>
-<a href="#"><i class="fa fa-edit"></i></a> || 
-<a href="#"><i class="fa fa-eye"></i></a>
+<a href="edit-patient.php?id=<?php echo $row['id'];?>" title="Editar"><i class="fa fa-edit"></i></a> || 
+<a href="view-patient.php?id=<?php echo $row['id'];?>" title="Ver Detalles"><i class="fa fa-eye"></i></a>
 </td>
 </tr>
 <?php 
@@ -244,9 +259,6 @@ if ($sql && mysqli_num_rows($sql) > 0) {
 <td colspan="7" class="text-center">
     <div class="alert alert-info">
         <i class="fa fa-info-circle"></i> No hay pacientes registrados para este doctor.
-        <br><small>Doctor ID: <?php echo $docid; ?></small>
-    </div>
-</td>
 </tr>
 <?php 
 }

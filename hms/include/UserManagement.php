@@ -53,54 +53,69 @@ class UserManagement {
             // Hashear password
             $hashed_password = password_hash($data['password'], PASSWORD_BCRYPT);
 
-            // Llamar al stored procedure (ULTRA-FIXED: solo 8 parámetros)
-            $stmt = $this->db->prepare("CALL create_user_with_audit(?, ?, ?, ?, ?, ?, ?, @new_user_id)");
+            // MÉTODO DIRECTO SIN STORED PROCEDURE
+            // Preparar query INSERT directo
+            $query = "INSERT INTO users (full_name, email, password, user_type, status, created_at, updated_at) 
+                      VALUES (?, ?, ?, ?, 'active', NOW(), NOW())";
+            
+            $stmt = $this->db->prepare($query);
+            
+            if (!$stmt) {
+                return [
+                    'success' => false,
+                    'user_id' => null,
+                    'message' => 'Error en preparación: ' . $this->db->error
+                ];
+            }
 
             $full_name = $data['full_name'];
             $email = $data['email'];
             $user_type = $data['user_type'] ?? 'patient';
-            $created_by = $this->current_user_id ?? 0;
-            $ip = $this->current_user_ip;
-            $reason_text = $reason ?? 'Usuario creado desde panel de administración';
 
-            $stmt->bind_param("ssssiis",
+            $stmt->bind_param("ssss",
                 $full_name,
                 $email,
                 $hashed_password,
-                $user_type,
-                $created_by,
-                $ip,
-                $reason_text
+                $user_type
             );
 
-            $stmt->execute();
-            $stmt->close();
-
-            // Liberar resultados del stored procedure
-            while ($this->db->more_results()) {
-                $this->db->next_result();
-                if ($res = $this->db->store_result()) {
-                    $res->free();
-                }
+            if (!$stmt->execute()) {
+                $error = $stmt->error;
+                $stmt->close();
+                return [
+                    'success' => false,
+                    'user_id' => null,
+                    'message' => 'Error al crear usuario: ' . $error
+                ];
             }
 
-            // Obtener el ID del nuevo usuario
-            $result = $this->db->query("SELECT @new_user_id as user_id");
-            $row = $result->fetch_assoc();
-            $new_user_id = $row['user_id'];
-            $result->free();
+            $new_user_id = $stmt->insert_id;
+            $stmt->close();
+
+            // Registrar en admin_audit_log si está disponible (opcional)
+            if ($new_user_id > 0) {
+                try {
+                    $audit_query = "INSERT INTO admin_audit_log (admin_id, action_type, action_description, affected_user_id, ip_address, created_at) 
+                                    VALUES (?, 'create_user', ?, ?, ?, NOW())";
+                    $audit_stmt = $this->db->prepare($audit_query);
+                    if ($audit_stmt) {
+                        $created_by = $this->current_user_id ?? 0;
+                        $ip = $this->current_user_ip ?? '';
+                        $description = "Usuario creado: $full_name ($email)";
+                        $audit_stmt->bind_param("isis", $created_by, $description, $new_user_id, $ip);
+                        $audit_stmt->execute();
+                        $audit_stmt->close();
+                    }
+                } catch (Exception $e) {
+                    // Ignorar error de auditoría - no es crítico
+                }
+            }
 
             if ($new_user_id > 0) {
                 return [
                     'success' => true,
                     'user_id' => $new_user_id,
                     'message' => 'Usuario creado exitosamente'
-                ];
-            } elseif ($new_user_id == -1) {
-                return [
-                    'success' => false,
-                    'user_id' => null,
-                    'message' => 'El email ya está registrado'
                 ];
             } else {
                 return [

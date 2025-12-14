@@ -1,9 +1,10 @@
 <?php
 session_start();
-error_reporting(0);
+error_reporting(0); // Cambiar a E_ALL para debug
+ini_set('display_errors', 0); // Cambiar a 1 para debug
 include('include/config.php');
 include('include/checklogin.php');
-include('include/rbac-functions.php');
+// rbac-functions.php ya está incluido en config.php
 check_login();
 
 $user_id = $_SESSION['id'];

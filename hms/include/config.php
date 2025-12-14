@@ -10,8 +10,8 @@
  * @since 2024-11-25 - Migrado a variables de entorno
  */
 
-// Cargar variables de entorno
-require_once __DIR__ . '/env-loader.php';
+// Cargar variables de entorno (versión simple sin Composer)
+require_once __DIR__ . '/env-loader-simple.php';
 
 /**
  * Verificar si estamos en entorno de producción

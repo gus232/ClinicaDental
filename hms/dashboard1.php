@@ -1,6 +1,7 @@
 <?php
 session_start();
-error_reporting(0);
+error_reporting(0); // Cambiar a E_ALL para debug
+ini_set('display_errors', 0); // Cambiar a 1 para debug
 include('include/config.php');
 include('include/checklogin.php');
 // Nota: rbac-functions.php ya se incluye automáticamente en config.php
@@ -219,7 +220,7 @@ if (isAdminRole()) {
                         <!-- start: BASIC EXAMPLE -->
                             <div class="container-fluid container-fullw bg-white">
                             <div class="row">
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <div class="panel dashboard-card card-profile no-radius text-center">
                                         <div class="panel-body">
                                             <div class="icon-circle">
@@ -234,7 +235,7 @@ if (isAdminRole()) {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <div class="panel dashboard-card card-appointments no-radius text-center">
                                         <div class="panel-body">
                                             <div class="icon-circle">
@@ -249,7 +250,7 @@ if (isAdminRole()) {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <div class="panel dashboard-card card-book no-radius text-center">
                                         <div class="panel-body">
                                             <div class="icon-circle">
@@ -259,6 +260,21 @@ if (isAdminRole()) {
                                             <p class="links cl-effect-1">
                                                 <a href="book-appointment.php">
                                                     <i class="fa fa-plus-circle"></i> Nueva Cita
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="panel dashboard-card no-radius text-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                        <div class="panel-body">
+                                            <div class="icon-circle" style="background: rgba(255,255,255,0.3);">
+                                                <i class="fa fa-file-text" style="color: white;"></i>
+                                            </div>
+                                            <h2 class="StepTitle" style="color: white;">Mi Historial Médico</h2>
+                                            <p class="links cl-effect-1">
+                                                <a href="my-medical-history.php" style="color: white; font-weight: bold;">
+                                                    <i class="fa fa-heartbeat"></i> Ver Historial Completo
                                                 </a>
                                             </p>
                                         </div>

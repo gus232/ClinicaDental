@@ -11,9 +11,9 @@ if (isset($_SESSION['id']) && $_SESSION['id']) {
 
 $_SESSION['login']="";
 session_unset();
-//session_destroy();
-$_SESSION['errmsg']="You have successfully logout";
+session_destroy();
+
+// Redirigir a la página principal del sistema
+header("Location: ../index.html");
+exit();
 ?>
-<script language="javascript">
-document.location="../index.html";
-</script>

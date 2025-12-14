@@ -1,11 +1,11 @@
 <?php error_reporting(0);?>
 <style>
-/* Mejoras visuales para el header */
+/* Mejoras visuales para el header - FORZAR VISIBILIDAD */
 .navbar-default {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-    border: none;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    min-height: 70px;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important;
+    min-height: 70px !important;
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -14,6 +14,10 @@
     width: 100% !important;
     visibility: visible !important;
     opacity: 1 !important;
+}
+
+header.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
 }
 
 /* Asegurar que el header siempre sea visible incluso con sidebar cerrado */
@@ -29,40 +33,44 @@
 
 .navbar-brand {
     display: flex !important;
-    align-items: center;
-    height: 70px;
+    align-items: center !important;
+    height: 70px !important;
     visibility: visible !important;
     opacity: 1 !important;
+    padding: 15px 20px !important;
 }
 
 .navbar-brand h2 {
-    color: white !important;
-    font-weight: 700;
-    font-size: 20px;
-    margin: 0;
-    padding: 0;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-    letter-spacing: 0.5px;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 22px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3) !important;
+    letter-spacing: 0.5px !important;
     display: flex !important;
-    align-items: center;
-    white-space: nowrap;
+    align-items: center !important;
+    white-space: nowrap !important;
     visibility: visible !important;
     opacity: 1 !important;
+    line-height: 1.2 !important;
 }
 
 .navbar-brand h2:before {
-    content: "\f0f8";
-    font-family: FontAwesome;
-    margin-right: 10px;
-    font-size: 26px;
+    content: "\f0f8" !important;
+    font-family: FontAwesome !important;
+    margin-right: 12px !important;
+    font-size: 28px !important;
+    color: #FFFFFF !important;
 }
 
 .navbar-header {
     display: flex !important;
-    align-items: center;
-    min-height: 70px;
+    align-items: center !important;
+    min-height: 70px !important;
     visibility: visible !important;
     opacity: 1 !important;
+    background: transparent !important;
 }
 
 /* Ocultar el botón de toggle del header */
@@ -71,15 +79,16 @@
 }
 
 .navbar-collapse {
-    min-height: 70px;
+    min-height: 70px !important;
     display: flex !important;
-    align-items: center;
+    align-items: center !important;
     visibility: visible !important;
     opacity: 1 !important;
+    background: transparent !important;
 }
 
 .navbar-collapse .nav {
-    margin: 0;
+    margin: 0 !important;
     margin-left: auto !important;
 }
 
@@ -89,20 +98,21 @@
 }
 
 .navbar-collapse h2 {
-    color: white;
-    font-weight: 600;
-    font-size: 24px;
-    margin: 0;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
-    display: flex;
-    align-items: center;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    font-size: 24px !important;
+    margin: 0 !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3) !important;
+    display: flex !important;
+    align-items: center !important;
 }
 
 .navbar-collapse h2:before {
-    content: "\f0f8";
-    font-family: FontAwesome;
-    margin-right: 10px;
-    font-size: 26px;
+    content: "\f0f8" !important;
+    font-family: FontAwesome !important;
+    margin-right: 10px !important;
+    font-size: 26px !important;
+    color: #FFFFFF !important;
 }
 
 .current-user {
@@ -117,71 +127,88 @@
     display: flex !important;
     align-items: center !important;
     padding: 10px 15px !important;
-    height: 100%;
+    height: 100% !important;
 }
 
 .current-user .username {
-    font-weight: 600;
-    font-size: 15px;
-    color: white;
-    padding: 8px 16px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 25px;
-    display: inline-block;
-    margin-left: 8px;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    color: #FFFFFF !important;
+    padding: 8px 16px !important;
+    background: rgba(255,255,255,0.25) !important;
+    border-radius: 25px !important;
+    display: inline-block !important;
+    margin-left: 8px !important;
+    backdrop-filter: blur(10px) !important;
+    transition: all 0.3s ease !important;
 }
 
 .current-user .username:hover {
-    background: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.35) !important;
 }
 
 .current-user img {
-    border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    border: 3px solid white;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    transition: all 0.3s ease;
-    vertical-align: middle;
+    border-radius: 50% !important;
+    width: 45px !important;
+    height: 45px !important;
+    border: 3px solid white !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+    transition: all 0.3s ease !important;
+    vertical-align: middle !important;
 }
 
 .current-user img:hover {
-    transform: scale(1.1);
+    transform: scale(1.1) !important;
 }
 
 .current-user .ti-angle-down {
-    color: white;
+    color: #FFFFFF !important;
 }
 
 .sidebar-toggler i,
 .sidebar-mobile-toggler i,
 .menu-toggler i {
-    color: white;
-    font-size: 20px;
+    color: #FFFFFF !important;
+    font-size: 20px !important;
 }
 
 .dropdown-menu {
-    border-radius: 10px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-    border: none;
-    margin-top: 10px;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+    border: none !important;
+    margin-top: 10px !important;
 }
 
 .dropdown-menu li a {
-    padding: 12px 20px;
-    transition: all 0.3s ease;
+    padding: 12px 20px !important;
+    transition: all 0.3s ease !important;
 }
 
 .dropdown-menu li a:hover {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
 }
 
 .dropdown-menu li a i {
-    margin-right: 8px;
-    width: 20px;
+    margin-right: 8px !important;
+    width: 20px !important;
+}
+
+/* Sidebar styles - asegurar visibilidad */
+.app-sidebar {
+    background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%) !important;
+}
+
+.sidebar-menu li a {
+    color: #ecf0f1 !important;
+}
+
+.sidebar-menu li a:hover {
+    background: rgba(255,255,255,0.1) !important;
+}
+
+.menu-section-title {
+    color: #95a5a6 !important;
 }
 </style>
 <header class="navbar navbar-default navbar-static-top">

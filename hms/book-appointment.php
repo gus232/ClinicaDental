@@ -1,26 +1,37 @@
 <?php
 session_start();
-error_reporting(0);
+error_reporting(0); // Cambiar a E_ALL para debug
+ini_set('display_errors', 0); // Cambiar a 1 para debug
 include('include/config.php');
 include('include/checklogin.php');
-include('include/rbac-functions.php');
+// rbac-functions.php ya está incluido en config.php
 check_login();
 
 if(isset($_POST['submit']))
 {
-    $especializacion=$_POST['Doctorspecialization'];
-    $idDoctor=$_POST['doctor'];
-    $idUsuario=$_SESSION['id'];
-    $honorarios=$_POST['fees'];
-    $fechaCita=$_POST['appdate'];
-    $hora=$_POST['apptime'];
-    $estadoUsuario=1;
-    $estadoDoctor=1;
-    $query=mysqli_query($con,"insert into appointment(doctorSpecialization,doctorId,userId,consultancyFees,appointmentDate,appointmentTime,userStatus,doctorStatus) values('$especializacion','$idDoctor','$idUsuario','$honorarios','$fechaCita','$hora','$estadoUsuario','$estadoDoctor')");
-    if($query)
+    $especializacion = mysqli_real_escape_string($con, $_POST['Doctorspecialization']);
+    $idDoctor = intval($_POST['doctor']);
+    $idUsuario = $_SESSION['id'];
+    $honorarios = floatval($_POST['fees']);
+    $fechaCita = mysqli_real_escape_string($con, $_POST['appdate']);
+    $hora = mysqli_real_escape_string($con, $_POST['apptime']);
+    $estadoUsuario = 1; // Usuario activo
+    $estadoDoctor = 1; // Por confirmar
+    $status = 'pending'; // Estado inicial: pendiente de confirmación
+    
+    // Insertar cita con prepared statement para seguridad
+    $stmt = $con->prepare("INSERT INTO appointment (doctorSpecialization, doctorId, userId, consultancyFees, appointmentDate, appointmentTime, userStatus, doctorStatus, status, postingDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())");
+    $stmt->bind_param('siidssiss', $especializacion, $idDoctor, $idUsuario, $honorarios, $fechaCita, $hora, $estadoUsuario, $estadoDoctor, $status);
+    
+    if($stmt->execute())
     {
+        $_SESSION['appointment_success'] = true;
+        $_SESSION['msg1'] = '¡Cita solicitada exitosamente! El doctor debe confirmarla.';
         echo '<script>showConfirmation();</script>';
+    } else {
+        $_SESSION['msg1'] = 'Error al reservar la cita. Por favor intente nuevamente.';
     }
+    $stmt->close();
 }
 ?>
 <!DOCTYPE html>

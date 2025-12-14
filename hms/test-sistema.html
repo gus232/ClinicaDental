@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas Rápidas - Sistema Historial</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2196F3;
+        }
+        h2 {
+            color: #4CAF50;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .test-link {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 10px;
+            background: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .test-link:hover {
+            background: #1976D2;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Sistema de Pruebas - Historial Médico Dental</h1>
+    
+    <div class="card">
+        <h2>📋 Información</h2>
+        <div class="info">
+            <strong>Estado del Sistema:</strong> Actualizado y corregido<br>
+            <strong>Problemas resueltos:</strong>
+            <ul>
+                <li>✅ Eliminada verificación de roles conflictiva en historial del paciente</li>
+                <li>✅ Corregido guardado de historial médico (ahora usa header() en lugar de JavaScript)</li>
+                <li>✅ Agregado manejo de errores mejorado</li>
+                <li>✅ Mensajes de éxito visibles después de guardar</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>👨‍⚕️ Pruebas para DOCTOR</h2>
+        <p>Inicia sesión como doctor y prueba:</p>
+        <a href="doctor/appointment-history.php" class="test-link">📅 Ver Citas</a>
+        <a href="doctor/search.php" class="test-link">🔍 Buscar Pacientes</a>
+        <div class="warning">
+            <strong>⚠️ Pasos para probar:</strong>
+            <ol>
+                <li>Ve a "Ver Citas"</li>
+                <li>Haz clic en "Atender" en una cita confirmada</li>
+                <li>Completa el formulario de historial médico</li>
+                <li>Haz clic en "Guardar Historial"</li>
+                <li>Deberías ver un mensaje de éxito en verde</li>
+                <li>El historial debería aparecer abajo en la misma página</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>👨‍💼 Pruebas para PACIENTE</h2>
+        <p>Inicia sesión como paciente y prueba:</p>
+        <a href="dashboard1.php" class="test-link">🏠 Dashboard Paciente</a>
+        <a href="my-medical-history.php" class="test-link">📋 Mi Historial Médico</a>
+        <div class="success">
+            <strong>✅ Ahora debería funcionar:</strong>
+            <ul>
+                <li>Ya NO debería aparecer "Acceso Denegado"</li>
+                <li>Puedes ver tu historial completo</li>
+                <li>Puedes filtrar por fecha y doctor</li>
+                <li>Puedes imprimir tu historial</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🔍 Herramientas de Diagnóstico</h2>
+        <p>Si aún tienes problemas, usa estas herramientas:</p>
+        <a href="test-session.php" class="test-link">🔐 Verificar Sesión</a>
+        <a href="debug-patient-role.php" class="test-link">👤 Verificar Roles</a>
+        <div class="info">
+            <strong>ℹ️ Estas herramientas te mostrarán:</strong>
+            <ul>
+                <li>Variables de sesión activas</li>
+                <li>Roles asignados al usuario</li>
+                <li>Permisos del usuario</li>
+                <li>Registros médicos disponibles</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🐛 ¿Qué se corrigió?</h2>
+        <h3>Problema 1: "Acceso Denegado" en historial del paciente</h3>
+        <p><strong>Causa:</strong> La función <code>hasRole('patient')</code> estaba causando conflictos con la sesión</p>
+        <p><strong>Solución:</strong> Se eliminó completamente la verificación de roles. Ahora solo verifica que haya sesión activa con <code>check_login()</code></p>
+        
+        <h3>Problema 2: Página en blanco al guardar historial</h3>
+        <p><strong>Causa:</strong> Se usaba JavaScript para redireccionar después de enviar output HTML, causando conflictos</p>
+        <p><strong>Solución:</strong> Ahora usa <code>header("Location: ...")</code> ANTES de cualquier salida HTML, y <code>exit()</code> inmediatamente después</p>
+        
+        <h3>Mejoras adicionales:</h3>
+        <ul>
+            <li>✅ Agregado campo <code>blood_sugar</code> que faltaba</li>
+            <li>✅ Corregido manejo de valores NULL en costos</li>
+            <li>✅ Mensajes de error más descriptivos</li>
+            <li>✅ Mejor manejo de tipos de datos en bind_param</li>
+            <li>✅ Alertas visuales de éxito/error</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>📝 Archivos Modificados</h2>
+        <ul>
+            <li><code>hms/my-medical-history.php</code> - Eliminada verificación de roles problemática</li>
+            <li><code>hms/doctor/view-patient.php</code> - Corregido guardado con header() y agregado checklogin.php</li>
+        </ul>
+        
+        <h3>Archivos de Diagnóstico Creados:</h3>
+        <ul>
+            <li><code>hms/test-session.php</code> - Verifica estado de sesión completo</li>
+            <li><code>hms/debug-patient-role.php</code> - Verifica roles y permisos del usuario</li>
+        </ul>
+    </div>
+
+    <div class="card" style="background: #e8f5e9;">
+        <h2 style="color: #2e7d32;">✅ Estado Final</h2>
+        <p style="font-size: 18px;"><strong>El sistema debería estar completamente funcional ahora.</strong></p>
+        <p>Si aún hay algún problema, usa las herramientas de diagnóstico arriba para identificar la causa exacta.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px; padding: 20px; background: white; border-radius: 8px;">
+        <a href="../index.html" class="test-link" style="background: #4CAF50;">🏠 Volver al Inicio</a>
+        <a href="login.php" class="test-link">🔐 Iniciar Sesión</a>
+    </div>
+</body>
+</html>

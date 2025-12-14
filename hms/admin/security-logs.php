@@ -14,19 +14,30 @@ if (!hasPermission('view_security_logs')) {
     exit();
 }
 
-// Obtener logs de intentos fallidos (si existe la tabla)
-$failed_logins_sql = "SELECT fl.*,  u.full_name, u.email
-                      FROM failed_login_attempts fl
-                      LEFT JOIN users u ON fl.user_id = u.id
-                      ORDER BY fl.attempt_time DESC
+// Obtener logs de intentos de login fallidos
+$failed_logins_sql = "SELECT la.*, u.full_name, u.email as user_email
+                      FROM login_attempts la
+                      LEFT JOIN users u ON la.user_id = u.id
+                      WHERE la.attempt_result IN ('failed_password', 'failed_user_not_found', 'account_locked', 'account_inactive')
+                      ORDER BY la.attempted_at DESC
                       LIMIT 100";
-$failed_logins_result = @mysqli_query($con, $failed_logins_sql);
+$failed_logins_result = mysqli_query($con, $failed_logins_sql);
+
+// Obtener logs de eventos de seguridad (accesos denegados, etc)
+$security_events_sql = "SELECT sl.*, u.full_name, u.email as user_email
+                        FROM security_logs sl
+                        LEFT JOIN users u ON sl.user_id = u.id
+                        ORDER BY sl.created_at DESC
+                        LIMIT 100";
+$security_events_result = mysqli_query($con, $security_events_sql);
 
 // Obtener usuarios bloqueados
-$blocked_users_sql = "SELECT id, full_name, email, blocked_at, block_reason, failed_login_attempts
+$blocked_users_sql = "SELECT id, full_name, email, status, 
+                             account_locked_until, last_lockout_date, 
+                             failed_login_attempts, lockout_count
                       FROM users
-                      WHERE status = 'blocked'
-                      ORDER BY blocked_at DESC";
+                      WHERE status = 'blocked' OR account_locked_until > NOW()
+                      ORDER BY account_locked_until DESC, last_lockout_date DESC";
 $blocked_users_result = mysqli_query($con, $blocked_users_sql);
 ?>
 <!DOCTYPE html>
@@ -103,15 +114,33 @@ $blocked_users_result = mysqli_query($con, $blocked_users_sql);
                                                 <td><?php echo $cnt++; ?></td>
                                                 <td><?php echo htmlspecialchars($user['full_name']); ?></td>
                                                 <td><?php echo htmlspecialchars($user['email']); ?></td>
-                                                <td><?php echo $user['blocked_at'] ? date('d/m/Y H:i', strtotime($user['blocked_at'])) : 'N/A'; ?></td>
-                                                <td><?php echo htmlspecialchars($user['block_reason'] ?? 'Múltiples intentos fallidos'); ?></td>
+                                                <td>
+                                                    <?php 
+                                                    if ($user['account_locked_until'] && strtotime($user['account_locked_until']) > time()) {
+                                                        echo date('d/m/Y H:i', strtotime($user['account_locked_until']));
+                                                    } else {
+                                                        echo 'N/A';
+                                                    }
+                                                    ?>
+                                                </td>
+                                                <td>
+                                                    <?php 
+                                                    if ($user['status'] == 'blocked') {
+                                                        echo 'Bloqueado permanentemente';
+                                                    } elseif ($user['account_locked_until'] && strtotime($user['account_locked_until']) > time()) {
+                                                        echo 'Múltiples intentos fallidos (temporal)';
+                                                    } else {
+                                                        echo 'N/A';
+                                                    }
+                                                    ?>
+                                                </td>
                                                 <td>
                                                     <span class="label label-danger">
                                                         <?php echo $user['failed_login_attempts'] ?? 0; ?> intentos
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <a href="unlock-accounts.php?user_id=<?php echo $user['id']; ?>"
+                                                    <a href="manage-users.php?tab=unlock#user-<?php echo $user['id']; ?>"
                                                        class="btn btn-xs btn-warning">
                                                         <i class="fa fa-unlock"></i> Desbloquear
                                                     </a>

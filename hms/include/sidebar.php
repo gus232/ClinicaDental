@@ -10,8 +10,17 @@
  */
 
 // Verificar permisos para cada opción del menú
+// Usar los nombres correctos de permisos que existen en la BD
 $canCreateAppointment = hasPermission('create_appointment');
 $canViewOwnAppointments = hasPermission('view_own_appointments');
+
+// Si no tiene el permiso específico, verificar si es paciente (siempre debe tener acceso)
+if (!$canCreateAppointment) {
+    $canCreateAppointment = hasRole('patient');
+}
+if (!$canViewOwnAppointments) {
+    $canViewOwnAppointments = hasRole('patient');
+}
 ?>
 
 <style>

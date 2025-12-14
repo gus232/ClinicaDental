@@ -195,25 +195,46 @@ $sdata=$_POST['searchdata'];
 </thead>
 <tbody>
 <?php
-$sql=mysqli_query($con,"select * from tblpatient where PatientName like '%$sdata%'|| PatientContno like '%$sdata%'");
-$num=mysqli_num_rows($sql);
-if($num>0){
-$cnt=1;
-while($row=mysqli_fetch_array($sql))
-{
+// Buscar en la nueva estructura: users + patients
+// Mostrar TODOS los pacientes del sistema, no solo los que tienen citas
+$sql = mysqli_query($con, "
+    SELECT 
+        u.id,
+        u.full_name,
+        u.email,
+        p.phone,
+        p.gender,
+        u.created_at,
+        u.updated_at
+    FROM users u
+    LEFT JOIN patients p ON p.user_id = u.id
+    INNER JOIN user_roles ur ON ur.user_id = u.id
+    INNER JOIN roles r ON r.id = ur.role_id
+    WHERE r.role_name = 'patient'
+    AND (
+        u.full_name LIKE '%$sdata%' 
+        OR p.phone LIKE '%$sdata%'
+        OR u.email LIKE '%$sdata%'
+    )
+    ORDER BY u.full_name
+");
+
+$num = mysqli_num_rows($sql);
+if($num > 0){
+    $cnt = 1;
+    while($row = mysqli_fetch_array($sql))
+    {
 ?>
 <tr>
 <td class="center"><?php echo $cnt;?>.</td>
-<td class="hidden-xs"><?php echo $row['PatientName'];?></td>
-<td><?php echo $row['PatientContno'];?></td>
-<td><?php echo $row['PatientGender'];?></td>
-<td><?php echo $row['CreationDate'];?></td>
-<td><?php echo $row['UpdationDate'];?>
-</td>
+<td class="hidden-xs"><?php echo htmlentities($row['full_name']);?></td>
+<td><?php echo htmlentities($row['phone'] ?? 'No registrado');?></td>
+<td><?php echo htmlentities($row['gender'] ?? 'No especificado');?></td>
+<td><?php echo date('d/m/Y', strtotime($row['created_at']));?></td>
+<td><?php echo date('d/m/Y H:i', strtotime($row['updated_at']));?></td>
 <td>
-
-<a href="edit-patient.php?editid=<?php echo $row['ID'];?>"><i class="fa fa-edit"></i></a> || <a href="view-patient.php?viewid=<?php echo $row['ID'];?>"><i class="fa fa-eye"></i></a>
-
+<a href="edit-patient.php?editid=<?php echo $row['id'];?>" title="Editar"><i class="fa fa-edit"></i></a> || 
+<a href="view-patient.php?viewid=<?php echo $row['id'];?>" title="Ver Detalles"><i class="fa fa-eye"></i></a>
 </td>
 </tr>
 <?php 

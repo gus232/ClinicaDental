@@ -1,8 +1,8 @@
 <?php
-$DB_host = "localhost:3306";
+$DB_host = "localhost:3307";
 $DB_user = "root";
 $DB_pass = "";
-$DB_name = "hms1";
+$DB_name = "hms_v2";
 try
 {
  $DB_con = new PDO("mysql:host={$DB_host};dbname={$DB_name}",$DB_user,$DB_pass);
